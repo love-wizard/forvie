@@ -405,6 +405,7 @@ final class LifeLabUITests: XCTestCase {
 
     func testRaisePawPreviewPlaysAndReturnsToIdle() {
         let app = XCUIApplication()
+        app.launchArguments.append("-disableAmbientPetMotion")
         app.launch()
         let pet = app.otherElements["realForestSpirit"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
@@ -432,7 +433,7 @@ final class LifeLabUITests: XCTestCase {
         preview.tap()
         expectation(for: moved, evaluatedWith: pet)
         waitForExpectations(timeout: 3)
-        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.67))
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
             .press(forDuration: 0.1)
         let interrupted = NSPredicate(format: "value == %@", "Animated, tail motion complete")
         expectation(for: interrupted, evaluatedWith: pet)
@@ -875,6 +876,7 @@ final class LifeLabUITests: XCTestCase {
 
     func testOppositeTurnTailTipKeepsHeldGaze() {
         let app = XCUIApplication()
+        app.launchArguments.append("-disableAmbientPetMotion")
         app.launch()
         let pet = app.otherElements["realForestSpirit"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
