@@ -159,15 +159,14 @@ final class LifeLabUITests: XCTestCase {
         let jump = app.buttons["forestSpiritV13Jump"]
         XCTAssertTrue(jump.isEnabled)
         jump.tap()
-        let moved = NSPredicate(format: "value == %@", "Jump moved")
+        let moved = NSPredicate(format: "value == %@", "Jump moved, idle restored")
         expectation(for: moved, evaluatedWith: pet)
         waitForExpectations(timeout: 5)
         let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         frame.name = "Forest Spirit v13 directional jump preview"
         frame.lifetime = .keepAlways
         add(frame)
-        expectation(for: ready, evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        XCTAssertEqual(pet.value as? String, "Jump moved, idle restored")
     }
 
     func testForestSpiritV13ApexSeekMovesRootAndForelegJoints() {
@@ -217,8 +216,7 @@ final class LifeLabUITests: XCTestCase {
         frame.name = "Forest Spirit v13 self-contained jump diagnostic"
         frame.lifetime = .keepAlways
         add(frame)
-        expectation(for: ready, evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        XCTAssertEqual(pet.value as? String, "Jump moved")
     }
 
     func testForestSpiritV13USDFrame16DeformsOnPhone() {

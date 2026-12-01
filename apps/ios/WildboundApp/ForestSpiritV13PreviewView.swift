@@ -124,10 +124,10 @@ final class ForestSpiritV13PreviewController: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
             guard let self, self.playbackID == current else { return }
             self.playIdle()
-            self.setStatus(moved ? "Jump moved" : "Jump root did not move")
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
-                guard let self, self.playbackID == current else { return }
-                self.setStatus(self.jumpReady ? "Animated, jump ready" : "Animated")
+            if moved {
+                self.setStatus(self.idle == nil ? "Jump moved" : "Jump moved, idle restored")
+            } else {
+                self.setStatus("Jump root did not move")
             }
         }
     }
