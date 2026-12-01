@@ -21,4 +21,7 @@ xcodebuild_args=(
 if [[ -n "${WILDBOUND_DERIVED_DATA_PATH:-}" ]]; then
   xcodebuild_args+=(-derivedDataPath "$WILDBOUND_DERIVED_DATA_PATH")
 fi
+if [[ -n "${WILDBOUND_ONLY_TESTING:-}" ]]; then
+  xcodebuild_args+=("-only-testing:$WILDBOUND_ONLY_TESTING")
+fi
 xcodebuild "${xcodebuild_args[@]}"

@@ -1,0 +1,11 @@
+# iOS CI 验证记录：2026-12-01
+
+## `b93d700` GitHub 运行
+
+- iOS Actions 运行 `46591724060`：168 项中 164 通过、4 失败；失败结果包 `ios-test-results`，artifact ID `15461665408`。后端与 Godot 同提交的工作流通过。
+- `testDeletedStoryMemoryStaysGoneAfterOfflineRelaunch`：最后一条断言检查所有记忆的删除按钮；已改为保存本次删除的记忆 ID，并仅检查该 ID。另在本机复测时观察到第一次“记住故事”点击无结果，定向 UI 用例现会在确认无结果后重试一次。改动见 `e4af88b`；本机该用例退出码 0。此记录不代表云端复测通过。
+- `testBodyTapWagsSkinnedTail`：触摸已到达，辅助功能状态曾为 `Tail wagging`；最终是 `Animated, tail motion finished`，未达到要求关节实际转动的 `Animated, tail motion complete`。不能只延长等待或接受触摸事件作为动作通过。
+- `testEarTipTapMovesEarsAndReturnsToIdle`：触摸已到达，状态曾为 `Ear tip touched, ears listening`；最终回到 `Animated, reactions ready`，未观察到耳关节完成状态。失败截图可见点击式台词出现，但不证明耳朵动画完成。
+- `testForestSpiritV13FullJumpProbeLoadsAndMovesRoot`：预览加载并收到跳跃按钮操作，失败截图显示 `Jump root did not move`。需检查该 CI 运行环境中的实际骨骼/根节点动画，不能把预览加载当作跳跃通过。
+
+本机为 Xcode 26.6、iOS 26.5 模拟器；上述 GitHub 运行使用 iPhone 17、iOS 26.4.1 模拟器。平台或负载差异是待验证假设，不是已确定根因。`e4af88b` 的 iOS CI 运行 `46597595498` 启动时仍在进行；以前一次运行的结果为依据，不提前宣称绿色。

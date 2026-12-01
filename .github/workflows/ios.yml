@@ -2,6 +2,12 @@ name: iOS
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      only_testing:
+        description: XCTest identifier to run alone, for example WildboundUITests/LifeLabUITests/testBodyTapWagsSkinnedTail
+        required: false
+        type: string
 jobs:
   test:
     runs-on: macos-latest
@@ -12,6 +18,7 @@ jobs:
       - name: Test
         env:
           WILDBOUND_DERIVED_DATA_PATH: ${{ runner.temp }}/wildbound-derived
+          WILDBOUND_ONLY_TESTING: ${{ inputs.only_testing }}
         run: ./script/test.sh
       - name: Upload failed iOS test results
         if: failure()
