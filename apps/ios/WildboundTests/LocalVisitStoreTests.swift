@@ -78,6 +78,42 @@ final class LocalVisitStoreTests: XCTestCase {
         XCTAssertEqual(try LocalPetStore(directory: directory).snapshot().identity, pet)
     }
 
+    func testMaturedReturnWindowsSurviveVisitPruning() throws {
+        let directory = temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = LocalVisitStore(directory: directory)
+        let petID = UUID()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        try store.record(petID: petID, sessionID: UUID(), at: start, isNewPet: true)
+        try store.record(petID: petID, sessionID: UUID(),
+                         at: start.addingTimeInterval(25 * 3600), isNewPet: false)
+        let late = start.addingTimeInterval(34 * 24 * 3600)
+        try store.record(petID: petID, sessionID: UUID(), at: late, isNewPet: false)
+
+        let history = try XCTUnwrap(LocalVisitStore(directory: directory).history())
+        XCTAssertEqual(history.visits.count, 1)
+        XCTAssertEqual(history.d1ReturnedSnapshot, true)
+        XCTAssertEqual(history.d7ReturnedSnapshot, false)
+        XCTAssertEqual(history.d30ReturnedSnapshot, false)
+        let summary = history.pilotSummary(asOf: late)
+        XCTAssertEqual(summary.d1Returned, true)
+        XCTAssertEqual(summary.d7Returned, false)
+        XCTAssertEqual(summary.d30Returned, false)
+        XCTAssertEqual(summary.retainedVisitCount, 1)
+    }
+
+    func testLegacyPrunedWindowIsUnknownRatherThanFalse() throws {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        let history = LocalVisitHistory(
+            version: 1, petID: UUID(), cohortStartedAt: start,
+            visits: [.init(sessionID: UUID(),
+                           enteredAt: start.addingTimeInterval(33 * 24 * 3600))])
+        let summary = history.pilotSummary(asOf: start.addingTimeInterval(34 * 24 * 3600))
+        XCTAssertNil(summary.d1Returned)
+        XCTAssertNil(summary.d7Returned)
+        XCTAssertNil(summary.d30Returned)
+    }
+
     func testPilotSummaryUsesMatureWindowsAndSharesNoRawVisitIDs() throws {
         let petID = UUID()
         let sessionID = UUID()

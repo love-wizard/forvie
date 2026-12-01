@@ -44,6 +44,10 @@ struct LocalVisitHistory: Codable, Equatable {
     var memoryReferences: [MemoryReferenceRecord]? = nil
     /// Tap-to-ready timings for explicit companion requests; no response text.
     var companionRequests: [CompanionRequestRecord]? = nil
+    /// Matured outcomes survive the 32-day removal of individual visits.
+    var d1ReturnedSnapshot: Bool? = nil
+    var d7ReturnedSnapshot: Bool? = nil
+    var d30ReturnedSnapshot: Bool? = nil
 
     struct Visit: Codable, Equatable {
         let sessionID: UUID
@@ -63,15 +67,36 @@ struct LocalVisitHistory: Codable, Equatable {
         case manualVoiceStops = "manual_voice_stops"
         case memoryReferences = "memory_references"
         case companionRequests = "companion_requests"
+        case d1ReturnedSnapshot = "d1_returned_snapshot"
+        case d7ReturnedSnapshot = "d7_returned_snapshot"
+        case d30ReturnedSnapshot = "d30_returned_snapshot"
     }
 
     func returned(in window: Range<TimeInterval>, asOf: Date) -> Bool? {
         guard let cohortStartedAt else { return nil }
         guard asOf.timeIntervalSince(cohortStartedAt) >= window.upperBound else { return nil }
-        return visits.contains {
+        let snapshot: Bool?
+        switch window.lowerBound {
+        case 24 * 3600 where window.upperBound == 48 * 3600:
+            snapshot = d1ReturnedSnapshot
+        case 168 * 3600 where window.upperBound == 192 * 3600:
+            snapshot = d7ReturnedSnapshot
+        case 720 * 3600 where window.upperBound == 744 * 3600:
+            snapshot = d30ReturnedSnapshot
+        default:
+            snapshot = nil
+        }
+        if let snapshot { return snapshot }
+        if visits.contains(where: {
             let offset = $0.enteredAt.timeIntervalSince(cohortStartedAt)
             return window.contains(offset)
+        }) { return true }
+        // Legacy files may already have pruned the window. A missing visit then
+        // cannot be treated as a measured failure.
+        let hasCohortVisit = visits.contains {
+            abs($0.enteredAt.timeIntervalSince(cohortStartedAt)) < 1
         }
+        return hasCohortVisit ? false : nil
     }
 
     func pilotSummary(asOf now: Date) -> B0PilotSummary {
@@ -85,7 +110,9 @@ struct LocalVisitHistory: Codable, Equatable {
             experimentAlias: alias,
             cohortUTCDate: cohortStartedAt.map { formatter.string(from: $0) },
             generatedUTCDate: formatter.string(from: now),
-            retainedVisitCount: visits.count,
+            retainedVisitCount: visits.filter {
+                $0.enteredAt >= now.addingTimeInterval(-32 * 24 * 3600)
+            }.count,
             manualVoiceStops: manualVoiceStops ?? 0,
             d1Returned: returned(in: 24 * 3600 ..< 48 * 3600, asOf: now),
             d7Returned: returned(in: 168 * 3600 ..< 192 * 3600, asOf: now),
@@ -195,10 +222,22 @@ final class LocalVisitStore {
 
         // B0 needs at most 30 days of visits. Keep the cohort anchor but not old session rows.
         let cutoff = time.addingTimeInterval(-32 * 24 * 60 * 60)
+        current.visits.append(.init(sessionID: sessionID, enteredAt: time))
+        if current.d1ReturnedSnapshot == nil {
+            current.d1ReturnedSnapshot = current.returned(
+                in: 24 * 3600 ..< 48 * 3600, asOf: time)
+        }
+        if current.d7ReturnedSnapshot == nil {
+            current.d7ReturnedSnapshot = current.returned(
+                in: 168 * 3600 ..< 192 * 3600, asOf: time)
+        }
+        if current.d30ReturnedSnapshot == nil {
+            current.d30ReturnedSnapshot = current.returned(
+                in: 720 * 3600 ..< 744 * 3600, asOf: time)
+        }
         current.visits.removeAll { $0.enteredAt < cutoff }
         current.memoryReferences?.removeAll { $0.shownAt < cutoff }
         current.companionRequests?.removeAll { $0.startedAt < cutoff }
-        current.visits.append(.init(sessionID: sessionID, enteredAt: time))
         try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
