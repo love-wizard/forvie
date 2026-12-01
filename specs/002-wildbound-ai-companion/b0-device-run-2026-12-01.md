@@ -4,12 +4,12 @@
 
 | 项目 | 当前证据与状态 |
 |---|---|
-| 试玩包 | `./script/build-playtest.sh` 可重复生成 `/tmp/wildbound-playtest-build/Build/Products/Debug-iphoneos/WildboundApp.app`；bundle ID `com.wildbound.lifelab.playtest`；版本 `1.0`；2026-12-01 12:23 CST 基于当前客户端源码重建成功，包含中文/英文点击短台词、摸头回应、本地手动停止计数与双语虚构冒险目录；包内 `AdventureBehavior.json` 与共享目录逐字节一致 |
+| 试玩包 | `./script/build-playtest.sh` 可重复生成 `/tmp/wildbound-playtest-build/Build/Products/Debug-iphoneos/WildboundApp.app`；bundle ID `com.wildbound.lifelab.playtest`；版本 `1.0`；2026-12-01 13:27 CST 按 13:09 角色源码重建成功，包含中文/英文点击短台词、摸头回应、本地手动停止计数与双语虚构冒险目录；包内 `AdventureBehavior.json` 与共享目录逐字节一致 |
 | 签名 | `codesign --verify --deep --strict` 通过；Apple Development: Zhong Yunxiao；Team `3WZ3M92KDJ` |
 | 包内能力 | 签名仅含 application identifier、team identifier、`get-task-allow`；不含 HealthKit、App Group、Sign in with Apple；`WildboundHealthImportEnabled=false`，日记明确提示本包不可导入 Apple Health。可测触摸、离线日记、语音与本地记忆，不能据此验收健康导入、Widget 共享或真实 Apple 登录 |
 | 完整功能工程签名 | `project.yml` 已为主 App 与 Widget 固定现有签名团队 `3WZ3M92KDJ` 并启用自动签名，`xcodebuild -showBuildSettings` 均已核对。2026-12-01 不再额外传 Team、仅用 `-allowProvisioningUpdates` 重建仍失败：Xcode 报 `No Accounts`；现有通用描述文件不含 App Groups、HealthKit、Sign in with Apple，且不支持 `group.com.wildbound.lifelab`。需在 Xcode 登录开发者账户并取得对应能力描述文件后重建 |
-| 目标设备 | iPhone 14 Pro Max，2026-12-01 12:23 CoreDevice 仍显示 `unavailable`；先前 USB 设备枚举未发现 iPhone。新版未安装，已请用户重新连接 |
-| 自动化基线 | 本轮冒险双语目录与服务端认证修复后，服务端集成 84/84、完整 Python 265/265、文档契约 9/9 通过。iOS 冒险目录定向通过；12:08 开始的隔离模拟器全套使用稳定源码，最终 **165/167 通过**，耳尖触摸和反向转身后的尾尖触摸两项角色动画 UI 未达到动作断言。当前源码的完整 iOS 绿色结果待角色触点修复后复验。模拟器结果不替代下述真机项目 |
+| 目标设备 | iPhone 14 Pro Max，2026-12-01 13:32 CoreDevice 仍显示 `unavailable`；先前 USB 设备枚举未发现 iPhone。新版未安装，已请用户重新连接 |
+| 自动化基线 | 锁定依赖重装后，服务端集成 **84/84**、完整 Python **272/272** 通过；恢复任务文档后的冒险/文档契约定向 **17/17** 通过。13:13 隔离模拟器完整 iOS 回归 **168/168**；仓库 `./script/test.sh` 独立复验结果包 `Test-Wildbound-2026.12.01_13-28-16-+0800.xcresult` 亦为 **168/168**，脚本退出码 0。模拟器结果不替代下述真机项目 |
 | 桌面试玩 | 独立 `Wildbound Playtest iPhone`（iOS 26.5，UDID `DFFC0B9D-73E1-480C-B05A-948273273881`）已安装并启动 Release 模拟器包 `com.wildbound.lifelab`；07:31 截图 `/tmp/wildbound-playtest-release.png` 确认宠物主界面正常显示且无美术调试按钮。此构建未签正式 entitlement，不能替代手机授权/性能/语音听感验收 |
 
 ## 真机执行状态
