@@ -217,6 +217,8 @@ final class LifeLabUITests: XCTestCase {
         frame.name = "Forest Spirit v13 self-contained jump diagnostic"
         frame.lifetime = .keepAlways
         add(frame)
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
     }
 
     func testForestSpiritV13USDFrame16DeformsOnPhone() {

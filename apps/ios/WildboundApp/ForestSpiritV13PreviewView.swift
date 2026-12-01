@@ -94,24 +94,41 @@ final class ForestSpiritV13PreviewController: ObservableObject {
 
     func playJump() {
         guard let owner, let jump else { setStatus("Jump unavailable"); return }
-        let initialRoot = rootTranslation()
+        guard let initialRoot = rootTranslation() else {
+            setStatus("Jump root unavailable")
+            return
+        }
         playbackID = UUID()
         let current = playbackID
         playback?.stop()
         playback = owner.playAnimation(jump, transitionDuration: 0.12,
                                        startsPaused: false)
         setStatus("Previewing Jump")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { [weak self] in
-            guard let self, self.playbackID == current,
-                  let initialRoot, let currentRoot = self.rootTranslation() else { return }
-            self.setStatus(simd_distance(initialRoot, currentRoot) > 0.04
-                           ? "Jump moved" : "Jump root did not move")
+        sampleJumpRoot(initialRoot, playbackID: current,
+                       until: Date().addingTimeInterval(max(0.3, jump.definition.duration)))
+    }
+
+    private func sampleJumpRoot(_ initialRoot: SIMD3<Float>, playbackID current: UUID,
+                                until deadline: Date, observedMotion: Bool = false) {
+        guard playbackID == current else { return }
+        let moved = observedMotion || rootTranslation().map {
+            simd_distance(initialRoot, $0) > 0.04
+        } == true
+        if Date() < deadline {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in
+                self?.sampleJumpRoot(initialRoot, playbackID: current,
+                                     until: deadline, observedMotion: moved)
+            }
+            return
         }
-        DispatchQueue.main.asyncAfter(
-            deadline: .now() + max(0.3, jump.definition.duration) + 0.25
-        ) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
             guard let self, self.playbackID == current else { return }
             self.playIdle()
+            self.setStatus(moved ? "Jump moved" : "Jump root did not move")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                guard let self, self.playbackID == current else { return }
+                self.setStatus(self.jumpReady ? "Animated, jump ready" : "Animated")
+            }
         }
     }
 
