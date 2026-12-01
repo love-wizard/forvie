@@ -295,7 +295,7 @@ struct LifeLabView: View {
         _ = try? LocalVisitStore(directory: directory).recordManualVoiceStop(petID: petID)
     }
 
-    private func recordActiveVisit() {
+    private func recordActiveVisit(historyEnabled: Bool? = nil) {
         Task {
             let connection = CompanionCloudConnectionStore(
                 directory: LocalPetStore.defaultDirectory())
@@ -316,7 +316,7 @@ struct LifeLabView: View {
             let isNewPet = try petStore.snapshot().identity == nil
             let identity = try petStore.createDemoIdentity()
             let sessionID = UUID()
-            if visitHistoryEnabled {
+            if historyEnabled ?? visitHistoryEnabled {
                 try LocalVisitStore(directory: directory).record(
                     petID: identity.petID, sessionID: sessionID, at: Date(), isNewPet: isNewPet
                 )
@@ -335,7 +335,7 @@ struct LifeLabView: View {
             // A change in Settings is an explicit foreground interaction.
             // The parent scene can briefly report inactive while the sheet is
             // presented, but enabling history still needs its first visit.
-            recordActiveVisit()
+            recordActiveVisit(historyEnabled: true)
         } else {
             do {
                 try LocalVisitStore(directory: LocalPetStore.defaultDirectory())

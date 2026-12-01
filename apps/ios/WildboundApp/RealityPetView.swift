@@ -877,6 +877,10 @@ final class RealityPetController: NSObject {
 
     private func scheduleAmbientMotion(after delay: TimeInterval = AmbientPetMotion.firstDelay) {
         ambientWork?.cancel()
+        #if DEBUG
+        // Keep interaction probes independent of ambient motion timing on CI.
+        if ProcessInfo.processInfo.arguments.contains("-disableAmbientPetMotion") { return }
+        #endif
         guard !reduceMotion, nodAnimation != nil, headShakeAnimation != nil else { return }
         let work = DispatchWorkItem { [weak self] in self?.playAmbientMotionIfIdle() }
         ambientWork = work

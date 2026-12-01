@@ -781,6 +781,7 @@ final class LifeLabUITests: XCTestCase {
 
     func testBodyTapWagsSkinnedTail() {
         let app = XCUIApplication()
+        app.launchArguments.append("-disableAmbientPetMotion")
         app.launch()
 
         let pet = app.otherElements["realForestSpirit"]
@@ -1115,11 +1116,13 @@ final class LifeLabUITests: XCTestCase {
         app.buttons["Settings"].tap()
         let visitSwitch = app.switches["visitHistoryToggle"]
         XCTAssertTrue(visitSwitch.waitForExistence(timeout: 5))
+        let switchControl = visitSwitch.descendants(matching: .switch).element(boundBy: 0)
+        XCTAssertTrue(switchControl.exists)
         if visitSwitch.value as? String != "1" {
-            visitSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            switchControl.tap()
         }
         XCTAssertEqual(visitSwitch.value as? String, "1")
-        visitSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        switchControl.tap()
         XCTAssertEqual(visitSwitch.value as? String, "0")
         app.buttons["Done"].tap()
         app.terminate()
@@ -1127,8 +1130,8 @@ final class LifeLabUITests: XCTestCase {
         XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
         app.buttons["Settings"].tap()
         XCTAssertEqual(app.switches["visitHistoryToggle"].value as? String, "0")
-        app.switches["visitHistoryToggle"]
-            .coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        app.switches["visitHistoryToggle"].descendants(matching: .switch)
+            .element(boundBy: 0).tap()
         // Restore the shared test preference.
     }
 
