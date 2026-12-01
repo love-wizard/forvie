@@ -1,0 +1,13 @@
+{
+  "status": "topology probe only; needs sculpt, retopology, materials and rig",
+  "source": "art/tide02/blockout-v1/tide02-blockout-v1.blend",
+  "voxel_size": 0.028,
+  "vertices": 7002,
+  "triangles": 14000,
+  "source_connected_components": 1,
+  "uv_layers": 1,
+  "materials": 1,
+  "bones": 0,
+  "shape_keys": 0,
+  "actions": 0
+}

@@ -1,0 +1,28 @@
+{
+  "asset": "pixal3d-forest01-original.glb",
+  "vertices": 698326,
+  "triangles": 969888,
+  "mesh_components": 21594,
+  "largest_component_fraction": 0.0062,
+  "bones": [],
+  "shape_keys": [],
+  "actions": [],
+  "missing_actions": [
+    "Groom",
+    "Held",
+    "Idle",
+    "Look",
+    "Nod",
+    "Shake",
+    "TurnHop"
+  ],
+  "face_controls": {
+    "blink": false,
+    "mouth": false,
+    "smile": false,
+    "surprise": false,
+    "tongue": false
+  },
+  "four_paw_controls": false,
+  "ready_for_expression_and_groom_review": false
+}

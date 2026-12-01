@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" role="img" aria-labelledby="title desc">
+  <title id="title">Wildbound logo</title>
+  <desc id="desc">An organic mountain path monogram beside the Wildbound wordmark.</desc>
+  <g fill="none" stroke="#183D30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33 148 72 73c4-8 10-8 15 0l40 68 43-68c5-8 11-8 16 0l39 75" stroke-width="17"/>
+    <path d="M40 173c26 14 44 16 62 3 15-11 22-9 36 2 17 14 34 11 54-3 13-9 24-10 37-3" stroke-width="12"/>
+  </g>
+  <path d="M127 42c2 9 8 15 18 17-10 2-16 8-18 17-2-9-8-15-18-17 10-2 16-8 18-17Z" fill="#D99A3C"/>
+  <text x="276" y="165" fill="#183D30" font-family="Georgia, 'Times New Roman', serif" font-size="108" letter-spacing="-3">Wildbound</text>
+</svg>

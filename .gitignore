@@ -1,0 +1,41 @@
+# Unity generated files
+apps/unity/**/Library/
+apps/unity/**/Temp/
+apps/unity/**/Obj/
+apps/unity/**/Build/
+apps/unity/**/Builds/
+apps/unity/**/Logs/
+apps/unity/**/UserSettings/
+apps/unity/**/*.csproj
+apps/unity/**/*.sln
+
+# Local tooling
+.DS_Store
+
+# Godot generated files
+apps/godot/**/.godot/
+
+# Xcode and local test output
+apps/ios/**/xcuserdata/
+apps/ios/**/.build/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+
+# Generated visual reviews and large art experiments
+artifacts/
+art/**/candidates/
+art/**/fox-base/
+art/**/references/
+art/**/generation-inputs/
+
+# Local credentials and runtime state
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pem
+*.key
+*.sqlite
+*.sqlite3

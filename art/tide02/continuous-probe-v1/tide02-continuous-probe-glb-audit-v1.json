@@ -1,0 +1,28 @@
+{
+  "asset": "tide02-continuous-probe-v1.glb",
+  "vertices": 9736,
+  "triangles": 14000,
+  "mesh_components": 244,
+  "largest_component_fraction": 0.0458,
+  "bones": [],
+  "shape_keys": [],
+  "actions": [],
+  "missing_actions": [
+    "Groom",
+    "Held",
+    "Idle",
+    "Look",
+    "Nod",
+    "Shake",
+    "TurnHop"
+  ],
+  "face_controls": {
+    "blink": false,
+    "mouth": false,
+    "smile": false,
+    "surprise": false,
+    "tongue": false
+  },
+  "four_paw_controls": false,
+  "ready_for_expression_and_groom_review": false
+}

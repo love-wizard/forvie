@@ -1,0 +1,183 @@
+"""Author a native-rig, in-place walk or diagonal trot from pet parameters.
+
+blender -b --python script/build-looping-gait.py -- source.blend profile.json out.blend
+This creates an editable IK action for visual review; do not export before baking.
+"""
+
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Quaternion, Vector
+
+
+source, profile_path, output = map(Path, sys.argv[sys.argv.index("--") + 1:])
+profile = json.loads(profile_path.read_text())
+assert profile["schema"] == 1
+assert profile["frames"] >= 25 and 0 < profile["swing_fraction"] < 0.65
+assert 0 < profile["stride_m"] < 0.3 and 0 < profile["lift_m"] < 0.15
+assert len(profile["limbs"]) == 4
+bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
+scene = bpy.context.scene
+arm = bpy.data.objects[profile["armature"]]
+mesh = bpy.data.objects[profile["mesh"]]
+arm.animation_data_create()
+arm.animation_data.action = None
+for bone in arm.pose.bones:
+    bone.location = (0, 0, 0)
+    bone.rotation_mode = "QUATERNION"
+    bone.rotation_quaternion = (1, 0, 0, 0)
+    bone.scale = (1, 1, 1)
+scene.frame_set(1)
+bpy.context.view_layer.update()
+
+
+def smoothstep(t):
+    t = min(1.0, max(0.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def local_axis(bone, world_axis):
+    return bone.bone.matrix_local.to_quaternion().inverted() @ (
+        arm.matrix_world.to_quaternion().inverted() @ world_axis
+    )
+
+
+targets = {}
+rest = {}
+phases = {}
+for limb in profile["limbs"]:
+    name = limb["name"]
+    assert name not in targets and 0 <= limb["phase"] < 1
+    lower = arm.pose.bones[f"{name}_lower"]
+    paw = arm.pose.bones[f"{name}_paw"]
+    target = bpy.data.objects.new(f"WB_gait_ankle_{name}", None)
+    scene.collection.objects.link(target)
+    target.location = arm.matrix_world @ lower.tail
+    target.empty_display_size = 0.012
+    ik = lower.constraints.new("IK")
+    ik.name = "Gait ankle contact"
+    ik.target = target
+    ik.chain_count = 2
+    ik.use_stretch = False
+    level = bpy.data.objects.new(f"WB_gait_level_{name}", None)
+    scene.collection.objects.link(level)
+    level.rotation_mode = "QUATERNION"
+    level.rotation_quaternion = (arm.matrix_world @ paw.matrix).to_quaternion()
+    hold = paw.constraints.new("COPY_ROTATION")
+    hold.name = "Gait level paw"
+    hold.target = level
+    hold.owner_space = hold.target_space = "WORLD"
+    targets[name] = target
+    rest[name] = target.location.copy()
+    phases[name] = limb["phase"]
+
+root = arm.pose.bones["root"]
+spine = arm.pose.bones["spine"]
+head = arm.pose.bones["head"]
+tail = arm.pose.bones["tail_1"]
+action = bpy.data.actions.new(profile["action"])
+action.use_fake_user = True
+arm.animation_data.action = action
+frames = profile["frames"]
+swing = profile["swing_fraction"]
+stride = profile["stride_m"]
+lift = profile["lift_m"]
+for frame in range(1, frames + 1):
+    t = (frame - 1) / (frames - 1)
+    root.location = local_axis(root, Vector((
+        0,
+        profile["body_sway_m"] * math.sin(2 * math.pi * t),
+        profile["body_bob_m"] * (1 - math.cos(4 * math.pi * t)) / 2,
+    )))
+    root.keyframe_insert(data_path="location", frame=frame)
+    for name, target in targets.items():
+        phase = (t - phases[name]) % 1
+        if phase < swing:
+            progress = smoothstep(phase / swing)
+            x = stride * (progress - 0.5)
+            z = lift * math.sin(math.pi * phase / swing)
+        else:
+            progress = (phase - swing) / (1 - swing)
+            x = stride * (0.5 - progress)
+            z = 0
+        target.location = rest[name] + Vector((x, 0, z))
+        target.keyframe_insert(data_path="location", frame=frame)
+    sway = math.sin(2 * math.pi * t)
+    pitch = math.sin(4 * math.pi * t)
+    spine.rotation_quaternion = (
+        Quaternion(local_axis(spine, Vector((0, 1, 0))),
+                   math.radians(profile["spine_pitch_degrees"] * pitch)) @
+        Quaternion(local_axis(spine, Vector((0, 0, 1))),
+                   math.radians(profile["spine_yaw_degrees"] * sway))
+    )
+    head.rotation_quaternion = Quaternion(
+        local_axis(head, Vector((0, 1, 0))),
+        math.radians(-profile["head_counter_degrees"] * pitch)
+    )
+    tail.rotation_quaternion = Quaternion(local_axis(tail, Vector((0, 0, 1))),
+                                           math.radians(profile["tail_sway_degrees"] *
+                                                        math.sin(2 * math.pi * t + 0.8)))
+    for bone in (spine, head, tail):
+        bone.keyframe_insert(data_path="rotation_quaternion", frame=frame)
+
+max_ankle_error = 0.0
+worst_ankle = None
+lowest_z = 10.0
+first = last = None
+first_vertices = last_vertices = None
+max_lifts = {name: 0.0 for name in targets}
+airborne_frames = []
+for frame in range(1, frames + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    ankles = {name: (arm.matrix_world @ arm.pose.bones[f"{name}_lower"].tail).copy()
+              for name in targets}
+    for name in targets:
+        error = (ankles[name] - targets[name].location).length
+        if error > max_ankle_error:
+            max_ankle_error, worst_ankle = error, [frame, name]
+    for name in targets:
+        max_lifts[name] = max(max_lifts[name], ankles[name].z - rest[name].z)
+    if all(ankles[name].z - rest[name].z > 0.01 for name in targets):
+        airborne_frames.append(frame)
+    evaluated = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    data = evaluated.to_mesh()
+    vertices = [evaluated.matrix_world @ vertex.co for vertex in data.vertices]
+    lowest_z = min(lowest_z, *(vertex.z for vertex in vertices))
+    evaluated.to_mesh_clear()
+    if frame == 1:
+        first = ankles
+        first_vertices = vertices
+    if frame == frames:
+        last = ankles
+        last_vertices = vertices
+
+seam = max((last[name] - first[name]).length for name in targets)
+mesh_seam = max((end - start).length for start, end
+                in zip(first_vertices, last_vertices))
+report = {"source": str(source), "profile": str(profile_path),
+          "action": action.name, "bones": len(arm.data.bones),
+          "frames": [1, frames], "root_advance_m": 0.0,
+          "loop_seam_m": round(seam, 6),
+          "mesh_loop_seam_m": round(mesh_seam, 6),
+          "max_ankle_error_m": round(max_ankle_error, 6),
+          "worst_ankle": worst_ankle,
+          "max_lift_m": {name: round(value, 6) for name, value in max_lifts.items()},
+          "airborne_frames": airborne_frames,
+          "lowest_mesh_z_m": round(lowest_z, 6),
+          "status": f"editable_{profile.get('gait', 'walk')}_loop_visual_review_required"}
+assert max_ankle_error < 0.002 and seam < 0.001, report
+assert mesh_seam < 0.002, report
+assert all(value > lift * 0.8 for value in max_lifts.values()), report
+assert lowest_z >= profile["floor_z_m"] - 0.015, report
+scene.frame_start = 1
+scene.frame_end = frames
+scene.render.fps = profile["fps"]
+scene.frame_set(1)
+bpy.context.preferences.filepaths.save_version = 0
+bpy.ops.wm.save_as_mainfile(filepath=str(output.resolve()))
+output.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n")
+print("LOOPING_GAIT " + json.dumps(report))

@@ -1,0 +1,1164 @@
+import XCTest
+
+final class LifeLabUITests: XCTestCase {
+    func testHeadTapShowsCuriousExpressionAndRecovers() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritCuriousPreviewProbe")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let neutral = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        neutral.name = "Forest Spirit head tap neutral"
+        neutral.lifetime = .keepAlways
+        add(neutral)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.45))
+            .press(forDuration: 0.1)
+        expectation(for: NSPredicate(format: "value == %@", "Curious, head tilted"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let peak = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        peak.name = "Forest Spirit head tap curious peak"
+        peak.lifetime = .keepAlways
+        add(peak)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, curious motion complete"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Forest Spirit head tap recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testCuriousLookPreviewTiltsHeadAndReturnsToNeutral() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritCuriousPreviewProbe")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let neutral = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        neutral.name = "Forest Spirit Curious neutral"
+        neutral.lifetime = .keepAlways
+        add(neutral)
+        let button = app.buttons["preview-CuriousLook"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        button.tap()
+        expectation(for: NSPredicate(format: "value == %@", "Previewing CuriousLook, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let peak = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        peak.name = "Forest Spirit Curious peak"
+        peak.lifetime = .keepAlways
+        add(peak)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 6)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Forest Spirit Curious recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testShippedSplitFaceCanBeComparedWithOriginalV10() {
+        let baseline = XCUIApplication()
+        baseline.launchArguments.append("-forestSpiritV10ReferencePreview")
+        baseline.launch()
+        let baselinePet = baseline.otherElements["realForestSpirit"]
+        XCTAssertTrue(baselinePet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: baselinePet)
+        waitForExpectations(timeout: 20)
+        let baselineFrame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        baselineFrame.name = "Forest Spirit original v10 neutral phone baseline"
+        baselineFrame.lifetime = .keepAlways
+        add(baselineFrame)
+        baseline.terminate()
+
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritFaceAtlasPreview")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, split face reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit shipped split face neutral phone preview"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testClosedFacePreviewLoadsAndCanAnimate() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritFaceClosedPreview")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@",
+                                     "Animated, closed face reactions ready"), evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit closed face phone preview"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testBlinkMaterialPreviewRestoresOpenFace() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritBlinkPreview")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Blink preview ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        XCTAssertEqual(pet.value as? String, "Blink preview ready")
+        let button = app.buttons["previewForestSpiritBlink"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        button.tap()
+        let returned = NSPredicate(format: "value == %@", "Blink preview ready")
+        expectation(for: returned, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit blink preview recovered"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testIdlePetAutomaticallyBlinksAndReopens() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritAutoBlinkProbe")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let recovered = NSPredicate(format: "value == %@", "Automatic blink recovered")
+        expectation(for: recovered, evaluatedWith: pet)
+        waitForExpectations(timeout: 15)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit automatic blink recovered"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testForestSpiritV13JumpPreviewLoadsMatchedRigAndMovesRoot() {
+        let app = XCUIApplication()
+        app.launch()
+        let open = app.buttons["openForestSpiritV13Preview"]
+        XCTAssertTrue(open.waitForExistence(timeout: 15))
+        open.tap()
+        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let jump = app.buttons["forestSpiritV13Jump"]
+        XCTAssertTrue(jump.isEnabled)
+        jump.tap()
+        let moved = NSPredicate(format: "value == %@", "Jump moved")
+        expectation(for: moved, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit v13 directional jump preview"
+        frame.lifetime = .keepAlways
+        add(frame)
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+    }
+
+    func testForestSpiritV13ApexSeekMovesRootAndForelegJoints() {
+        let app = XCUIApplication()
+        app.launch()
+        let open = app.buttons["openForestSpiritV13Preview"]
+        XCTAssertTrue(open.waitForExistence(timeout: 15))
+        open.tap()
+        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let apex = app.buttons["forestSpiritV13ApexHold"]
+        XCTAssertTrue(apex.isEnabled)
+        apex.tap()
+        let held = NSPredicate(format: "value == %@", "Jump apex held")
+        expectation(for: held, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+    }
+
+    func testForestSpiritV13FullJumpProbeLoadsAndMovesRoot() {
+        let app = XCUIApplication()
+        app.launch()
+        let open = app.buttons["openForestSpiritV13Preview"]
+        XCTAssertTrue(open.waitForExistence(timeout: 15))
+        open.tap()
+        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let full = app.buttons["forestSpiritV13FullJumpProbe"]
+        XCTAssertTrue(full.exists)
+        full.tap()
+        let fullReady = NSPredicate(format: "value == %@", "Full jump probe ready")
+        expectation(for: fullReady, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let side = app.buttons["forestSpiritV13Side"]
+        side.tap()
+        let jump = app.buttons["forestSpiritV13Jump"]
+        jump.tap()
+        let moved = NSPredicate(format: "value == %@", "Jump moved")
+        expectation(for: moved, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit v13 self-contained jump diagnostic"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testForestSpiritV13USDFrame16DeformsOnPhone() {
+        let app = XCUIApplication()
+        app.launch()
+        let open = app.buttons["openForestSpiritV13Preview"]
+        XCTAssertTrue(open.waitForExistence(timeout: 15))
+        open.tap()
+        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        app.buttons["forestSpiritV13FullJumpProbe"].tap()
+        let fullReady = NSPredicate(format: "value == %@", "Full jump probe ready")
+        expectation(for: fullReady, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        app.buttons["forestSpiritV13Side"].tap()
+        app.buttons["forestSpiritV13USDFrame16"].tap()
+        let applied = NSPredicate(format: "value == %@", "USD frame 16 applied")
+        expectation(for: applied, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        Thread.sleep(forTimeInterval: 0.6)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit v13 sampled USD apex diagnostic"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testForestSpiritV13SampledJumpCanStart() {
+        let app = XCUIApplication()
+        app.launch()
+        let open = app.buttons["openForestSpiritV13Preview"]
+        XCTAssertTrue(open.waitForExistence(timeout: 15))
+        open.tap()
+        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        app.buttons["forestSpiritV13FullJumpProbe"].tap()
+        let fullReady = NSPredicate(format: "value == %@", "Full jump probe ready")
+        expectation(for: fullReady, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        app.buttons["forestSpiritV13Side"].tap()
+        app.buttons["forestSpiritV13SampledJump"].tap()
+        let playing = NSPredicate(format: "value == %@", "Playing sampled USD jump")
+        expectation(for: playing, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        Thread.sleep(forTimeInterval: 1.4)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit v13 sampled animation diagnostic"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testDuskstarPreviewLoadsAnimatedModel() {
+        let app = XCUIApplication()
+        app.launch()
+        let open = app.buttons["openDuskstarPreview"]
+        XCTAssertTrue(open.waitForExistence(timeout: 15))
+        open.tap()
+        let pet = app.otherElements["duskstarPreviewPet"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let animated = NSPredicate(format: "value == %@", "Animated")
+        expectation(for: animated, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let preview = app.buttons["duskstarEarFlick"]
+        XCTAssertTrue(preview.exists)
+        let enabled = NSPredicate(format: "enabled == true")
+        expectation(for: enabled, evaluatedWith: preview)
+        waitForExpectations(timeout: 20)
+        preview.tap()
+        let playing = NSPredicate(format: "value == %@", "Previewing EarFlick")
+        expectation(for: playing, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Duskstar ear animation preview"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testRotatingPetMakesItLookBackAtViewer() {
+        let app = XCUIApplication()
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let start = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.48))
+        let end = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.77, dy: 0.48))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        let heldGaze = NSPredicate(format: "value == %@", "Looking back, gaze held")
+        expectation(for: heldGaze, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        Thread.sleep(forTimeInterval: 2)
+        XCTAssertEqual(pet.value as? String, "Looking back, gaze held")
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit holds gaze after rotation"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testWalkLoopPreviewPlaysAndReturnsToIdle() {
+        let app = XCUIApplication()
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let preview = app.buttons["preview-WalkLoop_v6_baked"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        for _ in 0..<5 {
+            preview.tap()
+            if pet.value as? String == "Previewing WalkLoop_v6_baked" { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        XCTAssertEqual(pet.value as? String, "Previewing WalkLoop_v6_baked")
+        Thread.sleep(forTimeInterval: 0.8)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit in-place walk review"
+        frame.lifetime = .keepAlways
+        add(frame)
+
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+    }
+
+    func testListenPreviewPlaysAndReturnsToIdle() {
+        let app = XCUIApplication()
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let preview = app.buttons["preview-Listen"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        for _ in 0..<5 {
+            preview.tap()
+            if pet.value as? String == "Previewing Listen" { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        let playing = NSPredicate(format: "value == %@", "Previewing Listen")
+        expectation(for: playing, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        Thread.sleep(forTimeInterval: 0.9)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit listening review"
+        frame.lifetime = .keepAlways
+        add(frame)
+
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+    }
+
+    func testLookAroundPreviewPlaysAndReturnsToIdle() {
+        let app = XCUIApplication()
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Forest Spirit before look around"
+        before.lifetime = .keepAlways
+        add(before)
+        let preview = app.buttons["preview-HeadShake"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        preview.tap()
+        let playing = NSPredicate(format: "value == %@", "Previewing HeadShake, head moved")
+        expectation(for: playing, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let middle = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        middle.name = "Forest Spirit look around middle"
+        middle.lifetime = .keepAlways
+        add(middle)
+
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Forest Spirit look around recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testRaisePawPreviewPlaysAndReturnsToIdle() {
+        let app = XCUIApplication()
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let preview = app.buttons["preview-RaisePawV3"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Forest Spirit before raised paw preview"
+        before.lifetime = .keepAlways
+        add(before)
+        preview.tap()
+        let moved = NSPredicate(format: "value == %@", "Previewing RaisePawV3, paw responded")
+        expectation(for: moved, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit raised paw preview"
+        frame.lifetime = .keepAlways
+        add(frame)
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+
+        preview.tap()
+        expectation(for: moved, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.67))
+            .press(forDuration: 0.1)
+        let interrupted = NSPredicate(format: "value == %@", "Animated, tail motion complete")
+        expectation(for: interrupted, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        XCTAssertEqual(pet.value as? String, "Animated, tail motion complete")
+    }
+
+    func testBackPatPreviewClosesEyesAndRecovers() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritCuriousPreviewProbe"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let preview = app.buttons["preview-BackPatV3"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Back pat neutral"
+        before.lifetime = .keepAlways
+        add(before)
+        for _ in 0..<8 {
+            preview.tap()
+            if (pet.value as? String)?.contains("Previewing BackPatV3") == true { break }
+            Thread.sleep(forTimeInterval: 0.4)
+        }
+        let closed = NSPredicate(format: "value == %@",
+                                 "Previewing BackPatV3, relaxed eyes closed")
+        expectation(for: closed, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Back pat closed eye hold"
+        held.lifetime = .keepAlways
+        add(held)
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Back pat recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testEarFlickPreviewKeepsFaceStable() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let preview = app.buttons["preview-EarFlick"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        for _ in 0..<5 {
+            preview.tap()
+            if pet.value as? String == "Previewing EarFlick" { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        XCTAssertEqual(pet.value as? String, "Previewing EarFlick")
+        Thread.sleep(forTimeInterval: 1.25)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit corrected right ear flick"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testManualAdventureIsLabeledAsUserReportAndSaved() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-soundEnabled", "YES"]
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        app.buttons["Adventure journal"].tap()
+        XCTAssertTrue(app.navigationBars["Adventure journal"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Import recent workouts"].exists)
+        app.buttons["saveAdventure"].tap()
+        XCTAssertTrue(app.staticTexts["Your report · Walk"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Adventure saved"].exists)
+        XCTAssertTrue(app.staticTexts["Fictional story"].exists)
+        let hearVoice = app.buttons["hearCompanionVoice"]
+        for _ in 0..<3 where !hearVoice.exists { app.swipeUp() }
+        XCTAssertTrue(hearVoice.waitForExistence(timeout: 5))
+        hearVoice.tap()
+        let stopVoice = app.buttons["stopCompanionVoice"]
+        XCTAssertTrue(stopVoice.waitForExistence(timeout: 5))
+        stopVoice.tap()
+        app.buttons["rememberStory"].tap()
+        XCTAssertTrue(app.staticTexts["Saved to this iPhone's companion memories"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        app.buttons["Adventure journal"].tap()
+        let recentWalk = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Walk · ")
+        ).firstMatch
+        for _ in 0..<6 where !recentWalk.exists { app.swipeUp() }
+        XCTAssertTrue(recentWalk.waitForExistence(timeout: 5), app.debugDescription)
+    }
+
+    func testSavedMemoryCanBeEditedAfterJournalReopen() {
+        let app = XCUIApplication()
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        app.buttons["Adventure journal"].tap()
+        app.buttons["saveAdventure"].tap()
+        let remember = app.buttons["rememberStory"]
+        for _ in 0..<4 where !remember.exists { app.swipeUp() }
+        XCTAssertTrue(remember.waitForExistence(timeout: 5), app.debugDescription)
+        remember.tap()
+        XCTAssertTrue(app.staticTexts["Saved to this iPhone's companion memories"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        app.buttons["Adventure journal"].tap()
+        let recentWalk = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Walk · ")
+        ).firstMatch
+        for _ in 0..<6 where !recentWalk.exists { app.swipeUp() }
+        XCTAssertTrue(recentWalk.waitForExistence(timeout: 5))
+        recentWalk.tap()
+        XCTAssertTrue(app.staticTexts["Saved to this iPhone's companion memories"].waitForExistence(timeout: 5))
+        let edit = app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH %@", "editMemory_")
+        ).firstMatch
+        for _ in 0..<5 where !edit.exists { app.swipeUp() }
+        XCTAssertTrue(edit.waitForExistence(timeout: 5), app.debugDescription)
+        edit.tap()
+        let editor = app.descendants(matching: .any)["memoryEditor"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        editor.tap()
+        editor.typeText(" revised")
+        app.buttons["saveMemoryEdit"].tap()
+        XCTAssertTrue(app.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS %@", "revised")
+        ).firstMatch.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Your edited fictional story"].exists)
+        XCTAssertTrue(app.buttons["exportMemories"].exists)
+    }
+
+    func testDeletedStoryMemoryStaysGoneAfterOfflineRelaunch() {
+        let app = XCUIApplication()
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        app.buttons["Adventure journal"].tap()
+        XCTAssertTrue(app.navigationBars["Adventure journal"].waitForExistence(timeout: 10))
+        app.buttons["saveAdventure"].tap()
+        XCTAssertTrue(app.staticTexts["Adventure saved"].waitForExistence(timeout: 10))
+        let remember = app.buttons["rememberStory"]
+        for _ in 0..<4 where !remember.exists { app.swipeUp() }
+        XCTAssertTrue(remember.waitForExistence(timeout: 5))
+        remember.tap()
+        XCTAssertTrue(app.staticTexts["Saved to this iPhone's companion memories"].waitForExistence(timeout: 5))
+        let delete = app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH %@", "deleteMemory_")
+        ).firstMatch
+        for _ in 0..<5 where !delete.exists { app.swipeUp() }
+        XCTAssertTrue(delete.waitForExistence(timeout: 5), app.debugDescription)
+        delete.tap()
+        XCTAssertTrue(remember.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Saved to this iPhone's companion memories"].exists)
+
+        app.terminate()
+        app.launch()
+        app.buttons["Adventure journal"].tap()
+        let recentWalk = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Walk · ")
+        ).firstMatch
+        for _ in 0..<6 where !recentWalk.exists { app.swipeUp() }
+        XCTAssertTrue(recentWalk.waitForExistence(timeout: 5))
+        recentWalk.tap()
+        let rememberAfterRelaunch = app.buttons["rememberStory"]
+        for _ in 0..<4 where !rememberAfterRelaunch.exists { app.swipeUp() }
+        XCTAssertTrue(rememberAfterRelaunch.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertFalse(app.staticTexts["Saved to this iPhone's companion memories"].exists)
+        XCTAssertFalse(app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH %@", "deleteMemory_")
+        ).firstMatch.exists)
+    }
+
+    func testActivityMemoryRequiresConfirmationAndKeepsReportLabel() {
+        let app = XCUIApplication()
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        app.buttons["Adventure journal"].tap()
+        XCTAssertTrue(app.navigationBars["Adventure journal"].waitForExistence(timeout: 10))
+        let save = app.buttons["saveAdventure"]
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        save.tap()
+        XCTAssertTrue(app.staticTexts["Adventure saved"].waitForExistence(timeout: 10),
+                      app.debugDescription)
+        let remember = app.buttons["rememberActivity"]
+        for _ in 0..<4 where !remember.exists { app.swipeUp() }
+        XCTAssertTrue(remember.waitForExistence(timeout: 5))
+        remember.tap()
+        XCTAssertTrue(app.navigationBars["Confirm memory"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Your report · saved by you"].exists)
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(remember.waitForExistence(timeout: 5))
+        remember.tap()
+        app.buttons["confirmActivityMemory"].tap()
+        XCTAssertTrue(app.staticTexts["Activity saved to this iPhone's companion memories"].waitForExistence(timeout: 5))
+        let reportLabel = app.staticTexts["Your report · saved by you"]
+        for _ in 0..<5 where !reportLabel.exists { app.swipeUp() }
+        XCTAssertTrue(reportLabel.waitForExistence(timeout: 5))
+    }
+
+    func testRealForestSpiritLoadsWithAnimation() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let loaded = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: loaded, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        XCTAssertEqual(pet.value as? String, "Animated, reactions ready")
+    }
+
+    func testStrokeStartsSkinnedPetReaction() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let head = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.45))
+        let chest = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.54))
+        head.press(forDuration: 0.1, thenDragTo: chest)
+        XCTAssertEqual(pet.value as? String, "Petting")
+        let responded = NSPredicate(format: "value == %@", "Petting, head responded")
+        expectation(for: responded, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit PetLean on touch"
+        frame.lifetime = .keepAlways
+        add(frame)
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 6)
+        XCTAssertEqual(pet.value as? String, "Animated, reactions ready")
+    }
+
+    func testContentLeanMovesHeadAndRecovers() {
+        let app = XCUIApplication()
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let neutralFrame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        neutralFrame.name = "Forest Spirit Content lean neutral"
+        neutralFrame.lifetime = .keepAlways
+        add(neutralFrame)
+        let head = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.45))
+        let chest = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.54))
+        head.press(forDuration: 0.1, thenDragTo: chest)
+        let responded = NSPredicate(format: "value == %@", "Petting, head responded")
+        expectation(for: responded, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit Content lean peak"
+        frame.lifetime = .keepAlways
+        add(frame)
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 6)
+        let recoveredFrame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recoveredFrame.name = "Forest Spirit Content lean recovered"
+        recoveredFrame.lifetime = .keepAlways
+        add(recoveredFrame)
+    }
+
+    func testBodyStrokeWagsTailInsteadOfStartingHeadPetting() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let chest = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.59))
+        let lowerChest = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.66))
+        chest.press(forDuration: 0.1, thenDragTo: lowerChest)
+        XCTAssertNotEqual(pet.value as? String, "Petting")
+        let reacted = NSPredicate(format: "value == %@", "Tail responded")
+        expectation(for: reacted, evaluatedWith: pet)
+        waitForExpectations(timeout: 2)
+        let responding = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        responding.name = "Forest Spirit body stroke tail reaction"
+        responding.lifetime = .keepAlways
+        add(responding)
+        let completed = NSPredicate(format: "value == %@", "Animated, tail motion complete")
+        expectation(for: completed, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit body stroke recovered"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testPettingFaceClosesAndRecovers() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritPettingFaceProbe")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let head = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.45))
+        let chest = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.54))
+        head.press(forDuration: 0.1, thenDragTo: chest)
+        let closed = NSPredicate(format: "value == %@", "Petting face closed")
+        expectation(for: closed, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let closedFrame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        closedFrame.name = "Forest Spirit held comfort expression"
+        closedFrame.lifetime = .keepAlways
+        add(closedFrame)
+        let recovered = NSPredicate(format: "value == %@", "Petting face recovered")
+        expectation(for: recovered, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit petting face recovered"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testLiftFoldsAndUnfoldsPaws() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.53))
+            .press(forDuration: 1.25)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit landing with articulated paws"
+        frame.lifetime = .keepAlways
+        add(frame)
+        let completed = NSPredicate(format: "value == %@", "Animated, lift motion complete")
+        expectation(for: completed, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        XCTAssertEqual(pet.value as? String, "Animated, lift motion complete")
+    }
+
+    func testBodyTapWagsSkinnedTail() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.63))
+            .press(forDuration: 0.1)
+        let completed = NSPredicate(format: "value == %@", "Animated, tail motion complete")
+        expectation(for: completed, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        XCTAssertEqual(pet.value as? String, "Animated, tail motion complete")
+    }
+
+    func testTurnedTailTipTapWagsTailAndReturnsToIdle() {
+        let app = XCUIApplication()
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let start = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.48))
+        let end = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.77, dy: 0.48))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        let heldGaze = NSPredicate(format: "value == %@", "Looking back, gaze held")
+        expectation(for: heldGaze, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+
+        Thread.sleep(forTimeInterval: 1.0)
+
+        let turned = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        turned.name = "Forest Spirit exposed tail before touch"
+        turned.lifetime = .keepAlways
+        add(turned)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.36, dy: 0.64))
+            .press(forDuration: 0.1)
+        let heldResponse = NSPredicate(format: "value == %@", "Tail responded, gaze held")
+        expectation(for: heldResponse, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let reacting = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        reacting.name = "Forest Spirit tail response after tip touch"
+        reacting.lifetime = .keepAlways
+        add(reacting)
+        let completed = NSPredicate(format: "value == %@", "Animated, tail tip motion complete")
+        expectation(for: completed, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        XCTAssertEqual(pet.value as? String, "Animated, tail tip motion complete")
+    }
+
+    func testTurnedBackTapSettlesWithClosedEyesAndRecovers() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritCuriousPreviewProbe", "-soundEnabled", "YES"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let start = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.48))
+        let end = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.77, dy: 0.48))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        let heldGaze = NSPredicate(format: "value == %@", "Looking back, gaze held")
+        expectation(for: heldGaze, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Forest Spirit exposed back before touch"
+        before.lifetime = .keepAlways
+        add(before)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.37, dy: 0.46))
+            .press(forDuration: 0.1)
+        let bow = NSPredicate(format: "value == %@", "Back touched, relaxed head bowed")
+        expectation(for: bow, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Forest Spirit back pat closed eyes"
+        held.lifetime = .keepAlways
+        add(held)
+        let complete = NSPredicate(format: "value == %@", "Animated, back pat complete")
+        expectation(for: complete, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Forest Spirit back pat recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testOppositeTurnTailTipKeepsHeldGaze() {
+        let app = XCUIApplication()
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let start = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.48))
+        let end = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.23, dy: 0.48))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        let heldGaze = NSPredicate(format: "value == %@", "Looking back, gaze held")
+        expectation(for: heldGaze, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Forest Spirit opposite exposed tail before touch"
+        before.lifetime = .keepAlways
+        add(before)
+
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.58, dy: 0.60))
+            .press(forDuration: 0.1)
+        let heldResponse = NSPredicate(format: "value == %@", "Tail responded, gaze held")
+        expectation(for: heldResponse, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let reacting = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        reacting.name = "Forest Spirit opposite tail response"
+        reacting.lifetime = .keepAlways
+        add(reacting)
+        let completed = NSPredicate(format: "value == %@", "Animated, tail tip motion complete")
+        expectation(for: completed, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+    }
+
+    func testEarTipTapMovesEarsAndReturnsToIdle() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-soundEnabled", "YES"]
+        app.launch()
+
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Forest Spirit before ear touch"
+        before.lifetime = .keepAlways
+        add(before)
+
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.35))
+            .press(forDuration: 0.1)
+        let completed = NSPredicate(format: "value == %@", "Animated, ear motion complete")
+        expectation(for: completed, evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        XCTAssertEqual(pet.value as? String, "Animated, ear motion complete")
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit ear tip touch"
+        frame.lifetime = .keepAlways
+        add(frame)
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+    }
+
+    func testIdlePetNodsWithoutTouch() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let moved = NSPredicate(format: "value == %@", "Nodding, head moved")
+        expectation(for: moved, evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit autonomous nod"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testSettingsPersistAfterRelaunch() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let settingsButton = app.buttons["Settings"]
+        XCTAssertTrue(settingsButton.waitForExistence(timeout: 5))
+        settingsButton.tap()
+
+        let soundSwitch = app.switches["Sound"]
+        // RealityKit can briefly consume a synthesized tap while the scene
+        // finishes becoming idle. Retry opening the sheet once, then assert.
+        if !soundSwitch.waitForExistence(timeout: 3) { settingsButton.tap() }
+        let hapticsSwitch = app.switches["Haptics"]
+        XCTAssertTrue(soundSwitch.waitForExistence(timeout: 5))
+        XCTAssertTrue(hapticsSwitch.exists)
+
+        let original = soundSwitch.value as? String
+        let slideFrom = soundSwitch.coordinate(
+            withNormalizedOffset: CGVector(dx: original == "1" ? 0.91 : 0.84, dy: 0.5))
+        let slideTo = soundSwitch.coordinate(
+            withNormalizedOffset: CGVector(dx: original == "1" ? 0.79 : 0.96, dy: 0.5))
+        slideFrom.press(forDuration: 0.05, thenDragTo: slideTo)
+        let updatedSwitch = app.switches["Sound"]
+        XCTAssertTrue(updatedSwitch.waitForExistence(timeout: 5), app.debugDescription)
+        let changedValue = NSPredicate(format: "value != %@", original ?? "")
+        if XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: changedValue, object: updatedSwitch
+        )], timeout: 2) != .completed {
+            slideFrom.press(forDuration: 0.05, thenDragTo: slideTo)
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: changedValue, object: updatedSwitch
+        )], timeout: 5), .completed)
+        let changed = updatedSwitch.value as? String
+        XCTAssertNotEqual(original, changed)
+
+        app.buttons["Done"].tap()
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(settingsButton.waitForExistence(timeout: 5))
+        settingsButton.tap()
+        if !app.switches["Sound"].waitForExistence(timeout: 3) { settingsButton.tap() }
+        let restoredValue = NSPredicate(format: "value == %@", changed ?? "")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: restoredValue, object: app.switches["Sound"]
+        )], timeout: 5), .completed)
+        XCTAssertEqual(app.switches["Sound"].value as? String, changed)
+
+        // Restore the previous preference for later manual checks.
+        let restore = app.switches["Sound"]
+        restore.coordinate(withNormalizedOffset: CGVector(
+            dx: original == "1" ? 0.84 : 0.91, dy: 0.5
+        )).press(forDuration: 0.05, thenDragTo: restore.coordinate(
+            withNormalizedOffset: CGVector(dx: original == "1" ? 0.96 : 0.79, dy: 0.5)))
+    }
+
+    func testCompanionTonePersistsAndCanResetWithoutChangingPet() {
+        let app = XCUIApplication()
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
+        app.buttons["Settings"].tap()
+        let tones = app.segmentedControls["personaTonePicker"]
+        XCTAssertTrue(tones.waitForExistence(timeout: 5), app.debugDescription)
+        tones.buttons["Warm"].tap()
+        XCTAssertTrue(app.staticTexts["Persona version 2"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
+        app.buttons["Settings"].tap()
+        let reloaded = app.segmentedControls["personaTonePicker"]
+        XCTAssertTrue(reloaded.buttons["Warm"].isSelected)
+        app.buttons["resetPersonaButton"].tap()
+        XCTAssertTrue(reloaded.buttons["Quiet"].isSelected)
+        XCTAssertTrue(app.staticTexts["Persona version 3"].waitForExistence(timeout: 5))
+    }
+
+    func testCompanionInitiativeDefaultsQuietAndPersistsForSamePet() {
+        let app = XCUIApplication()
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
+        app.buttons["Settings"].tap()
+        let initiative = app.segmentedControls["companionInitiativePicker"]
+        XCTAssertTrue(initiative.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(initiative.buttons["Quiet"].isSelected)
+        initiative.buttons["Occasional"].tap()
+        XCTAssertTrue(app.staticTexts["Persona version 2"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
+        app.buttons["Settings"].tap()
+        XCTAssertTrue(app.segmentedControls["companionInitiativePicker"]
+            .buttons["Occasional"].isSelected)
+        XCTAssertTrue(app.staticTexts["Persona version 2"].exists)
+    }
+
+    func testPilotSummaryExportRequiresLocalVisitHistory() {
+        let app = XCUIApplication()
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
+        app.buttons["Settings"].tap()
+        let historySwitch = app.switches["visitHistoryToggle"]
+        XCTAssertTrue(historySwitch.waitForExistence(timeout: 5))
+        if historySwitch.value as? String == "0" {
+            historySwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        let enabled = NSPredicate(format: "value == %@", "1")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: enabled, object: historySwitch
+        )], timeout: 5), .completed)
+        app.swipeUp()
+        XCTAssertTrue(app.descendants(matching: .any)["exportPilotSummary"]
+            .waitForExistence(timeout: 5), app.debugDescription)
+        // The first upward scroll leaves this switch in the middle of the Form.
+        // Scrolling back to the top puts its tap target under the home area.
+        XCTAssertTrue(historySwitch.isHittable)
+        historySwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        let disabled = NSPredicate(format: "value == %@", "0")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: disabled, object: app.switches["visitHistoryToggle"]
+        )], timeout: 5), .completed)
+        let export = app.descendants(matching: .any)["exportPilotSummary"]
+        let hidden = NSPredicate(format: "exists == false")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: hidden, object: export
+        )], timeout: 5), .completed)
+    }
+
+    func testDeletingCompanionSurvivesRelaunchUntilUserStartsAgain() {
+        let app = XCUIApplication()
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
+        app.buttons["Settings"].tap()
+        app.swipeUp()
+        let deleteButton = app.buttons["deleteCompanionData"]
+        XCTAssertTrue(deleteButton.waitForExistence(timeout: 5), app.debugDescription)
+        deleteButton.tap()
+        app.buttons["Delete companion data"].tap()
+        XCTAssertTrue(app.staticTexts["companionDeletedTitle"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.otherElements["realForestSpirit"].isHittable)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.staticTexts["companionDeletedTitle"].waitForExistence(timeout: 5))
+        app.buttons["startNewCompanion"].tap()
+        XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
+    }
+
+    func testLocalVisitHistoryCanBeTurnedOffWithoutRemovingPet() {
+        let app = XCUIApplication()
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
+        app.buttons["Settings"].tap()
+        let visitSwitch = app.switches["visitHistoryToggle"]
+        XCTAssertTrue(visitSwitch.waitForExistence(timeout: 5))
+        if visitSwitch.value as? String != "1" {
+            visitSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        XCTAssertEqual(visitSwitch.value as? String, "1")
+        visitSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(visitSwitch.value as? String, "0")
+        app.buttons["Done"].tap()
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
+        app.buttons["Settings"].tap()
+        XCTAssertEqual(app.switches["visitHistoryToggle"].value as? String, "0")
+        app.switches["visitHistoryToggle"]
+            .coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        // Restore the shared test preference.
+    }
+
+    func testCompanionOutingCanResumeAndCancelWithoutFakeActivity() {
+        let app = XCUIApplication()
+        app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
+        app.launch()
+        app.buttons["Adventure journal"].tap()
+        let begin = app.buttons["beginOuting"]
+        XCTAssertTrue(begin.waitForExistence(timeout: 5))
+        begin.tap()
+        XCTAssertTrue(app.buttons["finishOuting"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        app.buttons["Adventure journal"].tap()
+        XCTAssertTrue(app.buttons["finishOuting"].waitForExistence(timeout: 5))
+        app.buttons["cancelOuting"].tap()
+        XCTAssertTrue(app.buttons["beginOuting"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Adventure saved"].exists)
+    }
+}

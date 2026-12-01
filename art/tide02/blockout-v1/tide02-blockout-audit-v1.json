@@ -1,0 +1,17 @@
+{
+  "status": "silhouette blockout only; not rigged or animation-ready",
+  "approved_reference": "art/tide02/references/tide-spirit-turnaround-concept-v1.png",
+  "front_axis": "-Y",
+  "up_axis": "+Z",
+  "mesh_objects": 38,
+  "mesh_triangles_before_modifiers": 29464,
+  "armatures": 0,
+  "shape_keys": 0,
+  "actions": 0,
+  "review_views": [
+    "front",
+    "left",
+    "back",
+    "three-quarter"
+  ]
+}

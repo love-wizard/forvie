@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "asset_prefix": "WB_FS_v1.0",
+  "armature": "WB_FS_TRELLIS_deformation_probe",
+  "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+  "ground_z_m": -0.5,
+  "bone_map": {
+    "root": "root",
+    "spine": "spine",
+    "neck": "neck",
+    "head": "head",
+    "front_l_upper": "front_l_upper",
+    "front_l_lower": "front_l_lower",
+    "front_l_paw": "front_l_paw",
+    "front_r_upper": "front_r_upper",
+    "front_r_lower": "front_r_lower",
+    "front_r_paw": "front_r_paw",
+    "hind_l_upper": "hind_l_upper",
+    "hind_l_lower": "hind_l_lower",
+    "hind_l_paw": "hind_l_paw",
+    "hind_r_upper": "hind_r_upper",
+    "hind_r_lower": "hind_r_lower",
+    "hind_r_paw": "hind_r_paw",
+    "ear_l_base": "ear_l_base",
+    "ear_l_tip": "ear_l_tip",
+    "ear_r_base": "ear_r_base",
+    "ear_r_tip": "ear_r_tip",
+    "tail_1": "tail_1",
+    "tail_2": "tail_2",
+    "tail_3": "tail_3",
+    "tail_4": "tail_4"
+  },
+  "paw_bones": ["front_l_paw", "front_r_paw", "hind_l_paw", "hind_r_paw"],
+  "channel_scale": {},
+  "protected_regions": [
+    {"name": "right_face", "clip": "EarFlick", "frames": [38, 43, 48],
+     "bounds_min": [0.22, -0.22, 0.05], "bounds_max": [0.4, -0.005, 0.30],
+     "max_displacement_m": 0.0005},
+    {"name": "right_temple", "clip": "EarFlick", "frames": [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
+     "bounds_min": [0.17, -0.14, 0.31], "bounds_max": [0.22, -0.06, 0.39],
+     "max_displacement_m": 0.0005},
+    {"name": "right_forehead_seam", "clip": "EarFlick", "frames": [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
+     "bounds_min": [0.245, -0.085, 0.34], "bounds_max": [0.27, -0.06, 0.39],
+     "max_displacement_m": 0.0005}
+  ],
+  "review_camera": {
+    "center": [0, 0, -0.03],
+    "ortho_scale": 1.65,
+    "side_offset": [0.15, -2, 0.45],
+    "front_offset": [2, -0.18, 0.55]
+  },
+  "structural_gates": {
+    "planted_paw_drift_m": 0.002,
+    "loop_rotation_error_degrees": 0.05,
+    "ground_penetration_m": 0.01
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "asset": "forest01-pixal3d-rigged.glb",
+  "vertices": 264383,
+  "triangles": 240079,
+  "mesh_components": 16973,
+  "largest_component_fraction": 0.0068,
+  "bones": [
+    "Body",
+    "FrontLLower",
+    "FrontLPaw",
+    "FrontLUpper",
+    "FrontRLower",
+    "FrontRPaw",
+    "FrontRUpper",
+    "Head",
+    "HindLLower",
+    "HindLPaw",
+    "HindLUpper",
+    "HindRLower",
+    "HindRPaw",
+    "HindRUpper",
+    "Root",
+    "Tail"
+  ],
+  "shape_keys": [
+    "Blink"
+  ],
+  "actions": [
+    "Groom",
+    "Held",
+    "Idle",
+    "Look",
+    "Nod",
+    "Shake",
+    "TurnHop"
+  ],
+  "missing_actions": [],
+  "face_controls": {
+    "blink": true,
+    "mouth": false,
+    "smile": false,
+    "surprise": false,
+    "tongue": false
+  },
+  "four_paw_controls": true,
+  "ready_for_expression_and_groom_review": false
+}

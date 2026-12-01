@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "mesh_names": [
+    "WB_FS_continuous_face_panel",
+    "WB_FS_v1.0_continuous_mobile_probe"
+  ],
+  "landmarks": [
+    {
+      "name": "nose_front",
+      "origin": [
+        0.7,
+        -0.1,
+        0.12
+      ],
+      "direction": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mouth_upper",
+      "origin": [
+        0.7,
+        -0.1,
+        0.08
+      ],
+      "direction": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mouth_lower",
+      "origin": [
+        0.7,
+        -0.1,
+        0.06
+      ],
+      "direction": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mouth_left_corner",
+      "origin": [
+        0.7,
+        -0.14,
+        0.08
+      ],
+      "direction": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mouth_right_corner",
+      "origin": [
+        0.7,
+        -0.06,
+        0.08
+      ],
+      "direction": [
+        -1,
+        0,
+        0
+      ]
+    }
+  ]
+}

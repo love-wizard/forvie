@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 250" role="img" aria-labelledby="title desc">
+  <title id="title">Forvie logo</title>
+  <desc id="desc">An open nature gateway and winding path next to the Forvie name.</desc>
+  <g fill="none" stroke="#143D30" stroke-linecap="round">
+    <path d="M109 32C65 37 31 78 31 124c0 24 9 45 27 61" stroke-width="17"/>
+    <path d="M151 32c45 6 78 47 78 92 0 24-9 46-27 62" stroke-width="17"/>
+    <path d="M66 186c23-28 59-37 81-34 17 3 16 13 0 19-15 6-45 7-54 23-6 12 8 19 29 18 25-2 47-10 67-25" stroke-width="15"/>
+  </g>
+  <path d="M130 80c3 13 11 20 24 23-13 3-21 10-24 23-3-13-11-20-24-23 13-3 21-10 24-23Z" fill="#D99A3C"/>
+  <text x="287" y="170" fill="#143D30" font-family="Georgia, 'Times New Roman', serif" font-size="125" letter-spacing="-4">Forvie</text>
+</svg>

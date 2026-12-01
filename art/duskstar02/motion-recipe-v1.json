@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "description": "Duskstar Tapir motion pilot using the shared semantic compiler. This rig faces -Y, so pitch and ear axes differ from Forest 01. Only idle and ear movement are in scope for this visual probe.",
+  "channels": {
+    "neck_yaw": [["neck", "z", 1]],
+    "head_pitch": [["head", "x", 1]],
+    "tail_sway": [["tail_1", "z", 1], ["tail_2", "z", 0.65]],
+    "ear_l_flick": [["ear_l_base", "y", 1], ["ear_l_tip", "y", -0.45]],
+    "ear_r_flick": [["ear_r_base", "y", -1], ["ear_r_tip", "y", 0.45]]
+  },
+  "clips": [
+    {
+      "name": "Idle",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.008,
+      "review_frames": [1, 31, 61, 91, 121],
+      "fields": ["neck_yaw", "head_pitch", "tail_sway", "ear_l_flick", "ear_r_flick"],
+      "keys": [[1, 0, 0, 0, 0, 0], [31, 1.5, 1, 5, 2, 0], [61, 0, 0, -4, 0, 1], [91, -1.5, -1, 4, 0, -2], [121, 0, 0, 0, 0, 0]]
+    },
+    {
+      "name": "EarFlick",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.012,
+      "review_frames": [1, 16, 38, 61],
+      "fields": ["ear_l_flick", "ear_r_flick"],
+      "keys": [[1, 0, 0], [8, 5, 0], [16, -9, 0], [24, 3, 0], [30, 0, 0], [34, 0, 5], [38, 0, -9], [42, 0, 3], [61, 0, 0]]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "asset_prefix": "WB_DS_02",
+  "armature": "WB_DS_02_quadruped_rig_probe",
+  "mesh": "WB_DS_02_mobile_rig_probe",
+  "ground_z_m": -0.412,
+  "bone_map": {
+    "neck": "neck",
+    "head": "head",
+    "front_l_paw": "front_l_paw",
+    "front_r_paw": "front_r_paw",
+    "hind_l_paw": "hind_l_paw",
+    "hind_r_paw": "hind_r_paw",
+    "ear_l_base": "ear_l_base",
+    "ear_l_tip": "ear_l_tip",
+    "ear_r_base": "ear_r_base",
+    "ear_r_tip": "ear_r_tip",
+    "tail_1": "tail_1",
+    "tail_2": "tail_2"
+  },
+  "paw_bones": ["front_l_paw", "front_r_paw", "hind_l_paw", "hind_r_paw"],
+  "channel_scale": {},
+  "protected_regions": [
+    {
+      "name": "face_during_ear_flick",
+      "clip": "EarFlick",
+      "frames": [12, 16, 20, 34, 38, 42],
+      "bounds_min": [-0.16, -0.49, 0.05],
+      "bounds_max": [0.16, -0.32, 0.22],
+      "max_displacement_m": 0.0005
+    }
+  ],
+  "review_camera": {
+    "center": [0, 0, 0],
+    "ortho_scale": 1.35,
+    "side_offset": [2, 0, 0.45],
+    "front_offset": [0, -2, 0.45]
+  },
+  "structural_gates": {
+    "planted_paw_drift_m": 0.002,
+    "loop_rotation_error_degrees": 0.05,
+    "ground_penetration_m": 0.015
+  }
+}

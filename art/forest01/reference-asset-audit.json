@@ -1,0 +1,62 @@
+{
+  "asset": "bake3d-fox-animated.glb",
+  "vertices": 41864,
+  "triangles": 60080,
+  "mesh_components": 2477,
+  "largest_component_fraction": 0.0971,
+  "bones": [
+    "chest",
+    "earL",
+    "earR",
+    "footL0",
+    "footL1",
+    "footR0",
+    "footR1",
+    "head",
+    "hips",
+    "motion_root",
+    "neck",
+    "shinL0",
+    "shinL1",
+    "shinR0",
+    "shinR1",
+    "spine0",
+    "spine1",
+    "tail0",
+    "tail1",
+    "tail2",
+    "tail3",
+    "thighL0",
+    "thighL1",
+    "thighR0",
+    "thighR1",
+    "toeL0",
+    "toeL1",
+    "toeR0",
+    "toeR1"
+  ],
+  "shape_keys": [],
+  "actions": [
+    "Look around",
+    "Tail wag",
+    "Walk"
+  ],
+  "missing_actions": [
+    "Groom",
+    "Held",
+    "Idle",
+    "Look",
+    "Nod",
+    "Shake",
+    "TurnHop"
+  ],
+  "face_controls": {
+    "blink": false,
+    "mouth": false,
+    "smile": false,
+    "surprise": false,
+    "tongue": false
+  },
+  "four_paw_controls": true,
+  "ready_for_expression_and_groom_review": false
+}

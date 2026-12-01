@@ -1,0 +1,13 @@
+name: Godot
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot
+        run: brew install --cask godot
+      - name: Test Life Lab
+        run: ./script/test-godot.sh

@@ -1,0 +1,8 @@
+{
+  "name": "Wildbound.EditMode.Tests",
+  "rootNamespace": "Wildbound.Tests",
+  "references": ["Wildbound.Runtime"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

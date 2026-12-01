@@ -1,0 +1,1032 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0520DF040207ED4CF0F9770C /* DuskstarPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9384746FEBABD76D64FAF5EB /* DuskstarPreviewView.swift */; };
+		052FD26FE3C8288309B789A6 /* CompanionDeliveryCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75ECA9C35714D6BBFD14C24F /* CompanionDeliveryCoordinator.swift */; };
+		08B3C89D3F8DF2EDC1E3D6D8 /* ForestSpiritLookBackLeft.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 802B006323BE5876BFBB1FDA /* ForestSpiritLookBackLeft.usdz */; };
+		0CF450B6C0BF55CCB9BF2C39 /* InteractionStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC14956BA19C6719FC255F58 /* InteractionStateMachine.swift */; };
+		0DCF3416C6BDAE567601F669 /* ForestSpiritTailTouchHeldRight.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 3F72EA5CC801AC6DA7F511C2 /* ForestSpiritTailTouchHeldRight.usdz */; };
+		101ACDB704B0A396357B58ED /* ForestSpiritEarFlick.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 362986010258B9F5F82833A6 /* ForestSpiritEarFlick.usdz */; };
+		11EFBE665F7E9649F5887C9E /* CompanionCloudMemoryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3187C6DF1B5DF361BF1C90EE /* CompanionCloudMemoryStoreTests.swift */; };
+		13AF87AD7F663E8168AA70CD /* ForestSpiritTailTouchHeldLeft.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 96418D77F6A3C8E95B9F5A27 /* ForestSpiritTailTouchHeldLeft.usdz */; };
+		14759E8F95775867B650BEB2 /* ForestSpiritFaceAtlasPreview.usdz in Resources */ = {isa = PBXBuildFile; fileRef = F6EE733626257B4877EF4058 /* ForestSpiritFaceAtlasPreview.usdz */; };
+		14E85C61ACBE1973948CEF94 /* ForestSpiritTailTouch.usdz in Resources */ = {isa = PBXBuildFile; fileRef = E5D1FAF233EEA414C72209C1 /* ForestSpiritTailTouch.usdz */; };
+		18EF60226DE720D34B5AEE3F /* WidgetSnapshotPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C9E2813B06662D90996F33F /* WidgetSnapshotPublisher.swift */; };
+		19670B39480621C04D82221C /* ForestSpiritV13FullJumpProbe.usdz in Resources */ = {isa = PBXBuildFile; fileRef = CABE7C2106BD0CEED48513D4 /* ForestSpiritV13FullJumpProbe.usdz */; };
+		1A370422B2049F5059FB9831 /* AdventureStoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 582C049E48C1B354C4D698CA /* AdventureStoryTests.swift */; };
+		1E1CAF3F91B11F579D7FFF69 /* ForestSpiritV13Preview.usdz in Resources */ = {isa = PBXBuildFile; fileRef = E29C36B2F3F5634A7F15C322 /* ForestSpiritV13Preview.usdz */; };
+		1E41A298F7FAEB3B6BAD879C /* RealityPetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C49C09BF70B2D08724FBA3 /* RealityPetView.swift */; };
+		2283627558875FE401496FC5 /* DuskstarPreviewEarFlick.usdz in Resources */ = {isa = PBXBuildFile; fileRef = B51868FE7CAC28A877DAFC7C /* DuskstarPreviewEarFlick.usdz */; };
+		24FEAC65489D6091B81B12FF /* CompanionDeliveryCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01905706888A4E466051FC40 /* CompanionDeliveryCoordinatorTests.swift */; };
+		39028B22BFD2DE2F697E1D7D /* LifeLabUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E938175BA3A3FA0AE63643D2 /* LifeLabUITests.swift */; };
+		397CB5016E463C8DA4541132 /* ForestSpiritBackPatV3.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 92AA5D4576408E78478A15EB /* ForestSpiritBackPatV3.usdz */; };
+		421EA922FFA11F316C01AC07 /* AdventureStory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 913B52329A5B9C3742850020 /* AdventureStory.swift */; };
+		444937BDDFC35A67F0BFA090 /* ForestSpiritFaceClosedPreview.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 1A13E68BA2D08F24CE4CDBA2 /* ForestSpiritFaceClosedPreview.usdz */; };
+		47A40CE7988FA1D57052C186 /* land.wav in Resources */ = {isa = PBXBuildFile; fileRef = F5E391E527CFBEA1B6B8743A /* land.wav */; };
+		4C29DEA74C17E58010DD2D68 /* CompanionCloudIntentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016058DCF18FBF2E619E452D /* CompanionCloudIntentService.swift */; };
+		4FD2E5915F1745F7F189025D /* CompanionAppleAuthClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D62E0E412A95BDBB22DDB434 /* CompanionAppleAuthClientTests.swift */; };
+		51DAE81C84E58C0CE089AE7D /* CompanionCloudMemorySyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCBE5ADA257D4DD617CBC3BF /* CompanionCloudMemorySyncTests.swift */; };
+		52F161D9C1410B349F6860C2 /* ForestSpiritTailWag.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 7A0B316F42047DEDDF0A9870 /* ForestSpiritTailWag.usdz */; };
+		56418231BF55F60A8C4EE90F /* ForestSpiritLiftIn.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 24C2C12152D77D09350261CB /* ForestSpiritLiftIn.usdz */; };
+		585CFA241A684AC9C0A3A09E /* CloudPetRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1506EF463C6C9C127E90B8FA /* CloudPetRecoveryTests.swift */; };
+		5A15EB005E898F8841DDD106 /* SensoryFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE30FF0296FD8255EF232A2E /* SensoryFeedback.swift */; };
+		5D0BEDDFA0493CD229ED6075 /* CompanionAccountDeletionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D405E52ED369C3256BE1A1 /* CompanionAccountDeletionStore.swift */; };
+		60EA43CD23BABB90CDA26274 /* HealthWorkoutSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DC75D0CCC6C0704CB4830FC /* HealthWorkoutSource.swift */; };
+		693F96C83DC7371C924016FC /* CompanionCloudMemorySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF7BD50AC5A7B510A3218A6 /* CompanionCloudMemorySync.swift */; };
+		6BB404C84A489FCAAB54AD34 /* AdventureEncounterScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC953B789EDB2196A9B3EF0 /* AdventureEncounterScheduler.swift */; };
+		6BD6F8F8DCACF2E0D24C692B /* WidgetSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DE6BB80A269AC92BBE416A3 /* WidgetSnapshotTests.swift */; };
+		6CF83E9570D210731C726849 /* ForestSpiritListen.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 2BB66FE6F1178D15363361D4 /* ForestSpiritListen.usdz */; };
+		6D0D194F1A6B27049CEF4BF8 /* DuskstarPreviewCuriousLook.usdz in Resources */ = {isa = PBXBuildFile; fileRef = CE33B056F921147C79EF0770 /* DuskstarPreviewCuriousLook.usdz */; };
+		6EE465A0D582D2EDF96946C4 /* AdventureBehavior.json in Resources */ = {isa = PBXBuildFile; fileRef = 1CC0359EC8347E8AA8FDE19D /* AdventureBehavior.json */; };
+		6F84154DDF6B318F945D1163 /* ForestSpiritCurious.png in Resources */ = {isa = PBXBuildFile; fileRef = 4F4700A4077C9D480863C927 /* ForestSpiritCurious.png */; };
+		75B2F0815224272625EAFBF6 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6708A713F8ADC1FFFEEC7203 /* WidgetSnapshot.swift */; };
+		77A68098A7F01441DFC90B05 /* CompanionCloudConnectionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B086DAB18D8B655C1CF386 /* CompanionCloudConnectionStoreTests.swift */; };
+		787C9B90EFFCCEACA2228B80 /* CompanionAccountDeletionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEC614A16AF1595807C54E5 /* CompanionAccountDeletionStoreTests.swift */; };
+		7DEFAEA6C76A4F282D922F45 /* ForestSpiritWalkLoop_v6_baked.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 49355661F706969DED5FEA5B /* ForestSpiritWalkLoop_v6_baked.usdz */; };
+		7E0C8152C7AF5E1269AB35CA /* ForestSpiritCuriousLook.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 54546948868030A4D1EB66CB /* ForestSpiritCuriousLook.usdz */; };
+		7F197B422442EF03C8D17C16 /* CloudMemoryRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF5CA7273FDB90DFA6CA51E5 /* CloudMemoryRecoveryTests.swift */; };
+		7FF7774B2C0CD9F24A069C19 /* AppCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7541404FEBB1E7DB0309E05E /* AppCapabilities.swift */; };
+		8075BCAAEE63D52FB24AE328 /* CompanionIntentPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 346ACFDC77A2589005053E2A /* CompanionIntentPolicyTests.swift */; };
+		80A7FE3D7FD835D1E2082A02 /* purr.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0A3AE7DDA76C2B75B9EFFA9B /* purr.wav */; };
+		80BE316CB98BEC6F3BAEE096 /* CompanionIntentPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B73600ED7700FD74EFA7E57 /* CompanionIntentPolicy.swift */; };
+		84F2A59345C4EB66F0F45FD4 /* AdventureEncounterSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F968F6ECCC2533D813CC6DB8 /* AdventureEncounterSchedulerTests.swift */; };
+		85C519C476390B11411F8C44 /* AdventureLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2202357C1F7F53BD4A540849 /* AdventureLogView.swift */; };
+		867DA46E004CCD0B16B226B7 /* Creature3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E0EA699200D74B7AD27AB59 /* Creature3DView.swift */; };
+		87D687E5D8A5270B503DD519 /* HealthWorkoutSourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BA8E5766CE292D06919703 /* HealthWorkoutSourceTests.swift */; };
+		8DDEA3AE7463CC52EDFD204A /* ForestSpiritGroundShadow.png in Resources */ = {isa = PBXBuildFile; fileRef = 08F9B29C2D0F0797718279CA /* ForestSpiritGroundShadow.png */; };
+		92BC0FEBF3038315D17D6833 /* ForestSpiritLiftOut.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 9CF6A2645B4E53DC80F1D49E /* ForestSpiritLiftOut.usdz */; };
+		952457EA113C01D00C830843 /* ForestSpirit.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 9E1BE3D919E6525978853A10 /* ForestSpirit.usdz */; };
+		9A0D71D155E94FBA53BE68E4 /* ForestSpiritFaceClosed.png in Resources */ = {isa = PBXBuildFile; fileRef = 78740EA0B16B37100B631A39 /* ForestSpiritFaceClosed.png */; };
+		9E510B5D387319E3847E6F91 /* ForestSpiritEarTouch.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 8C97AE858018DA66E4C15C94 /* ForestSpiritEarTouch.usdz */; };
+		A15E2A0EFDFD293DAF2A17C4 /* WildboundApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6E67B87238E6512AFB4B5B /* WildboundApp.swift */; };
+		A66B39ED6C4326586C50FF99 /* ForestSpiritPetLean.usdz in Resources */ = {isa = PBXBuildFile; fileRef = F7AA19BAD1A1EE5ED4AD14A5 /* ForestSpiritPetLean.usdz */; };
+		A6EDA094F0320C5FE9F9ED5F /* LocalVisitStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC5C40CC6FD220405D35BC6 /* LocalVisitStoreTests.swift */; };
+		AC71D75A1FB809C0E1FD3818 /* CompanionCloudIntentServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C49CE717FDFD8D2A431B8FE1 /* CompanionCloudIntentServiceTests.swift */; };
+		AD70C8CC2A67C47D5D2AF624 /* DuskstarPreview.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 121F365FBA0082FB1372A1A2 /* DuskstarPreview.usdz */; };
+		AE311F703FD31731B52F3574 /* CompanionCloudClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8036533DD2AC515CDC758BF /* CompanionCloudClientTests.swift */; };
+		B5C77913EFE052A4B532CD26 /* PetVoicePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06A280C2BDCE123692ABAF0 /* PetVoicePlayer.swift */; };
+		B8A086B26150AC875C9C6B5E /* ForestSpiritV13PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D78C69D3CC1B94EF6DE53E7 /* ForestSpiritV13PreviewView.swift */; };
+		BAF03AB764F3ED1ACA5BC45A /* lift.wav in Resources */ = {isa = PBXBuildFile; fileRef = 103C53E7DD6739CA4274A62E /* lift.wav */; };
+		BC78B2977735FB33AB1AFDDE /* LifeLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96118D44D4B8ADC933A3000D /* LifeLabView.swift */; };
+		BCDF443AB3272993B8FD604E /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6708A713F8ADC1FFFEEC7203 /* WidgetSnapshot.swift */; };
+		C02EE4FD3CD10050443CC817 /* CompanionCloudOnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 489CD753FDAE3B2F2C53F5AB /* CompanionCloudOnboardingTests.swift */; };
+		C723D302E0BBE99D4DD49893 /* ActivityIntervalMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 093EA000820BAB24DADE1C07 /* ActivityIntervalMatcher.swift */; };
+		C7BB43DE624D6792F0CB300C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A354365EFB3D3F3C90767A67 /* Assets.xcassets */; };
+		CA44AC1A3DAE3513E88D9412 /* LocalVisitStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 711BF5D0067CA37260CB483C /* LocalVisitStore.swift */; };
+		CB88E4F865D0BA8497BF845A /* LocalPetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B821C80A94023B34067D0EC6 /* LocalPetStore.swift */; };
+		CCAF532F3007A772A621076E /* ForestSpiritNod.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 1A66BB035863FCFC4F1846F0 /* ForestSpiritNod.usdz */; };
+		CE9E0F033D7AF2A617CE7EB0 /* InteractionStateMachineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C615E3DA20AC5EB8B422E15 /* InteractionStateMachineTests.swift */; };
+		CFA9E319CC260AFE2CB5E630 /* ForestSpiritHeadShake.usdz in Resources */ = {isa = PBXBuildFile; fileRef = C12571BBA1104A532A3F6BB5 /* ForestSpiritHeadShake.usdz */; };
+		D0493FEF3A99F115AF0B71A4 /* CompanionAppleAuthClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7A0C9223FC66BB3AF72693 /* CompanionAppleAuthClient.swift */; };
+		D0F1AA51B0AE9066C06781A8 /* ForestSpiritV13PreviewJump.usdz in Resources */ = {isa = PBXBuildFile; fileRef = E8CEA22DA9E5A7D68517EE3F /* ForestSpiritV13PreviewJump.usdz */; };
+		D39009D4C05B3C6832D70A34 /* CompanionWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69234510CD0D63CAF12552E2 /* CompanionWidget.swift */; };
+		D5B74ECCBA588B1492937F88 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 428F99E6C9A706D6545A952A /* README.md */; };
+		D6445D1F6FC4126F9A6939FC /* CompanionCloudOnboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = F475FF2891C9B9315B6CC76A /* CompanionCloudOnboarding.swift */; };
+		D6DA5B05C28AF83D82D26A08 /* CompanionCloudConnectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8282AC29FD1ADF2DDDF6FCD2 /* CompanionCloudConnectionStore.swift */; };
+		DB4579252639F8AE29216EE2 /* LocalPetStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA0DADB8DD5DEC5B99A2E4 /* LocalPetStoreTests.swift */; };
+		DF31486E00572D0BB4030C56 /* ForestSpiritLookBackRight.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 10F9BE8F88C9EAC31BF0293A /* ForestSpiritLookBackRight.usdz */; };
+		E0CCF8654566B20004E74D0D /* ForestSpiritV13JumpPoses.json in Resources */ = {isa = PBXBuildFile; fileRef = F9EF892A47E90682F01DF6B9 /* ForestSpiritV13JumpPoses.json */; };
+		E318BE03ABAB381755F83385 /* WildboundWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B72705B76A9DC20BC071D7C4 /* WildboundWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E6D0FE74AC82A6CB36D50C69 /* CompanionCloudSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B12B2B3A3BDDB5E4793F56F /* CompanionCloudSettingsView.swift */; };
+		E8FE7F1E9AD6AD4034D49660 /* ForestSpiritV10ReferencePreview.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 1255AD1BE2637C101CEEC10E /* ForestSpiritV10ReferencePreview.usdz */; };
+		EA1EFAA10D66673DD1609587 /* CompanionCloudMemoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BAE9FDE9EC561A5B7012CC9 /* CompanionCloudMemoryStore.swift */; };
+		EBFF438A3B803F7FA127154E /* ActivityIntervalMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AB6A7397CAF2AC53C579E56 /* ActivityIntervalMatcherTests.swift */; };
+		ED6B31CC5F401A2B02C2C035 /* poke.wav in Resources */ = {isa = PBXBuildFile; fileRef = 49A81B1F0EF33F9DBDB53982 /* poke.wav */; };
+		EDE2D1FB572FCB1C67195E44 /* PetVoicePlayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2286319E732B8C7192EE776 /* PetVoicePlayerTests.swift */; };
+		EF4CEE519F640DC8B24DDCCF /* AppCapabilitiesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBF0F33ED02B4A5EAD7F67DF /* AppCapabilitiesTests.swift */; };
+		F25B1CC13F9BA609A71626A9 /* ForestSpiritResting.png in Resources */ = {isa = PBXBuildFile; fileRef = BEFF8AFC94A3A9021CC33313 /* ForestSpiritResting.png */; };
+		F3D438F57EC9B8AAEB6A3F6D /* ForestSpiritRaisePawV3.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 991C02FEFB364B72354748D7 /* ForestSpiritRaisePawV3.usdz */; };
+		FDE33092AE93118283CDC6D4 /* CompanionCloudClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2298048F04F0F4FF505C0B3 /* CompanionCloudClient.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7781DDA3CA980BC27AA2BB69 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5BB994A4A71B3C4100FF6EB2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 71FB4A1AE203834AACFB1D5F;
+			remoteInfo = WildboundWidget;
+		};
+		C60C5AC93C12893689D1922A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5BB994A4A71B3C4100FF6EB2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 33B4AC1FF538E4A6826F980B;
+			remoteInfo = WildboundApp;
+		};
+		D57DBBF64942C80AFBB9B452 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5BB994A4A71B3C4100FF6EB2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 33B4AC1FF538E4A6826F980B;
+			remoteInfo = WildboundApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DC09793E178451EC1FA1609D /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E318BE03ABAB381755F83385 /* WildboundWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		016058DCF18FBF2E619E452D /* CompanionCloudIntentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudIntentService.swift; sourceTree = "<group>"; };
+		01905706888A4E466051FC40 /* CompanionDeliveryCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionDeliveryCoordinatorTests.swift; sourceTree = "<group>"; };
+		08F9B29C2D0F0797718279CA /* ForestSpiritGroundShadow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ForestSpiritGroundShadow.png; sourceTree = "<group>"; };
+		093EA000820BAB24DADE1C07 /* ActivityIntervalMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityIntervalMatcher.swift; sourceTree = "<group>"; };
+		0A3AE7DDA76C2B75B9EFFA9B /* purr.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = purr.wav; sourceTree = "<group>"; };
+		0C9E2813B06662D90996F33F /* WidgetSnapshotPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotPublisher.swift; sourceTree = "<group>"; };
+		103C53E7DD6739CA4274A62E /* lift.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = lift.wav; sourceTree = "<group>"; };
+		10F9BE8F88C9EAC31BF0293A /* ForestSpiritLookBackRight.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritLookBackRight.usdz; sourceTree = "<group>"; };
+		121F365FBA0082FB1372A1A2 /* DuskstarPreview.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = DuskstarPreview.usdz; sourceTree = "<group>"; };
+		1255AD1BE2637C101CEEC10E /* ForestSpiritV10ReferencePreview.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritV10ReferencePreview.usdz; sourceTree = "<group>"; };
+		1506EF463C6C9C127E90B8FA /* CloudPetRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPetRecoveryTests.swift; sourceTree = "<group>"; };
+		19C49C09BF70B2D08724FBA3 /* RealityPetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealityPetView.swift; sourceTree = "<group>"; };
+		1A13E68BA2D08F24CE4CDBA2 /* ForestSpiritFaceClosedPreview.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritFaceClosedPreview.usdz; sourceTree = "<group>"; };
+		1A66BB035863FCFC4F1846F0 /* ForestSpiritNod.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritNod.usdz; sourceTree = "<group>"; };
+		1AB6A7397CAF2AC53C579E56 /* ActivityIntervalMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityIntervalMatcherTests.swift; sourceTree = "<group>"; };
+		1B7A0C9223FC66BB3AF72693 /* CompanionAppleAuthClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionAppleAuthClient.swift; sourceTree = "<group>"; };
+		1CC0359EC8347E8AA8FDE19D /* AdventureBehavior.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = AdventureBehavior.json; sourceTree = "<group>"; };
+		2202357C1F7F53BD4A540849 /* AdventureLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdventureLogView.swift; sourceTree = "<group>"; };
+		24C2C12152D77D09350261CB /* ForestSpiritLiftIn.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritLiftIn.usdz; sourceTree = "<group>"; };
+		2BB66FE6F1178D15363361D4 /* ForestSpiritListen.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritListen.usdz; sourceTree = "<group>"; };
+		3187C6DF1B5DF361BF1C90EE /* CompanionCloudMemoryStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudMemoryStoreTests.swift; sourceTree = "<group>"; };
+		33FFF2BC8B13AB34D4CD3641 /* WildboundUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WildboundUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		346ACFDC77A2589005053E2A /* CompanionIntentPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionIntentPolicyTests.swift; sourceTree = "<group>"; };
+		362986010258B9F5F82833A6 /* ForestSpiritEarFlick.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritEarFlick.usdz; sourceTree = "<group>"; };
+		39D405E52ED369C3256BE1A1 /* CompanionAccountDeletionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionAccountDeletionStore.swift; sourceTree = "<group>"; };
+		3F72EA5CC801AC6DA7F511C2 /* ForestSpiritTailTouchHeldRight.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritTailTouchHeldRight.usdz; sourceTree = "<group>"; };
+		428F99E6C9A706D6545A952A /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		489CD753FDAE3B2F2C53F5AB /* CompanionCloudOnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudOnboardingTests.swift; sourceTree = "<group>"; };
+		49355661F706969DED5FEA5B /* ForestSpiritWalkLoop_v6_baked.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritWalkLoop_v6_baked.usdz; sourceTree = "<group>"; };
+		49A81B1F0EF33F9DBDB53982 /* poke.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = poke.wav; sourceTree = "<group>"; };
+		4B73600ED7700FD74EFA7E57 /* CompanionIntentPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionIntentPolicy.swift; sourceTree = "<group>"; };
+		4E39B5F3047676BD7E10625C /* Wildbound.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Wildbound.entitlements; sourceTree = "<group>"; };
+		4F4700A4077C9D480863C927 /* ForestSpiritCurious.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ForestSpiritCurious.png; sourceTree = "<group>"; };
+		52BA8E5766CE292D06919703 /* HealthWorkoutSourceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthWorkoutSourceTests.swift; sourceTree = "<group>"; };
+		54546948868030A4D1EB66CB /* ForestSpiritCuriousLook.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritCuriousLook.usdz; sourceTree = "<group>"; };
+		582C049E48C1B354C4D698CA /* AdventureStoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdventureStoryTests.swift; sourceTree = "<group>"; };
+		5D78C69D3CC1B94EF6DE53E7 /* ForestSpiritV13PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForestSpiritV13PreviewView.swift; sourceTree = "<group>"; };
+		6061130EAF0B30F53F256925 /* WildboundApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WildboundApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6708A713F8ADC1FFFEEC7203 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		69234510CD0D63CAF12552E2 /* CompanionWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionWidget.swift; sourceTree = "<group>"; };
+		6BAE9FDE9EC561A5B7012CC9 /* CompanionCloudMemoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudMemoryStore.swift; sourceTree = "<group>"; };
+		6E02546A9A7CDC4E716F97DB /* WildboundWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WildboundWidget.entitlements; sourceTree = "<group>"; };
+		711BF5D0067CA37260CB483C /* LocalVisitStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVisitStore.swift; sourceTree = "<group>"; };
+		7541404FEBB1E7DB0309E05E /* AppCapabilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCapabilities.swift; sourceTree = "<group>"; };
+		75ECA9C35714D6BBFD14C24F /* CompanionDeliveryCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionDeliveryCoordinator.swift; sourceTree = "<group>"; };
+		78740EA0B16B37100B631A39 /* ForestSpiritFaceClosed.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ForestSpiritFaceClosed.png; sourceTree = "<group>"; };
+		7A0B316F42047DEDDF0A9870 /* ForestSpiritTailWag.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritTailWag.usdz; sourceTree = "<group>"; };
+		7E0EA699200D74B7AD27AB59 /* Creature3DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Creature3DView.swift; sourceTree = "<group>"; };
+		802B006323BE5876BFBB1FDA /* ForestSpiritLookBackLeft.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritLookBackLeft.usdz; sourceTree = "<group>"; };
+		8282AC29FD1ADF2DDDF6FCD2 /* CompanionCloudConnectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudConnectionStore.swift; sourceTree = "<group>"; };
+		851F6A6E7273FD56106CEE07 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8C97AE858018DA66E4C15C94 /* ForestSpiritEarTouch.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritEarTouch.usdz; sourceTree = "<group>"; };
+		913B52329A5B9C3742850020 /* AdventureStory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdventureStory.swift; sourceTree = "<group>"; };
+		92AA5D4576408E78478A15EB /* ForestSpiritBackPatV3.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritBackPatV3.usdz; sourceTree = "<group>"; };
+		9384746FEBABD76D64FAF5EB /* DuskstarPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuskstarPreviewView.swift; sourceTree = "<group>"; };
+		96118D44D4B8ADC933A3000D /* LifeLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeLabView.swift; sourceTree = "<group>"; };
+		96418D77F6A3C8E95B9F5A27 /* ForestSpiritTailTouchHeldLeft.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritTailTouchHeldLeft.usdz; sourceTree = "<group>"; };
+		991C02FEFB364B72354748D7 /* ForestSpiritRaisePawV3.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritRaisePawV3.usdz; sourceTree = "<group>"; };
+		9AC5C40CC6FD220405D35BC6 /* LocalVisitStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVisitStoreTests.swift; sourceTree = "<group>"; };
+		9B12B2B3A3BDDB5E4793F56F /* CompanionCloudSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudSettingsView.swift; sourceTree = "<group>"; };
+		9C615E3DA20AC5EB8B422E15 /* InteractionStateMachineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractionStateMachineTests.swift; sourceTree = "<group>"; };
+		9CF6A2645B4E53DC80F1D49E /* ForestSpiritLiftOut.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritLiftOut.usdz; sourceTree = "<group>"; };
+		9DC75D0CCC6C0704CB4830FC /* HealthWorkoutSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthWorkoutSource.swift; sourceTree = "<group>"; };
+		9DE6BB80A269AC92BBE416A3 /* WidgetSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotTests.swift; sourceTree = "<group>"; };
+		9E1BE3D919E6525978853A10 /* ForestSpirit.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpirit.usdz; sourceTree = "<group>"; };
+		A30DBC865963B063D852FE83 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A354365EFB3D3F3C90767A67 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B51868FE7CAC28A877DAFC7C /* DuskstarPreviewEarFlick.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = DuskstarPreviewEarFlick.usdz; sourceTree = "<group>"; };
+		B72705B76A9DC20BC071D7C4 /* WildboundWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = WildboundWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B821C80A94023B34067D0EC6 /* LocalPetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPetStore.swift; sourceTree = "<group>"; };
+		BE30FF0296FD8255EF232A2E /* SensoryFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensoryFeedback.swift; sourceTree = "<group>"; };
+		BEFF8AFC94A3A9021CC33313 /* ForestSpiritResting.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ForestSpiritResting.png; sourceTree = "<group>"; };
+		C12571BBA1104A532A3F6BB5 /* ForestSpiritHeadShake.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritHeadShake.usdz; sourceTree = "<group>"; };
+		C49CE717FDFD8D2A431B8FE1 /* CompanionCloudIntentServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudIntentServiceTests.swift; sourceTree = "<group>"; };
+		CABE7C2106BD0CEED48513D4 /* ForestSpiritV13FullJumpProbe.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritV13FullJumpProbe.usdz; sourceTree = "<group>"; };
+		CBC953B789EDB2196A9B3EF0 /* AdventureEncounterScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdventureEncounterScheduler.swift; sourceTree = "<group>"; };
+		CE33B056F921147C79EF0770 /* DuskstarPreviewCuriousLook.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = DuskstarPreviewCuriousLook.usdz; sourceTree = "<group>"; };
+		D2298048F04F0F4FF505C0B3 /* CompanionCloudClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudClient.swift; sourceTree = "<group>"; };
+		D3B6C892F34E33FAADD103B0 /* WildboundTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WildboundTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D62E0E412A95BDBB22DDB434 /* CompanionAppleAuthClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionAppleAuthClientTests.swift; sourceTree = "<group>"; };
+		DCBE5ADA257D4DD617CBC3BF /* CompanionCloudMemorySyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudMemorySyncTests.swift; sourceTree = "<group>"; };
+		DEAA0DADB8DD5DEC5B99A2E4 /* LocalPetStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPetStoreTests.swift; sourceTree = "<group>"; };
+		E29C36B2F3F5634A7F15C322 /* ForestSpiritV13Preview.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritV13Preview.usdz; sourceTree = "<group>"; };
+		E5D1FAF233EEA414C72209C1 /* ForestSpiritTailTouch.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritTailTouch.usdz; sourceTree = "<group>"; };
+		E8036533DD2AC515CDC758BF /* CompanionCloudClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudClientTests.swift; sourceTree = "<group>"; };
+		E8CEA22DA9E5A7D68517EE3F /* ForestSpiritV13PreviewJump.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritV13PreviewJump.usdz; sourceTree = "<group>"; };
+		E938175BA3A3FA0AE63643D2 /* LifeLabUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeLabUITests.swift; sourceTree = "<group>"; };
+		EBF0F33ED02B4A5EAD7F67DF /* AppCapabilitiesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCapabilitiesTests.swift; sourceTree = "<group>"; };
+		EC14956BA19C6719FC255F58 /* InteractionStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractionStateMachine.swift; sourceTree = "<group>"; };
+		EC6E67B87238E6512AFB4B5B /* WildboundApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WildboundApp.swift; sourceTree = "<group>"; };
+		EF5CA7273FDB90DFA6CA51E5 /* CloudMemoryRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudMemoryRecoveryTests.swift; sourceTree = "<group>"; };
+		F06A280C2BDCE123692ABAF0 /* PetVoicePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetVoicePlayer.swift; sourceTree = "<group>"; };
+		F2286319E732B8C7192EE776 /* PetVoicePlayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetVoicePlayerTests.swift; sourceTree = "<group>"; };
+		F3B086DAB18D8B655C1CF386 /* CompanionCloudConnectionStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudConnectionStoreTests.swift; sourceTree = "<group>"; };
+		F475FF2891C9B9315B6CC76A /* CompanionCloudOnboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudOnboarding.swift; sourceTree = "<group>"; };
+		F5E391E527CFBEA1B6B8743A /* land.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = land.wav; sourceTree = "<group>"; };
+		F6EE733626257B4877EF4058 /* ForestSpiritFaceAtlasPreview.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritFaceAtlasPreview.usdz; sourceTree = "<group>"; };
+		F7AA19BAD1A1EE5ED4AD14A5 /* ForestSpiritPetLean.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritPetLean.usdz; sourceTree = "<group>"; };
+		F968F6ECCC2533D813CC6DB8 /* AdventureEncounterSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdventureEncounterSchedulerTests.swift; sourceTree = "<group>"; };
+		F9EF892A47E90682F01DF6B9 /* ForestSpiritV13JumpPoses.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ForestSpiritV13JumpPoses.json; sourceTree = "<group>"; };
+		FBEC614A16AF1595807C54E5 /* CompanionAccountDeletionStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionAccountDeletionStoreTests.swift; sourceTree = "<group>"; };
+		FBF7BD50AC5A7B510A3218A6 /* CompanionCloudMemorySync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionCloudMemorySync.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		3F08227C4C6E90118965FC60 /* WildboundApp */ = {
+			isa = PBXGroup;
+			children = (
+				093EA000820BAB24DADE1C07 /* ActivityIntervalMatcher.swift */,
+				CBC953B789EDB2196A9B3EF0 /* AdventureEncounterScheduler.swift */,
+				2202357C1F7F53BD4A540849 /* AdventureLogView.swift */,
+				913B52329A5B9C3742850020 /* AdventureStory.swift */,
+				7541404FEBB1E7DB0309E05E /* AppCapabilities.swift */,
+				A354365EFB3D3F3C90767A67 /* Assets.xcassets */,
+				39D405E52ED369C3256BE1A1 /* CompanionAccountDeletionStore.swift */,
+				1B7A0C9223FC66BB3AF72693 /* CompanionAppleAuthClient.swift */,
+				D2298048F04F0F4FF505C0B3 /* CompanionCloudClient.swift */,
+				8282AC29FD1ADF2DDDF6FCD2 /* CompanionCloudConnectionStore.swift */,
+				016058DCF18FBF2E619E452D /* CompanionCloudIntentService.swift */,
+				6BAE9FDE9EC561A5B7012CC9 /* CompanionCloudMemoryStore.swift */,
+				FBF7BD50AC5A7B510A3218A6 /* CompanionCloudMemorySync.swift */,
+				F475FF2891C9B9315B6CC76A /* CompanionCloudOnboarding.swift */,
+				9B12B2B3A3BDDB5E4793F56F /* CompanionCloudSettingsView.swift */,
+				75ECA9C35714D6BBFD14C24F /* CompanionDeliveryCoordinator.swift */,
+				4B73600ED7700FD74EFA7E57 /* CompanionIntentPolicy.swift */,
+				7E0EA699200D74B7AD27AB59 /* Creature3DView.swift */,
+				9384746FEBABD76D64FAF5EB /* DuskstarPreviewView.swift */,
+				5D78C69D3CC1B94EF6DE53E7 /* ForestSpiritV13PreviewView.swift */,
+				9DC75D0CCC6C0704CB4830FC /* HealthWorkoutSource.swift */,
+				851F6A6E7273FD56106CEE07 /* Info.plist */,
+				EC14956BA19C6719FC255F58 /* InteractionStateMachine.swift */,
+				96118D44D4B8ADC933A3000D /* LifeLabView.swift */,
+				B821C80A94023B34067D0EC6 /* LocalPetStore.swift */,
+				711BF5D0067CA37260CB483C /* LocalVisitStore.swift */,
+				F06A280C2BDCE123692ABAF0 /* PetVoicePlayer.swift */,
+				19C49C09BF70B2D08724FBA3 /* RealityPetView.swift */,
+				BE30FF0296FD8255EF232A2E /* SensoryFeedback.swift */,
+				0C9E2813B06662D90996F33F /* WidgetSnapshotPublisher.swift */,
+				4E39B5F3047676BD7E10625C /* Wildbound.entitlements */,
+				EC6E67B87238E6512AFB4B5B /* WildboundApp.swift */,
+				722E79B51A9DACED2D2A693C /* Assets */,
+				E8CF1C4D4E124EEBE580271E /* Sounds */,
+			);
+			path = WildboundApp;
+			sourceTree = "<group>";
+		};
+		42AA8D59CDD99FD97C727D1F /* WildboundWidget */ = {
+			isa = PBXGroup;
+			children = (
+				69234510CD0D63CAF12552E2 /* CompanionWidget.swift */,
+				4F4700A4077C9D480863C927 /* ForestSpiritCurious.png */,
+				BEFF8AFC94A3A9021CC33313 /* ForestSpiritResting.png */,
+				A30DBC865963B063D852FE83 /* Info.plist */,
+				6E02546A9A7CDC4E716F97DB /* WildboundWidget.entitlements */,
+			);
+			path = WildboundWidget;
+			sourceTree = "<group>";
+		};
+		4B990372368CA5B9CF8CA833 = {
+			isa = PBXGroup;
+			children = (
+				98AD2DB8F8B91F38807B37DB /* Shared */,
+				3F08227C4C6E90118965FC60 /* WildboundApp */,
+				DE9D051DC603528E45942518 /* WildboundTests */,
+				52E4EA29393786ABD6CDA419 /* WildboundUITests */,
+				42AA8D59CDD99FD97C727D1F /* WildboundWidget */,
+				DF4349D872BC117E2EC85B67 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		52E4EA29393786ABD6CDA419 /* WildboundUITests */ = {
+			isa = PBXGroup;
+			children = (
+				E938175BA3A3FA0AE63643D2 /* LifeLabUITests.swift */,
+			);
+			path = WildboundUITests;
+			sourceTree = "<group>";
+		};
+		722E79B51A9DACED2D2A693C /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				1CC0359EC8347E8AA8FDE19D /* AdventureBehavior.json */,
+				121F365FBA0082FB1372A1A2 /* DuskstarPreview.usdz */,
+				CE33B056F921147C79EF0770 /* DuskstarPreviewCuriousLook.usdz */,
+				B51868FE7CAC28A877DAFC7C /* DuskstarPreviewEarFlick.usdz */,
+				9E1BE3D919E6525978853A10 /* ForestSpirit.usdz */,
+				92AA5D4576408E78478A15EB /* ForestSpiritBackPatV3.usdz */,
+				54546948868030A4D1EB66CB /* ForestSpiritCuriousLook.usdz */,
+				362986010258B9F5F82833A6 /* ForestSpiritEarFlick.usdz */,
+				8C97AE858018DA66E4C15C94 /* ForestSpiritEarTouch.usdz */,
+				F6EE733626257B4877EF4058 /* ForestSpiritFaceAtlasPreview.usdz */,
+				78740EA0B16B37100B631A39 /* ForestSpiritFaceClosed.png */,
+				1A13E68BA2D08F24CE4CDBA2 /* ForestSpiritFaceClosedPreview.usdz */,
+				08F9B29C2D0F0797718279CA /* ForestSpiritGroundShadow.png */,
+				C12571BBA1104A532A3F6BB5 /* ForestSpiritHeadShake.usdz */,
+				24C2C12152D77D09350261CB /* ForestSpiritLiftIn.usdz */,
+				9CF6A2645B4E53DC80F1D49E /* ForestSpiritLiftOut.usdz */,
+				2BB66FE6F1178D15363361D4 /* ForestSpiritListen.usdz */,
+				802B006323BE5876BFBB1FDA /* ForestSpiritLookBackLeft.usdz */,
+				10F9BE8F88C9EAC31BF0293A /* ForestSpiritLookBackRight.usdz */,
+				1A66BB035863FCFC4F1846F0 /* ForestSpiritNod.usdz */,
+				F7AA19BAD1A1EE5ED4AD14A5 /* ForestSpiritPetLean.usdz */,
+				991C02FEFB364B72354748D7 /* ForestSpiritRaisePawV3.usdz */,
+				E5D1FAF233EEA414C72209C1 /* ForestSpiritTailTouch.usdz */,
+				96418D77F6A3C8E95B9F5A27 /* ForestSpiritTailTouchHeldLeft.usdz */,
+				3F72EA5CC801AC6DA7F511C2 /* ForestSpiritTailTouchHeldRight.usdz */,
+				7A0B316F42047DEDDF0A9870 /* ForestSpiritTailWag.usdz */,
+				1255AD1BE2637C101CEEC10E /* ForestSpiritV10ReferencePreview.usdz */,
+				CABE7C2106BD0CEED48513D4 /* ForestSpiritV13FullJumpProbe.usdz */,
+				F9EF892A47E90682F01DF6B9 /* ForestSpiritV13JumpPoses.json */,
+				E29C36B2F3F5634A7F15C322 /* ForestSpiritV13Preview.usdz */,
+				E8CEA22DA9E5A7D68517EE3F /* ForestSpiritV13PreviewJump.usdz */,
+				49355661F706969DED5FEA5B /* ForestSpiritWalkLoop_v6_baked.usdz */,
+			);
+			path = Assets;
+			sourceTree = "<group>";
+		};
+		98AD2DB8F8B91F38807B37DB /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				6708A713F8ADC1FFFEEC7203 /* WidgetSnapshot.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DE9D051DC603528E45942518 /* WildboundTests */ = {
+			isa = PBXGroup;
+			children = (
+				1AB6A7397CAF2AC53C579E56 /* ActivityIntervalMatcherTests.swift */,
+				F968F6ECCC2533D813CC6DB8 /* AdventureEncounterSchedulerTests.swift */,
+				582C049E48C1B354C4D698CA /* AdventureStoryTests.swift */,
+				EBF0F33ED02B4A5EAD7F67DF /* AppCapabilitiesTests.swift */,
+				EF5CA7273FDB90DFA6CA51E5 /* CloudMemoryRecoveryTests.swift */,
+				1506EF463C6C9C127E90B8FA /* CloudPetRecoveryTests.swift */,
+				FBEC614A16AF1595807C54E5 /* CompanionAccountDeletionStoreTests.swift */,
+				D62E0E412A95BDBB22DDB434 /* CompanionAppleAuthClientTests.swift */,
+				E8036533DD2AC515CDC758BF /* CompanionCloudClientTests.swift */,
+				F3B086DAB18D8B655C1CF386 /* CompanionCloudConnectionStoreTests.swift */,
+				C49CE717FDFD8D2A431B8FE1 /* CompanionCloudIntentServiceTests.swift */,
+				3187C6DF1B5DF361BF1C90EE /* CompanionCloudMemoryStoreTests.swift */,
+				DCBE5ADA257D4DD617CBC3BF /* CompanionCloudMemorySyncTests.swift */,
+				489CD753FDAE3B2F2C53F5AB /* CompanionCloudOnboardingTests.swift */,
+				01905706888A4E466051FC40 /* CompanionDeliveryCoordinatorTests.swift */,
+				346ACFDC77A2589005053E2A /* CompanionIntentPolicyTests.swift */,
+				52BA8E5766CE292D06919703 /* HealthWorkoutSourceTests.swift */,
+				9C615E3DA20AC5EB8B422E15 /* InteractionStateMachineTests.swift */,
+				DEAA0DADB8DD5DEC5B99A2E4 /* LocalPetStoreTests.swift */,
+				9AC5C40CC6FD220405D35BC6 /* LocalVisitStoreTests.swift */,
+				F2286319E732B8C7192EE776 /* PetVoicePlayerTests.swift */,
+				9DE6BB80A269AC92BBE416A3 /* WidgetSnapshotTests.swift */,
+			);
+			path = WildboundTests;
+			sourceTree = "<group>";
+		};
+		DF4349D872BC117E2EC85B67 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6061130EAF0B30F53F256925 /* WildboundApp.app */,
+				D3B6C892F34E33FAADD103B0 /* WildboundTests.xctest */,
+				33FFF2BC8B13AB34D4CD3641 /* WildboundUITests.xctest */,
+				B72705B76A9DC20BC071D7C4 /* WildboundWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E8CF1C4D4E124EEBE580271E /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				F5E391E527CFBEA1B6B8743A /* land.wav */,
+				103C53E7DD6739CA4274A62E /* lift.wav */,
+				49A81B1F0EF33F9DBDB53982 /* poke.wav */,
+				0A3AE7DDA76C2B75B9EFFA9B /* purr.wav */,
+				428F99E6C9A706D6545A952A /* README.md */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		33B4AC1FF538E4A6826F980B /* WildboundApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 84A0A629E0FDD0C382ED0031 /* Build configuration list for PBXNativeTarget "WildboundApp" */;
+			buildPhases = (
+				DED0FE99596D9BF0D0111CC0 /* Sources */,
+				991FA30BB1D09D9C9B8CFAA2 /* Resources */,
+				DC09793E178451EC1FA1609D /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				721DDF6DBA980DAE06DF9710 /* PBXTargetDependency */,
+			);
+			name = WildboundApp;
+			packageProductDependencies = (
+			);
+			productName = WildboundApp;
+			productReference = 6061130EAF0B30F53F256925 /* WildboundApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		48099E5419527950C9D88B53 /* WildboundTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8875CEAD435F97EE4C0D2C60 /* Build configuration list for PBXNativeTarget "WildboundTests" */;
+			buildPhases = (
+				107CAAC7552A52E6B1DF6BBC /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7CEDF8BD34FED9EA7A2CA19 /* PBXTargetDependency */,
+			);
+			name = WildboundTests;
+			packageProductDependencies = (
+			);
+			productName = WildboundTests;
+			productReference = D3B6C892F34E33FAADD103B0 /* WildboundTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		71FB4A1AE203834AACFB1D5F /* WildboundWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EF4EBA27CB2A1C7B0CCD0C7F /* Build configuration list for PBXNativeTarget "WildboundWidget" */;
+			buildPhases = (
+				92AFA91C2409E6F3EF5C863E /* Sources */,
+				4735A9407622FEB42AB6E35E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WildboundWidget;
+			packageProductDependencies = (
+			);
+			productName = WildboundWidget;
+			productReference = B72705B76A9DC20BC071D7C4 /* WildboundWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		BC9C379783D459BF4CB30ABF /* WildboundUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 82E3C783169D777A95257ED3 /* Build configuration list for PBXNativeTarget "WildboundUITests" */;
+			buildPhases = (
+				B8C3C0CC022CBE49BB464011 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2A5A8D136F75F9BDAEF0E0F6 /* PBXTargetDependency */,
+			);
+			name = WildboundUITests;
+			packageProductDependencies = (
+			);
+			productName = WildboundUITests;
+			productReference = 33FFF2BC8B13AB34D4CD3641 /* WildboundUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5BB994A4A71B3C4100FF6EB2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					33B4AC1FF538E4A6826F980B = {
+						DevelopmentTeam = 3WZ3M92KDJ;
+						ProvisioningStyle = Automatic;
+					};
+					48099E5419527950C9D88B53 = {
+						DevelopmentTeam = 3WZ3M92KDJ;
+						ProvisioningStyle = Automatic;
+					};
+					71FB4A1AE203834AACFB1D5F = {
+						DevelopmentTeam = 3WZ3M92KDJ;
+						ProvisioningStyle = Automatic;
+					};
+					BC9C379783D459BF4CB30ABF = {
+						DevelopmentTeam = 3WZ3M92KDJ;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 33B4AC1FF538E4A6826F980B;
+					};
+				};
+			};
+			buildConfigurationList = E639DF630F7931E8CE103646 /* Build configuration list for PBXProject "Wildbound" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4B990372368CA5B9CF8CA833;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				33B4AC1FF538E4A6826F980B /* WildboundApp */,
+				48099E5419527950C9D88B53 /* WildboundTests */,
+				BC9C379783D459BF4CB30ABF /* WildboundUITests */,
+				71FB4A1AE203834AACFB1D5F /* WildboundWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4735A9407622FEB42AB6E35E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F84154DDF6B318F945D1163 /* ForestSpiritCurious.png in Resources */,
+				F25B1CC13F9BA609A71626A9 /* ForestSpiritResting.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		991FA30BB1D09D9C9B8CFAA2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EE465A0D582D2EDF96946C4 /* AdventureBehavior.json in Resources */,
+				C7BB43DE624D6792F0CB300C /* Assets.xcassets in Resources */,
+				AD70C8CC2A67C47D5D2AF624 /* DuskstarPreview.usdz in Resources */,
+				6D0D194F1A6B27049CEF4BF8 /* DuskstarPreviewCuriousLook.usdz in Resources */,
+				2283627558875FE401496FC5 /* DuskstarPreviewEarFlick.usdz in Resources */,
+				952457EA113C01D00C830843 /* ForestSpirit.usdz in Resources */,
+				397CB5016E463C8DA4541132 /* ForestSpiritBackPatV3.usdz in Resources */,
+				7E0C8152C7AF5E1269AB35CA /* ForestSpiritCuriousLook.usdz in Resources */,
+				101ACDB704B0A396357B58ED /* ForestSpiritEarFlick.usdz in Resources */,
+				9E510B5D387319E3847E6F91 /* ForestSpiritEarTouch.usdz in Resources */,
+				14759E8F95775867B650BEB2 /* ForestSpiritFaceAtlasPreview.usdz in Resources */,
+				9A0D71D155E94FBA53BE68E4 /* ForestSpiritFaceClosed.png in Resources */,
+				444937BDDFC35A67F0BFA090 /* ForestSpiritFaceClosedPreview.usdz in Resources */,
+				8DDEA3AE7463CC52EDFD204A /* ForestSpiritGroundShadow.png in Resources */,
+				CFA9E319CC260AFE2CB5E630 /* ForestSpiritHeadShake.usdz in Resources */,
+				56418231BF55F60A8C4EE90F /* ForestSpiritLiftIn.usdz in Resources */,
+				92BC0FEBF3038315D17D6833 /* ForestSpiritLiftOut.usdz in Resources */,
+				6CF83E9570D210731C726849 /* ForestSpiritListen.usdz in Resources */,
+				08B3C89D3F8DF2EDC1E3D6D8 /* ForestSpiritLookBackLeft.usdz in Resources */,
+				DF31486E00572D0BB4030C56 /* ForestSpiritLookBackRight.usdz in Resources */,
+				CCAF532F3007A772A621076E /* ForestSpiritNod.usdz in Resources */,
+				A66B39ED6C4326586C50FF99 /* ForestSpiritPetLean.usdz in Resources */,
+				F3D438F57EC9B8AAEB6A3F6D /* ForestSpiritRaisePawV3.usdz in Resources */,
+				14E85C61ACBE1973948CEF94 /* ForestSpiritTailTouch.usdz in Resources */,
+				13AF87AD7F663E8168AA70CD /* ForestSpiritTailTouchHeldLeft.usdz in Resources */,
+				0DCF3416C6BDAE567601F669 /* ForestSpiritTailTouchHeldRight.usdz in Resources */,
+				52F161D9C1410B349F6860C2 /* ForestSpiritTailWag.usdz in Resources */,
+				E8FE7F1E9AD6AD4034D49660 /* ForestSpiritV10ReferencePreview.usdz in Resources */,
+				19670B39480621C04D82221C /* ForestSpiritV13FullJumpProbe.usdz in Resources */,
+				E0CCF8654566B20004E74D0D /* ForestSpiritV13JumpPoses.json in Resources */,
+				1E1CAF3F91B11F579D7FFF69 /* ForestSpiritV13Preview.usdz in Resources */,
+				D0F1AA51B0AE9066C06781A8 /* ForestSpiritV13PreviewJump.usdz in Resources */,
+				7DEFAEA6C76A4F282D922F45 /* ForestSpiritWalkLoop_v6_baked.usdz in Resources */,
+				D5B74ECCBA588B1492937F88 /* README.md in Resources */,
+				47A40CE7988FA1D57052C186 /* land.wav in Resources */,
+				BAF03AB764F3ED1ACA5BC45A /* lift.wav in Resources */,
+				ED6B31CC5F401A2B02C2C035 /* poke.wav in Resources */,
+				80A7FE3D7FD835D1E2082A02 /* purr.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		107CAAC7552A52E6B1DF6BBC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EBFF438A3B803F7FA127154E /* ActivityIntervalMatcherTests.swift in Sources */,
+				84F2A59345C4EB66F0F45FD4 /* AdventureEncounterSchedulerTests.swift in Sources */,
+				1A370422B2049F5059FB9831 /* AdventureStoryTests.swift in Sources */,
+				EF4CEE519F640DC8B24DDCCF /* AppCapabilitiesTests.swift in Sources */,
+				7F197B422442EF03C8D17C16 /* CloudMemoryRecoveryTests.swift in Sources */,
+				585CFA241A684AC9C0A3A09E /* CloudPetRecoveryTests.swift in Sources */,
+				787C9B90EFFCCEACA2228B80 /* CompanionAccountDeletionStoreTests.swift in Sources */,
+				4FD2E5915F1745F7F189025D /* CompanionAppleAuthClientTests.swift in Sources */,
+				AE311F703FD31731B52F3574 /* CompanionCloudClientTests.swift in Sources */,
+				77A68098A7F01441DFC90B05 /* CompanionCloudConnectionStoreTests.swift in Sources */,
+				AC71D75A1FB809C0E1FD3818 /* CompanionCloudIntentServiceTests.swift in Sources */,
+				11EFBE665F7E9649F5887C9E /* CompanionCloudMemoryStoreTests.swift in Sources */,
+				51DAE81C84E58C0CE089AE7D /* CompanionCloudMemorySyncTests.swift in Sources */,
+				C02EE4FD3CD10050443CC817 /* CompanionCloudOnboardingTests.swift in Sources */,
+				24FEAC65489D6091B81B12FF /* CompanionDeliveryCoordinatorTests.swift in Sources */,
+				8075BCAAEE63D52FB24AE328 /* CompanionIntentPolicyTests.swift in Sources */,
+				87D687E5D8A5270B503DD519 /* HealthWorkoutSourceTests.swift in Sources */,
+				CE9E0F033D7AF2A617CE7EB0 /* InteractionStateMachineTests.swift in Sources */,
+				DB4579252639F8AE29216EE2 /* LocalPetStoreTests.swift in Sources */,
+				A6EDA094F0320C5FE9F9ED5F /* LocalVisitStoreTests.swift in Sources */,
+				EDE2D1FB572FCB1C67195E44 /* PetVoicePlayerTests.swift in Sources */,
+				6BD6F8F8DCACF2E0D24C692B /* WidgetSnapshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		92AFA91C2409E6F3EF5C863E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D39009D4C05B3C6832D70A34 /* CompanionWidget.swift in Sources */,
+				BCDF443AB3272993B8FD604E /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B8C3C0CC022CBE49BB464011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39028B22BFD2DE2F697E1D7D /* LifeLabUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DED0FE99596D9BF0D0111CC0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C723D302E0BBE99D4DD49893 /* ActivityIntervalMatcher.swift in Sources */,
+				6BB404C84A489FCAAB54AD34 /* AdventureEncounterScheduler.swift in Sources */,
+				85C519C476390B11411F8C44 /* AdventureLogView.swift in Sources */,
+				421EA922FFA11F316C01AC07 /* AdventureStory.swift in Sources */,
+				7FF7774B2C0CD9F24A069C19 /* AppCapabilities.swift in Sources */,
+				5D0BEDDFA0493CD229ED6075 /* CompanionAccountDeletionStore.swift in Sources */,
+				D0493FEF3A99F115AF0B71A4 /* CompanionAppleAuthClient.swift in Sources */,
+				FDE33092AE93118283CDC6D4 /* CompanionCloudClient.swift in Sources */,
+				D6DA5B05C28AF83D82D26A08 /* CompanionCloudConnectionStore.swift in Sources */,
+				4C29DEA74C17E58010DD2D68 /* CompanionCloudIntentService.swift in Sources */,
+				EA1EFAA10D66673DD1609587 /* CompanionCloudMemoryStore.swift in Sources */,
+				693F96C83DC7371C924016FC /* CompanionCloudMemorySync.swift in Sources */,
+				D6445D1F6FC4126F9A6939FC /* CompanionCloudOnboarding.swift in Sources */,
+				E6D0FE74AC82A6CB36D50C69 /* CompanionCloudSettingsView.swift in Sources */,
+				052FD26FE3C8288309B789A6 /* CompanionDeliveryCoordinator.swift in Sources */,
+				80BE316CB98BEC6F3BAEE096 /* CompanionIntentPolicy.swift in Sources */,
+				867DA46E004CCD0B16B226B7 /* Creature3DView.swift in Sources */,
+				0520DF040207ED4CF0F9770C /* DuskstarPreviewView.swift in Sources */,
+				B8A086B26150AC875C9C6B5E /* ForestSpiritV13PreviewView.swift in Sources */,
+				60EA43CD23BABB90CDA26274 /* HealthWorkoutSource.swift in Sources */,
+				0CF450B6C0BF55CCB9BF2C39 /* InteractionStateMachine.swift in Sources */,
+				BC78B2977735FB33AB1AFDDE /* LifeLabView.swift in Sources */,
+				CB88E4F865D0BA8497BF845A /* LocalPetStore.swift in Sources */,
+				CA44AC1A3DAE3513E88D9412 /* LocalVisitStore.swift in Sources */,
+				B5C77913EFE052A4B532CD26 /* PetVoicePlayer.swift in Sources */,
+				1E41A298F7FAEB3B6BAD879C /* RealityPetView.swift in Sources */,
+				5A15EB005E898F8841DDD106 /* SensoryFeedback.swift in Sources */,
+				75B2F0815224272625EAFBF6 /* WidgetSnapshot.swift in Sources */,
+				18EF60226DE720D34B5AEE3F /* WidgetSnapshotPublisher.swift in Sources */,
+				A15E2A0EFDFD293DAF2A17C4 /* WildboundApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2A5A8D136F75F9BDAEF0E0F6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 33B4AC1FF538E4A6826F980B /* WildboundApp */;
+			targetProxy = D57DBBF64942C80AFBB9B452 /* PBXContainerItemProxy */;
+		};
+		721DDF6DBA980DAE06DF9710 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 71FB4A1AE203834AACFB1D5F /* WildboundWidget */;
+			targetProxy = 7781DDA3CA980BC27AA2BB69 /* PBXContainerItemProxy */;
+		};
+		B7CEDF8BD34FED9EA7A2CA19 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 33B4AC1FF538E4A6826F980B /* WildboundApp */;
+			targetProxy = C60C5AC93C12893689D1922A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		254A02BCAC0E2549441290A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WildboundApp/Wildbound.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WildboundApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildbound.lifelab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5168EA2EB0D846065337BF50 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildbound.lifelab.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WildboundApp.app/WildboundApp";
+			};
+			name = Debug;
+		};
+		7952F75148C99AAA6517D207 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = WildboundWidget/WildboundWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WildboundWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildbound.lifelab.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9326D2703BEED22934500BCA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 3WZ3M92KDJ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				WILDBOUND_CLOUD_BASE_URL = "";
+			};
+			name = Debug;
+		};
+		A1ADC60D39C1E9615CC47B1A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = WildboundWidget/WildboundWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WildboundWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildbound.lifelab.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A84FDE64C0B1EF2A9829541D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 3WZ3M92KDJ;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				WILDBOUND_CLOUD_BASE_URL = "";
+			};
+			name = Release;
+		};
+		ABB650532E7BBA84A9ED96EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildbound.lifelab.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WildboundApp.app/WildboundApp";
+			};
+			name = Release;
+		};
+		BFC8C517976CBC54BF554162 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildbound.lifelab.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WildboundApp;
+			};
+			name = Debug;
+		};
+		DFC1C7190E605BD3BEB78C51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WildboundApp/Wildbound.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				EXCLUDED_SOURCE_FILE_NAMES = "ForestSpiritV13Preview.usdz ForestSpiritV13PreviewJump.usdz ForestSpiritV13FullJumpProbe.usdz ForestSpiritV13JumpPoses.json ForestSpiritFaceAtlasPreview.usdz ForestSpiritFaceClosedPreview.usdz ForestSpiritV10ReferencePreview.usdz";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WildboundApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildbound.lifelab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F3CEAF7A848100E6F6694025 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildbound.lifelab.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WildboundApp;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		82E3C783169D777A95257ED3 /* Build configuration list for PBXNativeTarget "WildboundUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BFC8C517976CBC54BF554162 /* Debug */,
+				F3CEAF7A848100E6F6694025 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		84A0A629E0FDD0C382ED0031 /* Build configuration list for PBXNativeTarget "WildboundApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				254A02BCAC0E2549441290A1 /* Debug */,
+				DFC1C7190E605BD3BEB78C51 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8875CEAD435F97EE4C0D2C60 /* Build configuration list for PBXNativeTarget "WildboundTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5168EA2EB0D846065337BF50 /* Debug */,
+				ABB650532E7BBA84A9ED96EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E639DF630F7931E8CE103646 /* Build configuration list for PBXProject "Wildbound" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9326D2703BEED22934500BCA /* Debug */,
+				A84FDE64C0B1EF2A9829541D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EF4EBA27CB2A1C7B0CCD0C7F /* Build configuration list for PBXNativeTarget "WildboundWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7952F75148C99AAA6517D207 /* Debug */,
+				A1ADC60D39C1E9615CC47B1A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5BB994A4A71B3C4100FF6EB2 /* Project object */;
+}
