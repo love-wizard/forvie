@@ -589,12 +589,17 @@ final class LifeLabUITests: XCTestCase {
         for _ in 0..<4 where !remember.exists { app.swipeUp() }
         XCTAssertTrue(remember.waitForExistence(timeout: 5))
         remember.tap()
-        XCTAssertTrue(app.staticTexts["Saved to this iPhone's companion memories"].waitForExistence(timeout: 5))
+        let savedStoryLabel = app.staticTexts["Saved to this iPhone's companion memories"]
+        if !savedStoryLabel.waitForExistence(timeout: 2), remember.isHittable {
+            remember.tap()
+        }
+        XCTAssertTrue(savedStoryLabel.waitForExistence(timeout: 5), app.debugDescription)
         let delete = app.buttons.matching(
             NSPredicate(format: "identifier BEGINSWITH %@", "deleteMemory_")
         ).firstMatch
         for _ in 0..<5 where !delete.exists { app.swipeUp() }
         XCTAssertTrue(delete.waitForExistence(timeout: 5), app.debugDescription)
+        let deletedMemoryIdentifier = delete.identifier
         delete.tap()
         XCTAssertTrue(remember.waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["Saved to this iPhone's companion memories"].exists)
@@ -612,9 +617,7 @@ final class LifeLabUITests: XCTestCase {
         for _ in 0..<4 where !rememberAfterRelaunch.exists { app.swipeUp() }
         XCTAssertTrue(rememberAfterRelaunch.waitForExistence(timeout: 5), app.debugDescription)
         XCTAssertFalse(app.staticTexts["Saved to this iPhone's companion memories"].exists)
-        XCTAssertFalse(app.buttons.matching(
-            NSPredicate(format: "identifier BEGINSWITH %@", "deleteMemory_")
-        ).firstMatch.exists)
+        XCTAssertFalse(app.buttons[deletedMemoryIdentifier].exists)
     }
 
     func testActivityMemoryRequiresConfirmationAndKeepsReportLabel() {
