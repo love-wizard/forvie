@@ -467,7 +467,10 @@ struct ForestSpiritV13PreviewView: View {
                     Button("正面") { controller.showFront() }
                         .accessibilityIdentifier("forestSpiritV13Front")
                 }
-                Text(controller.status).font(.caption)
+                Text(controller.status)
+                    .font(.caption)
+                    .accessibilityIdentifier("forestSpiritV13PreviewStatus")
+                    .accessibilityValue(controller.status)
             }
             .foregroundStyle(.white)
             .padding(24)

@@ -151,7 +151,7 @@ final class LifeLabUITests: XCTestCase {
         let open = app.buttons["openForestSpiritV13Preview"]
         XCTAssertTrue(open.waitForExistence(timeout: 15))
         open.tap()
-        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        let pet = app.staticTexts["forestSpiritV13PreviewStatus"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
         let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
         expectation(for: ready, evaluatedWith: pet)
@@ -175,7 +175,7 @@ final class LifeLabUITests: XCTestCase {
         let open = app.buttons["openForestSpiritV13Preview"]
         XCTAssertTrue(open.waitForExistence(timeout: 15))
         open.tap()
-        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        let pet = app.staticTexts["forestSpiritV13PreviewStatus"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
         let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
         expectation(for: ready, evaluatedWith: pet)
@@ -194,7 +194,7 @@ final class LifeLabUITests: XCTestCase {
         let open = app.buttons["openForestSpiritV13Preview"]
         XCTAssertTrue(open.waitForExistence(timeout: 15))
         open.tap()
-        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        let pet = app.staticTexts["forestSpiritV13PreviewStatus"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
         let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
         expectation(for: ready, evaluatedWith: pet)
@@ -225,7 +225,7 @@ final class LifeLabUITests: XCTestCase {
         let open = app.buttons["openForestSpiritV13Preview"]
         XCTAssertTrue(open.waitForExistence(timeout: 15))
         open.tap()
-        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        let pet = app.staticTexts["forestSpiritV13PreviewStatus"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
         let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
         expectation(for: ready, evaluatedWith: pet)
@@ -252,7 +252,7 @@ final class LifeLabUITests: XCTestCase {
         let open = app.buttons["openForestSpiritV13Preview"]
         XCTAssertTrue(open.waitForExistence(timeout: 15))
         open.tap()
-        let pet = app.otherElements["forestSpiritV13PreviewPet"]
+        let pet = app.staticTexts["forestSpiritV13PreviewStatus"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
         let ready = NSPredicate(format: "value == %@", "Animated, jump ready")
         expectation(for: ready, evaluatedWith: pet)
