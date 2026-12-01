@@ -8,7 +8,7 @@
 | 签名 | `codesign --verify --deep --strict` 通过；Apple Development: Zhong Yunxiao；Team `3WZ3M92KDJ` |
 | 包内能力 | 签名仅含 application identifier、team identifier、`get-task-allow`；不含 HealthKit、App Group、Sign in with Apple；`WildboundHealthImportEnabled=false`，日记明确提示本包不可导入 Apple Health。可测触摸、离线日记、语音与本地记忆，不能据此验收健康导入、Widget 共享或真实 Apple 登录 |
 | 完整功能工程签名 | `project.yml` 已为主 App 与 Widget 固定现有签名团队 `3WZ3M92KDJ` 并启用自动签名。14:37 在独立 `b93d700` 检出目录用 `-allowProvisioningUpdates` 复建仍失败：Xcode 报 `No Accounts`；现有通用描述文件不含 App Groups、HealthKit、Sign in with Apple，且不支持 `group.com.wildbound.lifelab`。需在 Xcode 登录开发者账户并取得对应能力描述文件后重建；试玩包可独立运行，但不具备这些能力 |
-| 目标设备 | iPhone 14 Pro Max，2026-12-01 14:18 CoreDevice 变为 `available (paired)`，有线连接，开发者模式已启用；13:27 试玩包已安装为 `com.wildbound.lifelab.playtest`。首次启动被 iOS 以签名/开发者信任错误拒绝；14:21 再次启动成功，CoreDevice 进程列表确认 `WildboundApp` PID 21694 正在运行。本地签名校验、描述文件有效期、Team、bundle ID 与手机 UDID 均匹配。角色呈现、语音听感和用户操作尚未观察，不能由进程存在推断体验通过 |
+| 目标设备 | iPhone 14 Pro Max，2026-12-01 14:18 CoreDevice 变为 `available (paired)`，有线连接，开发者模式已启用；13:27 试玩包已安装为 `com.wildbound.lifelab.playtest`。首次启动被 iOS 以签名/开发者信任错误拒绝；14:21 再次启动成功，CoreDevice 进程列表确认 `WildboundApp` PID 21694 正在运行。本地签名校验、描述文件有效期、Team、bundle ID 与手机 UDID 均匹配。用户随后在试玩包轻点宠物并使用“冒险日记 → Hear companion voice”，确认能听到短台词，暂未发现问题；其他操作仍待观察 |
 | 自动化基线 | 锁定依赖重装后，服务端集成 **84/84**、完整 Python **272/272** 通过；恢复任务文档后的冒险/文档契约定向 **17/17** 通过。13:13 隔离模拟器完整 iOS 回归 **168/168**；仓库 `./script/test.sh` 独立复验结果包 `Test-Wildbound-2026.12.01_13-28-16-+0800.xcresult` 亦为 **168/168**，脚本退出码 0。模拟器结果不替代下述真机项目 |
 | 桌面试玩 | 独立 `Wildbound Playtest iPhone`（iOS 26.5，UDID `DFFC0B9D-73E1-480C-B05A-948273273881`）已安装并启动 Release 模拟器包 `com.wildbound.lifelab`；07:31 截图 `/tmp/wildbound-playtest-release.png` 确认宠物主界面正常显示且无美术调试按钮。此构建未签正式 entitlement，不能替代手机授权/性能/语音听感验收 |
 
@@ -17,7 +17,7 @@
 | 检查项 | 状态 | 证据/备注 |
 |---|---|---|
 | 首启、宠物身份与离线手动活动 | 部分 | 安装和启动成功，进程在手机运行；首屏呈现、身份一致性和手动活动仍待实际操作 |
-| 点击短台词、停止、静音及来电/后台中断 | 未测 | 记录扬声器与蓝牙听感 |
+| 点击短台词、停止、静音及来电/后台中断 | 部分 | 用户确认轻点宠物和“冒险日记 → Hear companion voice”均能听到短台词，暂未发现问题；停止、静音、蓝牙、来电及后台中断未测 |
 | 活动来源、记忆确认/编辑/删除及重启 | 未测 | 记录同一宠物 ID |
 | 随行至少 15 分钟、重复结算与第二次独立活动 | 未测 | 不把模拟器测试当成真实携宠活动 |
 | 删除旧宠物后不恢复，新宠物另起 cohort | 未测 | 留到其他回访检查之后 |

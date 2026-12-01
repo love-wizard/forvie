@@ -16,13 +16,6 @@ final class LifeLabUITests: XCTestCase {
         add(neutral)
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.45))
             .press(forDuration: 0.1)
-        expectation(for: NSPredicate(format: "value == %@", "Curious, head tilted"),
-                    evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
-        let peak = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        peak.name = "Forest Spirit head tap curious peak"
-        peak.lifetime = .keepAlways
-        add(peak)
         expectation(for: NSPredicate(format: "value == %@", "Animated, curious motion complete"),
                     evaluatedWith: pet)
         waitForExpectations(timeout: 5)

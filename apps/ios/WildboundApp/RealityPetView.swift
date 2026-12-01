@@ -1202,12 +1202,16 @@ final class RealityPetController: NSObject {
         let currentReaction = UUID()
         reactionID = currentReaction
         var headResponded = false
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) { [weak self] in
-            guard let self, self.reactionID == currentReaction,
-                  let initialHead, let head = self.jointRotation(endingIn: "head") else { return }
-            if self.jointChangeDegrees(from: initialHead, to: head) > 10 {
-                headResponded = true
-                self.view?.accessibilityValue = "Curious, head tilted"
+        for delay in PetJointMotionSampling.offsets(
+            clipDuration: curiousLookAnimation.definition.duration
+        ) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                guard let self, self.reactionID == currentReaction,
+                      let initialHead, let head = self.jointRotation(endingIn: "head") else { return }
+                if self.jointChangeDegrees(from: initialHead, to: head) > 10 {
+                    headResponded = true
+                    self.view?.accessibilityValue = "Curious, head tilted"
+                }
             }
         }
         DispatchQueue.main.asyncAfter(
@@ -1218,11 +1222,6 @@ final class RealityPetController: NSObject {
             self.playIdleIfAllowed()
             self.view?.accessibilityValue = headResponded
                 ? "Animated, curious motion complete" : "Animated, curious motion unverified"
-            let recoveryID = self.reactionID
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
-                guard let self, self.reactionID == recoveryID else { return }
-                self.updateReadyStatus()
-            }
         }
     }
 
