@@ -16,6 +16,12 @@ enum PetGestureIntent: Equatable {
     }
 }
 
+enum PetJointMotionSampling {
+    static func offsets(clipDuration: TimeInterval) -> [TimeInterval] {
+        Array(stride(from: 0.12, through: max(0.3, clipDuration) - 0.04, by: 0.08))
+    }
+}
+
 enum PetTouchZone: Equatable {
     case earTip
     case tailTip
@@ -1112,7 +1118,9 @@ final class RealityPetController: NSObject {
         let currentReaction = UUID()
         reactionID = currentReaction
         var tailResponded = false
-        for delay in [0.35, 0.50, 0.65] {
+        // Sample the whole clip: RealityKit can start joint updates later on a
+        // busy device even after the touch and animation request are delivered.
+        for delay in PetJointMotionSampling.offsets(clipDuration: clip.definition.duration) {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
                 guard let self, self.reactionID == currentReaction,
                       let initialTail, let current = self.jointRotation(endingIn: "tail_1") else { return }
@@ -1151,8 +1159,10 @@ final class RealityPetController: NSObject {
         reactionID = currentReaction
         var earResponded = false
         // EarTouch has a quick recoil and a second held listening pose.
-        // Sample both beats: a busy main thread can skip the early peak.
-        for delay in [0.18, 0.28, 0.40, 0.52, 0.72, 0.94, 1.10] {
+        // Sample both beats through the full clip on slower devices.
+        for delay in PetJointMotionSampling.offsets(
+            clipDuration: earTouchAnimation.definition.duration
+        ) {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
                 guard let self, self.reactionID == currentReaction,
                       let initialEar, let currentEar = self.jointRotation(endingIn: "ear_l_base") else {

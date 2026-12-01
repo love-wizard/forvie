@@ -42,6 +42,20 @@ final class InteractionStateMachineTests: XCTestCase {
         XCTAssertEqual(PetGestureIntent.classify(from: start, to: CGPoint(x: 106, y: 130)), .stroke)
     }
 
+    func testJointMotionSamplingCoversLatePoseWithoutSamplingAfterClip() {
+        // The ear clip holds its second pose near the end; a short fixed window
+        // can miss movement when RealityKit starts late on a loaded simulator.
+        for duration in [0.70, 43.0 / 30.0] {
+            let offsets = PetJointMotionSampling.offsets(clipDuration: duration)
+            XCTAssertGreaterThan(offsets.count, 3)
+            XCTAssertGreaterThanOrEqual(offsets.last ?? 0, duration - 0.12)
+            XCTAssertLessThan(offsets.last ?? .infinity, duration)
+            XCTAssertTrue(zip(offsets, offsets.dropFirst()).allSatisfy { pair in
+                pair.1 - pair.0 <= 0.081
+            })
+        }
+    }
+
     func testEarTouchZoneUsesProjectedPetFrame() {
         let frame = CGRect(x: 20, y: 100, width: 200, height: 300)
         XCTAssertEqual(PetTouchZone.classify(CGPoint(x: 190, y: 140), in: frame), .earTip)
