@@ -10,4 +10,14 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Test
+        env:
+          WILDBOUND_DERIVED_DATA_PATH: ${{ runner.temp }}/wildbound-derived
         run: ./script/test.sh
+      - name: Upload failed iOS test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-test-results
+          path: ${{ runner.temp }}/wildbound-derived/Logs/Test/*.xcresult
+          if-no-files-found: warn
+          compression-level: 0

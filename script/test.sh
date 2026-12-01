@@ -1,21 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/../apps/ios"
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+cd "$script_dir/../apps/ios"
 xcodegen generate
 if [[ -n "${WILDBOUND_SIMULATOR_UDID:-}" ]]; then
   SIMULATOR_UDID="$WILDBOUND_SIMULATOR_UDID"
 else
-  SIMULATOR_UDID="$(xcrun simctl list devices available -j | python3 -c '
-import json
-import sys
-
-data = json.load(sys.stdin)
-devices = [device for runtime, group in data["devices"].items()
-           if "iOS" in runtime for device in group if device["isAvailable"]]
-preferred = next((device for device in devices
-                  if device["name"] == "Wildbound Test iPhone"), None)
-print((preferred or devices[0])["udid"])
-')"
+  SIMULATOR_UDID="$(xcrun simctl list devices available -j |
+    python3 "$script_dir/select_ios_test_simulator.py")"
 fi
 xcodebuild_args=(
   test
