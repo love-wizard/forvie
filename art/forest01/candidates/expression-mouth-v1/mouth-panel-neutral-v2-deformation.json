@@ -1,0 +1,24 @@
+{
+  "frames": [
+    1,
+    61,
+    121,
+    181,
+    241
+  ],
+  "matched_triangles": 14958,
+  "max_world_position_error_m": 0.0,
+  "per_frame_error_m": {
+    "1": 0.0,
+    "61": 0.0,
+    "121": 0.0,
+    "181": 0.0,
+    "241": 0.0
+  },
+  "per_object_error_m": {
+    "WB_FS_v1.0_continuous_mobile_probe": 0.0,
+    "WB_FS_continuous_face_panel": 0.0,
+    "WB_FS_mouth_surface_panel_candidate": 0.0
+  },
+  "status": "deformation_parity_pass"
+}

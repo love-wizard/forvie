@@ -61,6 +61,14 @@ struct LifeLabView: View {
                 if ProcessInfo.processInfo.arguments.contains("-forestSpiritBlinkPreview") {
                     Button("眨眼预览") { creature.playBlinkPreview() }
                         .accessibilityIdentifier("previewForestSpiritBlink")
+                        .position(x: geometry.size.width / 2,
+                                  y: ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelPreview")
+                                      ? 265 : 225)
+                        .zIndex(2)
+                }
+                if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelPreview") {
+                    Button("微笑切换") { creature.toggleMouthPanelPreview() }
+                        .accessibilityIdentifier("previewForestSpiritMouthPanel")
                         .position(x: geometry.size.width / 2, y: 225)
                         .zIndex(2)
                 }

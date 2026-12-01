@@ -1,0 +1,20 @@
+{
+  "source": "art/forest01/candidates/expression-mouth-v1/mouth-panel-smile-raster-v3.blend",
+  "meshes": [
+    "WB_FS_v1.0_continuous_mobile_probe",
+    "WB_FS_continuous_face_panel",
+    "WB_FS_mouth_surface_panel_candidate"
+  ],
+  "triangles": 14958,
+  "bones": 31,
+  "textures": [
+    "art/forest01/candidates/expression-mouth-v1/review-panel-smile-usd-v1/textures/WB-mobile-nearest-color.png",
+    "art/forest01/candidates/expression-mouth-v1/review-panel-smile-usd-v1/textures/WB-forest-spirit-face-atlas.png",
+    "art/forest01/candidates/expression-mouth-v1/review-panel-smile-usd-v1/textures/WB-forest-spirit-mouth-panel.png"
+  ],
+  "usd_export": [
+    "FINISHED"
+  ],
+  "bytes": 4614674,
+  "status": "simulator_review_pending"
+}

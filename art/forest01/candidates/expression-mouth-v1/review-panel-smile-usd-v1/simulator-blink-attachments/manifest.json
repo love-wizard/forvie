@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "861711AA-6E5A-4858-8F05-11967BB5F614.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Forest Spirit smile and blink recovered_0_382CC7E3-7D48-4373-AA16-3A26974E3382.png",
+        "timestamp" : 1796118777.757
+      }
+    ],
+    "testIdentifier" : "LifeLabUITests/testMouthPanelSmileAndBlinkRestoreTogether()",
+    "testIdentifierURL" : "test://com.apple.xcode/Wildbound/WildboundUITests/LifeLabUITests/testMouthPanelSmileAndBlinkRestoreTogether"
+  }
+]

@@ -1,0 +1,5130 @@
+{
+  "source": "art/forest01/candidates/expression-eye-v1/face-atlas-v4-v10-skin.blend",
+  "region": {
+    "mesh_names": [
+      "WB_FS_v1.0_continuous_mobile_probe",
+      "WB_FS_continuous_face_panel"
+    ],
+    "origin_x": 0.7,
+    "y_range": [
+      -0.17,
+      -0.03
+    ],
+    "z_range": [
+      0.045,
+      0.105
+    ],
+    "step_m": 0.005
+  },
+  "grid": {
+    "y_count": 29,
+    "z_count": 13,
+    "hit_count": 291
+  },
+  "samples": [
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8393,
+        "depth_x_m": 0.239636,
+        "uv": [
+          0.494916,
+          0.535113
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8368,
+        "depth_x_m": 0.249615,
+        "uv": [
+          0.491789,
+          0.536162
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8368,
+        "depth_x_m": 0.258391,
+        "uv": [
+          0.488856,
+          0.537054
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8367,
+        "depth_x_m": 0.266393,
+        "uv": [
+          0.486047,
+          0.537845
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8367,
+        "depth_x_m": 0.272846,
+        "uv": [
+          0.483489,
+          0.538433
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8367,
+        "depth_x_m": 0.279299,
+        "uv": [
+          0.480931,
+          0.539021
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8367,
+        "depth_x_m": 0.285752,
+        "uv": [
+          0.478372,
+          0.539609
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8351,
+        "depth_x_m": 0.29087,
+        "uv": [
+          0.47603,
+          0.540023
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8351,
+        "depth_x_m": 0.291832,
+        "uv": [
+          0.474358,
+          0.539894
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8351,
+        "depth_x_m": 0.292794,
+        "uv": [
+          0.472686,
+          0.539765
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8351,
+        "depth_x_m": 0.293756,
+        "uv": [
+          0.471015,
+          0.539636
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 790,
+        "depth_x_m": 0.29393,
+        "uv": [
+          0.46947,
+          0.539405
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8393,
+        "depth_x_m": 0.239027,
+        "uv": [
+          0.494925,
+          0.533463
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8368,
+        "depth_x_m": 0.248824,
+        "uv": [
+          0.491827,
+          0.534488
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8368,
+        "depth_x_m": 0.257599,
+        "uv": [
+          0.488893,
+          0.53538
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1243,
+        "depth_x_m": 0.267727,
+        "uv": [
+          0.12025,
+          0.471446
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1243,
+        "depth_x_m": 0.280731,
+        "uv": [
+          0.117417,
+          0.475297
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8388,
+        "depth_x_m": 0.287668,
+        "uv": [
+          0.116258,
+          0.477928
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8388,
+        "depth_x_m": 0.292183,
+        "uv": [
+          0.115766,
+          0.480071
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8390,
+        "depth_x_m": 0.295199,
+        "uv": [
+          0.115688,
+          0.481914
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8390,
+        "depth_x_m": 0.295593,
+        "uv": [
+          0.116333,
+          0.483229
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8390,
+        "depth_x_m": 0.295987,
+        "uv": [
+          0.116977,
+          0.484544
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8379,
+        "depth_x_m": 0.296441,
+        "uv": [
+          0.117605,
+          0.485872
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 7903,
+        "depth_x_m": 0.296454,
+        "uv": [
+          0.911412,
+          0.188397
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8696,
+        "depth_x_m": 0.189279,
+        "uv": [
+          0.133647,
+          0.442666
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8824,
+        "depth_x_m": 0.22963,
+        "uv": [
+          0.134655,
+          0.521488
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8396,
+        "depth_x_m": 0.268712,
+        "uv": [
+          0.117771,
+          0.468524
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8388,
+        "depth_x_m": 0.280284,
+        "uv": [
+          0.115333,
+          0.472086
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8388,
+        "depth_x_m": 0.284799,
+        "uv": [
+          0.114842,
+          0.47423
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8388,
+        "depth_x_m": 0.289313,
+        "uv": [
+          0.11435,
+          0.476373
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8388,
+        "depth_x_m": 0.293828,
+        "uv": [
+          0.113859,
+          0.478517
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8388,
+        "depth_x_m": 0.298343,
+        "uv": [
+          0.113367,
+          0.480661
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8379,
+        "depth_x_m": 0.30074,
+        "uv": [
+          0.113459,
+          0.482379
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8379,
+        "depth_x_m": 0.301236,
+        "uv": [
+          0.114076,
+          0.483715
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8379,
+        "depth_x_m": 0.301733,
+        "uv": [
+          0.114692,
+          0.485051
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8379,
+        "depth_x_m": 0.30223,
+        "uv": [
+          0.115308,
+          0.486387
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8379,
+        "depth_x_m": 0.302726,
+        "uv": [
+          0.115925,
+          0.487723
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8712,
+        "depth_x_m": 0.16246,
+        "uv": [
+          0.137327,
+          0.431682
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1535,
+        "depth_x_m": 0.166014,
+        "uv": [
+          0.137101,
+          0.433632
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1524,
+        "depth_x_m": 0.165506,
+        "uv": [
+          0.137994,
+          0.434766
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1523,
+        "depth_x_m": 0.203367,
+        "uv": [
+          0.128308,
+          0.443613
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8696,
+        "depth_x_m": 0.214662,
+        "uv": [
+          0.125947,
+          0.44712
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1520,
+        "depth_x_m": 0.219228,
+        "uv": [
+          0.125441,
+          0.449274
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1520,
+        "depth_x_m": 0.2168,
+        "uv": [
+          0.126864,
+          0.450022
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8406,
+        "depth_x_m": 0.256426,
+        "uv": [
+          0.116691,
+          0.459224
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8406,
+        "depth_x_m": 0.275117,
+        "uv": [
+          0.112291,
+          0.464218
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8409,
+        "depth_x_m": 0.290159,
+        "uv": [
+          0.108897,
+          0.468478
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1252,
+        "depth_x_m": 0.30426,
+        "uv": [
+          0.105762,
+          0.472549
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1252,
+        "depth_x_m": 0.308115,
+        "uv": [
+          0.105452,
+          0.47456
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1252,
+        "depth_x_m": 0.311971,
+        "uv": [
+          0.105142,
+          0.476571
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1254,
+        "depth_x_m": 0.315724,
+        "uv": [
+          0.104861,
+          0.478562
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1254,
+        "depth_x_m": 0.319431,
+        "uv": [
+          0.104592,
+          0.480543
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1254,
+        "depth_x_m": 0.323137,
+        "uv": [
+          0.104323,
+          0.482524
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8345,
+        "depth_x_m": 0.324382,
+        "uv": [
+          0.104733,
+          0.484011
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8345,
+        "depth_x_m": 0.322627,
+        "uv": [
+          0.105971,
+          0.484894
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8345,
+        "depth_x_m": 0.320871,
+        "uv": [
+          0.107208,
+          0.485777
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8345,
+        "depth_x_m": 0.319115,
+        "uv": [
+          0.108445,
+          0.48666
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8345,
+        "depth_x_m": 0.31736,
+        "uv": [
+          0.109683,
+          0.487544
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8346,
+        "depth_x_m": 0.315534,
+        "uv": [
+          0.110939,
+          0.488413
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8346,
+        "depth_x_m": 0.313227,
+        "uv": [
+          0.112329,
+          0.489185
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8711,
+        "depth_x_m": 0.167192,
+        "uv": [
+          0.133815,
+          0.429512
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8711,
+        "depth_x_m": 0.172765,
+        "uv": [
+          0.133032,
+          0.431868
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8712,
+        "depth_x_m": 0.178252,
+        "uv": [
+          0.132272,
+          0.434207
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8712,
+        "depth_x_m": 0.182924,
+        "uv": [
+          0.131737,
+          0.436383
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8712,
+        "depth_x_m": 0.187596,
+        "uv": [
+          0.131202,
+          0.438558
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1268,
+        "depth_x_m": 0.241865,
+        "uv": [
+          0.116992,
+          0.450704
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1272,
+        "depth_x_m": 0.27738,
+        "uv": [
+          0.107953,
+          0.45908
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1272,
+        "depth_x_m": 0.288562,
+        "uv": [
+          0.105623,
+          0.462564
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1272,
+        "depth_x_m": 0.299745,
+        "uv": [
+          0.103293,
+          0.466048
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1272,
+        "depth_x_m": 0.310927,
+        "uv": [
+          0.100963,
+          0.469532
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1271,
+        "depth_x_m": 0.321954,
+        "uv": [
+          0.098676,
+          0.472985
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8344,
+        "depth_x_m": 0.331628,
+        "uv": [
+          0.096762,
+          0.476166
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8344,
+        "depth_x_m": 0.336218,
+        "uv": [
+          0.096249,
+          0.478325
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8344,
+        "depth_x_m": 0.340809,
+        "uv": [
+          0.095737,
+          0.480484
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8344,
+        "depth_x_m": 0.345399,
+        "uv": [
+          0.095224,
+          0.482643
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8348,
+        "depth_x_m": 0.3493,
+        "uv": [
+          0.094902,
+          0.484663
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1221,
+        "depth_x_m": 0.350945,
+        "uv": [
+          0.095202,
+          0.48623
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1221,
+        "depth_x_m": 0.348906,
+        "uv": [
+          0.096517,
+          0.487056
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1221,
+        "depth_x_m": 0.346866,
+        "uv": [
+          0.097833,
+          0.487882
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1221,
+        "depth_x_m": 0.344827,
+        "uv": [
+          0.099148,
+          0.488708
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1221,
+        "depth_x_m": 0.342788,
+        "uv": [
+          0.100464,
+          0.489535
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1221,
+        "depth_x_m": 0.340749,
+        "uv": [
+          0.101779,
+          0.490361
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8346,
+        "depth_x_m": 0.338478,
+        "uv": [
+          0.103159,
+          0.49114
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8346,
+        "depth_x_m": 0.336172,
+        "uv": [
+          0.104548,
+          0.491913
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8346,
+        "depth_x_m": 0.333865,
+        "uv": [
+          0.105937,
+          0.492685
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8705,
+        "depth_x_m": 0.17906,
+        "uv": [
+          0.129842,
+          0.431249
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8705,
+        "depth_x_m": 0.186709,
+        "uv": [
+          0.128486,
+          0.434023
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8711,
+        "depth_x_m": 0.194041,
+        "uv": [
+          0.127218,
+          0.436733
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8702,
+        "depth_x_m": 0.207084,
+        "uv": [
+          0.124375,
+          0.440591
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1268,
+        "depth_x_m": 0.256568,
+        "uv": [
+          0.111484,
+          0.451775
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1272,
+        "depth_x_m": 0.285856,
+        "uv": [
+          0.104162,
+          0.458899
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1272,
+        "depth_x_m": 0.297038,
+        "uv": [
+          0.101832,
+          0.462383
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1272,
+        "depth_x_m": 0.30822,
+        "uv": [
+          0.099502,
+          0.465867
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1271,
+        "depth_x_m": 0.319076,
+        "uv": [
+          0.097262,
+          0.469285
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1271,
+        "depth_x_m": 0.329861,
+        "uv": [
+          0.095041,
+          0.47269
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1271,
+        "depth_x_m": 0.340646,
+        "uv": [
+          0.092821,
+          0.476094
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8347,
+        "depth_x_m": 0.349669,
+        "uv": [
+          0.091087,
+          0.479144
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1226,
+        "depth_x_m": 0.352719,
+        "uv": [
+          0.090999,
+          0.480993
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1226,
+        "depth_x_m": 0.355019,
+        "uv": [
+          0.091118,
+          0.482692
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1226,
+        "depth_x_m": 0.357319,
+        "uv": [
+          0.091237,
+          0.48439
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8348,
+        "depth_x_m": 0.359614,
+        "uv": [
+          0.091357,
+          0.486088
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8348,
+        "depth_x_m": 0.361898,
+        "uv": [
+          0.091481,
+          0.487783
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1221,
+        "depth_x_m": 0.36301,
+        "uv": [
+          0.091928,
+          0.489243
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1221,
+        "depth_x_m": 0.360971,
+        "uv": [
+          0.093243,
+          0.490069
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1221,
+        "depth_x_m": 0.358932,
+        "uv": [
+          0.094559,
+          0.490895
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1222,
+        "depth_x_m": 0.356822,
+        "uv": [
+          0.095894,
+          0.491707
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1222,
+        "depth_x_m": 0.354679,
+        "uv": [
+          0.097238,
+          0.492512
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1222,
+        "depth_x_m": 0.352536,
+        "uv": [
+          0.098582,
+          0.493318
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1222,
+        "depth_x_m": 0.350393,
+        "uv": [
+          0.099926,
+          0.494123
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1222,
+        "depth_x_m": 0.34825,
+        "uv": [
+          0.10127,
+          0.494928
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8705,
+        "depth_x_m": 0.189774,
+        "uv": [
+          0.126187,
+          0.432754
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8705,
+        "depth_x_m": 0.197423,
+        "uv": [
+          0.124831,
+          0.435528
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1532,
+        "depth_x_m": 0.224269,
+        "uv": [
+          0.118183,
+          0.442161
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1269,
+        "depth_x_m": 0.266647,
+        "uv": [
+          0.107251,
+          0.451916
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1272,
+        "depth_x_m": 0.294331,
+        "uv": [
+          0.100371,
+          0.458718
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1271,
+        "depth_x_m": 0.305414,
+        "uv": [
+          0.098069,
+          0.462182
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8334,
+        "depth_x_m": 0.315835,
+        "uv": [
+          0.095948,
+          0.465513
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8334,
+        "depth_x_m": 0.324243,
+        "uv": [
+          0.094383,
+          0.468439
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8334,
+        "depth_x_m": 0.332652,
+        "uv": [
+          0.092818,
+          0.471366
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1217,
+        "depth_x_m": 0.339565,
+        "uv": [
+          0.091665,
+          0.473992
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8340,
+        "depth_x_m": 0.346354,
+        "uv": [
+          0.090547,
+          0.476592
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8347,
+        "depth_x_m": 0.354584,
+        "uv": [
+          0.089031,
+          0.479483
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8347,
+        "depth_x_m": 0.359625,
+        "uv": [
+          0.088394,
+          0.481733
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8347,
+        "depth_x_m": 0.364666,
+        "uv": [
+          0.087757,
+          0.483982
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1219,
+        "depth_x_m": 0.367092,
+        "uv": [
+          0.087841,
+          0.485706
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1219,
+        "depth_x_m": 0.367419,
+        "uv": [
+          0.088505,
+          0.487008
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1219,
+        "depth_x_m": 0.367746,
+        "uv": [
+          0.089168,
+          0.48831
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.367376,
+        "uv": [
+          0.299051,
+          0.732312
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.366339,
+        "uv": [
+          0.29933,
+          0.730981
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.365301,
+        "uv": [
+          0.299609,
+          0.729651
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8339,
+        "depth_x_m": 0.363949,
+        "uv": [
+          0.299864,
+          0.728234
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8339,
+        "depth_x_m": 0.362445,
+        "uv": [
+          0.300108,
+          0.726777
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8339,
+        "depth_x_m": 0.360941,
+        "uv": [
+          0.300351,
+          0.725319
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8339,
+        "depth_x_m": 0.359437,
+        "uv": [
+          0.300595,
+          0.723861
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8339,
+        "depth_x_m": 0.357933,
+        "uv": [
+          0.300838,
+          0.722404
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8705,
+        "depth_x_m": 0.192839,
+        "uv": [
+          0.123888,
+          0.431485
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8705,
+        "depth_x_m": 0.200488,
+        "uv": [
+          0.122532,
+          0.434259
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1533,
+        "depth_x_m": 0.209694,
+        "uv": [
+          0.120747,
+          0.437346
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8411,
+        "depth_x_m": 0.254196,
+        "uv": [
+          0.10923,
+          0.447528
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8405,
+        "depth_x_m": 0.290469,
+        "uv": [
+          0.099982,
+          0.456056
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8334,
+        "depth_x_m": 0.306897,
+        "uv": [
+          0.096206,
+          0.460595
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8334,
+        "depth_x_m": 0.315305,
+        "uv": [
+          0.09464,
+          0.463521
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1217,
+        "depth_x_m": 0.323451,
+        "uv": [
+          0.093148,
+          0.466395
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1217,
+        "depth_x_m": 0.329775,
+        "uv": [
+          0.092157,
+          0.468903
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1217,
+        "depth_x_m": 0.336099,
+        "uv": [
+          0.091167,
+          0.47141
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8340,
+        "depth_x_m": 0.342961,
+        "uv": [
+          0.090028,
+          0.474026
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8340,
+        "depth_x_m": 0.352611,
+        "uv": [
+          0.08812,
+          0.477202
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8347,
+        "depth_x_m": 0.359499,
+        "uv": [
+          0.086975,
+          0.479823
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1225,
+        "depth_x_m": 0.364802,
+        "uv": [
+          0.086266,
+          0.482125
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1220,
+        "depth_x_m": 0.368937,
+        "uv": [
+          0.263792,
+          0.963807
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1220,
+        "depth_x_m": 0.370347,
+        "uv": [
+          0.263845,
+          0.962063
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1219,
+        "depth_x_m": 0.371178,
+        "uv": [
+          0.086767,
+          0.487115
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1219,
+        "depth_x_m": 0.371505,
+        "uv": [
+          0.08743,
+          0.488417
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.370675,
+        "uv": [
+          0.300941,
+          0.733124
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.369638,
+        "uv": [
+          0.30122,
+          0.731794
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.368601,
+        "uv": [
+          0.301499,
+          0.730463
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.367563,
+        "uv": [
+          0.301777,
+          0.729132
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.366526,
+        "uv": [
+          0.302056,
+          0.727802
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.365489,
+        "uv": [
+          0.302335,
+          0.726471
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8339,
+        "depth_x_m": 0.364017,
+        "uv": [
+          0.302581,
+          0.725022
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8339,
+        "depth_x_m": 0.362513,
+        "uv": [
+          0.302825,
+          0.723564
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8705,
+        "depth_x_m": 0.203554,
+        "uv": [
+          0.120233,
+          0.432991
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1533,
+        "depth_x_m": 0.212295,
+        "uv": [
+          0.118576,
+          0.435984
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8411,
+        "depth_x_m": 0.229382,
+        "uv": [
+          0.114618,
+          0.440655
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8405,
+        "depth_x_m": 0.273792,
+        "uv": [
+          0.103126,
+          0.450819
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_x_m": 0.298825,
+        "uv": [
+          0.392105,
+          0.162848
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 96,
+        "depth_x_m": 0.3115,
+        "uv": [
+          0.406616,
+          0.190947
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_x_m": 0.319893,
+        "uv": [
+          0.417917,
+          0.211298
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1217,
+        "depth_x_m": 0.326308,
+        "uv": [
+          0.091659,
+          0.466321
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1217,
+        "depth_x_m": 0.332632,
+        "uv": [
+          0.090669,
+          0.468828
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8340,
+        "depth_x_m": 0.339568,
+        "uv": [
+          0.08951,
+          0.471459
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8343,
+        "depth_x_m": 0.34995,
+        "uv": [
+          0.0874,
+          0.474782
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1223,
+        "depth_x_m": 0.359959,
+        "uv": [
+          0.085394,
+          0.47803
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1223,
+        "depth_x_m": 0.365253,
+        "uv": [
+          0.084687,
+          0.480331
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1220,
+        "depth_x_m": 0.369901,
+        "uv": [
+          0.264995,
+          0.965066
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1220,
+        "depth_x_m": 0.371311,
+        "uv": [
+          0.265048,
+          0.963321
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1220,
+        "depth_x_m": 0.372721,
+        "uv": [
+          0.265101,
+          0.961577
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1220,
+        "depth_x_m": 0.374131,
+        "uv": [
+          0.265153,
+          0.959832
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1216,
+        "depth_x_m": 0.375012,
+        "uv": [
+          0.302551,
+          0.735267
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1215,
+        "depth_x_m": 0.37381,
+        "uv": [
+          0.302818,
+          0.733891
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1215,
+        "depth_x_m": 0.372565,
+        "uv": [
+          0.303081,
+          0.732504
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1215,
+        "depth_x_m": 0.37132,
+        "uv": [
+          0.303344,
+          0.731117
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1215,
+        "depth_x_m": 0.370075,
+        "uv": [
+          0.303607,
+          0.72973
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1215,
+        "depth_x_m": 0.36883,
+        "uv": [
+          0.30387,
+          0.728343
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1215,
+        "depth_x_m": 0.367584,
+        "uv": [
+          0.304134,
+          0.726955
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1213,
+        "depth_x_m": 0.366558,
+        "uv": [
+          0.304413,
+          0.725628
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1213,
+        "depth_x_m": 0.366294,
+        "uv": [
+          0.304751,
+          0.724508
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8690,
+        "depth_x_m": 0.214993,
+        "uv": [
+          0.116378,
+          0.434641
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8690,
+        "depth_x_m": 0.22768,
+        "uv": [
+          0.113633,
+          0.438428
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8411,
+        "depth_x_m": 0.256376,
+        "uv": [
+          0.106474,
+          0.445433
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_x_m": 0.289869,
+        "uv": [
+          0.371007,
+          0.147834
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_x_m": 0.303266,
+        "uv": [
+          0.38558,
+          0.176801
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_x_m": 0.314734,
+        "uv": [
+          0.399222,
+          0.202748
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_x_m": 0.321689,
+        "uv": [
+          0.409374,
+          0.220432
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_x_m": 0.328645,
+        "uv": [
+          0.419526,
+          0.238116
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8343,
+        "depth_x_m": 0.33829,
+        "uv": [
+          0.088408,
+          0.469317
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1223,
+        "depth_x_m": 0.355319,
+        "uv": [
+          0.084466,
+          0.473976
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1224,
+        "depth_x_m": 0.360738,
+        "uv": [
+          0.083725,
+          0.476302
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1224,
+        "depth_x_m": 0.366492,
+        "uv": [
+          0.082892,
+          0.478695
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1218,
+        "depth_x_m": 0.370886,
+        "uv": [
+          0.082433,
+          0.480814
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8342,
+        "depth_x_m": 0.373177,
+        "uv": [
+          0.082555,
+          0.482511
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8342,
+        "depth_x_m": 0.374635,
+        "uv": [
+          0.082906,
+          0.48404
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8342,
+        "depth_x_m": 0.376092,
+        "uv": [
+          0.083257,
+          0.485569
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8341,
+        "depth_x_m": 0.377559,
+        "uv": [
+          0.083606,
+          0.4871
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8338,
+        "depth_x_m": 0.380425,
+        "uv": [
+          0.304601,
+          0.736654
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8338,
+        "depth_x_m": 0.379338,
+        "uv": [
+          0.304876,
+          0.73531
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8338,
+        "depth_x_m": 0.378251,
+        "uv": [
+          0.305151,
+          0.733966
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1214,
+        "depth_x_m": 0.37515,
+        "uv": [
+          0.305274,
+          0.732074
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1214,
+        "depth_x_m": 0.371957,
+        "uv": [
+          0.305389,
+          0.730156
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1215,
+        "depth_x_m": 0.370236,
+        "uv": [
+          0.305616,
+          0.728639
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1215,
+        "depth_x_m": 0.368991,
+        "uv": [
+          0.30588,
+          0.727252
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1213,
+        "depth_x_m": 0.368025,
+        "uv": [
+          0.306164,
+          0.725941
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1213,
+        "depth_x_m": 0.367761,
+        "uv": [
+          0.306502,
+          0.724821
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8410,
+        "depth_x_m": 0.230837,
+        "uv": [
+          0.111309,
+          0.437178
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8690,
+        "depth_x_m": 0.24542,
+        "uv": [
+          0.108041,
+          0.441346
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 226,
+        "depth_x_m": 0.275832,
+        "uv": [
+          0.345671,
+          0.122286
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_x_m": 0.29431,
+        "uv": [
+          0.364482,
+          0.161787
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_x_m": 0.307707,
+        "uv": [
+          0.379055,
+          0.190753
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_x_m": 0.31653,
+        "uv": [
+          0.390678,
+          0.211882
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_x_m": 0.323424,
+        "uv": [
+          0.400682,
+          0.229514
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_x_m": 0.330101,
+        "uv": [
+          0.410175,
+          0.246964
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_x_m": 0.351142,
+        "uv": [
+          0.434084,
+          0.292411
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8350,
+        "depth_x_m": 0.361982,
+        "uv": [
+          0.746749,
+          0.407962
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1224,
+        "depth_x_m": 0.368397,
+        "uv": [
+          0.080912,
+          0.477193
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1218,
+        "depth_x_m": 0.371655,
+        "uv": [
+          0.080767,
+          0.479084
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1218,
+        "depth_x_m": 0.374227,
+        "uv": [
+          0.080811,
+          0.480837
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8342,
+        "depth_x_m": 0.376684,
+        "uv": [
+          0.080887,
+          0.482567
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8342,
+        "depth_x_m": 0.378142,
+        "uv": [
+          0.081238,
+          0.484097
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8342,
+        "depth_x_m": 0.3796,
+        "uv": [
+          0.08159,
+          0.485626
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8341,
+        "depth_x_m": 0.382662,
+        "uv": [
+          0.081498,
+          0.487478
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8338,
+        "depth_x_m": 0.385947,
+        "uv": [
+          0.306659,
+          0.738071
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8338,
+        "depth_x_m": 0.38486,
+        "uv": [
+          0.306934,
+          0.736727
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8338,
+        "depth_x_m": 0.383773,
+        "uv": [
+          0.30721,
+          0.735383
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1207,
+        "depth_x_m": 0.382579,
+        "uv": [
+          0.307477,
+          0.73401
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1207,
+        "depth_x_m": 0.381092,
+        "uv": [
+          0.307721,
+          0.732557
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8335,
+        "depth_x_m": 0.377563,
+        "uv": [
+          0.307811,
+          0.730548
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8335,
+        "depth_x_m": 0.373453,
+        "uv": [
+          0.307857,
+          0.728381
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8335,
+        "depth_x_m": 0.369344,
+        "uv": [
+          0.307903,
+          0.726214
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1212,
+        "depth_x_m": 0.368955,
+        "uv": [
+          0.308232,
+          0.72506
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8410,
+        "depth_x_m": 0.24412,
+        "uv": [
+          0.106945,
+          0.4392
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 97,
+        "depth_x_m": 0.261748,
+        "uv": [
+          0.32014,
+          0.096842
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_x_m": 0.285355,
+        "uv": [
+          0.343384,
+          0.146773
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_x_m": 0.298752,
+        "uv": [
+          0.357957,
+          0.17574
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_x_m": 0.311254,
+        "uv": [
+          0.371797,
+          0.203175
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_x_m": 0.317984,
+        "uv": [
+          0.381322,
+          0.220729
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_x_m": 0.324662,
+        "uv": [
+          0.390815,
+          0.23818
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 216,
+        "depth_x_m": 0.336054,
+        "uv": [
+          0.404914,
+          0.264879
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_x_m": 0.352858,
+        "uv": [
+          0.426106,
+          0.301356
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8350,
+        "depth_x_m": 0.363777,
+        "uv": [
+          0.745452,
+          0.407463
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1227,
+        "depth_x_m": 0.371414,
+        "uv": [
+          0.744396,
+          0.410108
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1218,
+        "depth_x_m": 0.374997,
+        "uv": [
+          0.079145,
+          0.479107
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1218,
+        "depth_x_m": 0.377569,
+        "uv": [
+          0.079189,
+          0.48086
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1218,
+        "depth_x_m": 0.38014,
+        "uv": [
+          0.079233,
+          0.482614
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8342,
+        "depth_x_m": 0.381649,
+        "uv": [
+          0.079571,
+          0.484153
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8341,
+        "depth_x_m": 0.384413,
+        "uv": [
+          0.079562,
+          0.485945
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1208,
+        "depth_x_m": 0.386638,
+        "uv": [
+          0.357955,
+          0.88486
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8333,
+        "depth_x_m": 0.387046,
+        "uv": [
+          0.356791,
+          0.88377
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1207,
+        "depth_x_m": 0.386699,
+        "uv": [
+          0.308713,
+          0.737142
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1207,
+        "depth_x_m": 0.385213,
+        "uv": [
+          0.308958,
+          0.735689
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1207,
+        "depth_x_m": 0.383727,
+        "uv": [
+          0.309203,
+          0.734236
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8337,
+        "depth_x_m": 0.381995,
+        "uv": [
+          0.309429,
+          0.732717
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8337,
+        "depth_x_m": 0.379641,
+        "uv": [
+          0.309608,
+          0.731027
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8335,
+        "depth_x_m": 0.377174,
+        "uv": [
+          0.309779,
+          0.729308
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8335,
+        "depth_x_m": 0.373065,
+        "uv": [
+          0.309825,
+          0.72714
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1212,
+        "depth_x_m": 0.370048,
+        "uv": [
+          0.309954,
+          0.725271
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 97,
+        "depth_x_m": 0.257388,
+        "uv": [
+          0.301849,
+          0.092649
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_x_m": 0.2764,
+        "uv": [
+          0.322285,
+          0.13176
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_x_m": 0.288361,
+        "uv": [
+          0.335684,
+          0.15792
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_x_m": 0.299332,
+        "uv": [
+          0.348273,
+          0.182146
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_x_m": 0.308812,
+        "uv": [
+          0.359634,
+          0.204619
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_x_m": 0.317688,
+        "uv": [
+          0.370498,
+          0.226384
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_x_m": 0.3259,
+        "uv": [
+          0.380948,
+          0.246845
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_x_m": 0.339402,
+        "uv": [
+          0.398337,
+          0.277114
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_x_m": 0.354574,
+        "uv": [
+          0.418128,
+          0.310301
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1227,
+        "depth_x_m": 0.364846,
+        "uv": [
+          0.744149,
+          0.406814
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1227,
+        "depth_x_m": 0.371519,
+        "uv": [
+          0.743086,
+          0.409259
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8349,
+        "depth_x_m": 0.376481,
+        "uv": [
+          0.74201,
+          0.411349
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8349,
+        "depth_x_m": 0.380124,
+        "uv": [
+          0.740924,
+          0.413165
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1218,
+        "depth_x_m": 0.383482,
+        "uv": [
+          0.077611,
+          0.482637
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1208,
+        "depth_x_m": 0.385438,
+        "uv": [
+          0.361211,
+          0.88571
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1208,
+        "depth_x_m": 0.385899,
+        "uv": [
+          0.360036,
+          0.88462
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1208,
+        "depth_x_m": 0.38636,
+        "uv": [
+          0.35886,
+          0.883531
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8333,
+        "depth_x_m": 0.386696,
+        "uv": [
+          0.357711,
+          0.88244
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8333,
+        "depth_x_m": 0.386885,
+        "uv": [
+          0.356592,
+          0.881348
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1207,
+        "depth_x_m": 0.386361,
+        "uv": [
+          0.310685,
+          0.735915
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1207,
+        "depth_x_m": 0.384875,
+        "uv": [
+          0.310929,
+          0.734462
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8337,
+        "depth_x_m": 0.382849,
+        "uv": [
+          0.311133,
+          0.732863
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8337,
+        "depth_x_m": 0.380495,
+        "uv": [
+          0.311313,
+          0.731174
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8337,
+        "depth_x_m": 0.378141,
+        "uv": [
+          0.311492,
+          0.729485
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8337,
+        "depth_x_m": 0.375787,
+        "uv": [
+          0.311671,
+          0.727795
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8335,
+        "depth_x_m": 0.372676,
+        "uv": [
+          0.311792,
+          0.7259
+        ]
+      }
+    ]
+  ],
+  "discontinuities": [
+    {
+      "a": [
+        20,
+        0
+      ],
+      "b": [
+        20,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.001334,
+      "uv_gap": 0.371774
+    },
+    {
+      "a": [
+        21,
+        0
+      ],
+      "b": [
+        21,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.007885,
+      "uv_gap": 0.371477
+    },
+    {
+      "a": [
+        22,
+        0
+      ],
+      "b": [
+        22,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.008369,
+      "uv_gap": 0.369755
+    },
+    {
+      "a": [
+        23,
+        0
+      ],
+      "b": [
+        23,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.006431,
+      "uv_gap": 0.367461
+    },
+    {
+      "a": [
+        24,
+        0
+      ],
+      "b": [
+        24,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.004329,
+      "uv_gap": 0.364997
+    },
+    {
+      "a": [
+        25,
+        0
+      ],
+      "b": [
+        25,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003761,
+      "uv_gap": 0.362481
+    },
+    {
+      "a": [
+        26,
+        0
+      ],
+      "b": [
+        26,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003193,
+      "uv_gap": 0.35997
+    },
+    {
+      "a": [
+        27,
+        0
+      ],
+      "b": [
+        27,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.002685,
+      "uv_gap": 0.357476
+    },
+    {
+      "a": [
+        28,
+        0
+      ],
+      "b": [
+        28,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.002524,
+      "uv_gap": 0.564375
+    },
+    {
+      "a": [
+        17,
+        1
+      ],
+      "b": [
+        17,
+        2
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.009397,
+      "uv_gap": 0.360469
+    },
+    {
+      "a": [
+        18,
+        1
+      ],
+      "b": [
+        18,
+        2
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019888,
+      "uv_gap": 0.379828
+    },
+    {
+      "a": [
+        19,
+        1
+      ],
+      "b": [
+        19,
+        2
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.022685,
+      "uv_gap": 0.378884
+    },
+    {
+      "a": [
+        19,
+        1
+      ],
+      "b": [
+        20,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.010128,
+      "uv_gap": 0.374146
+    },
+    {
+      "a": [
+        20,
+        1
+      ],
+      "b": [
+        20,
+        2
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.017072,
+      "uv_gap": 0.006083
+    },
+    {
+      "a": [
+        27,
+        1
+      ],
+      "b": [
+        28,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 1.3e-05,
+      "uv_gap": 0.847715
+    },
+    {
+      "a": [
+        28,
+        1
+      ],
+      "b": [
+        28,
+        2
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.006272,
+      "uv_gap": 0.849939
+    },
+    {
+      "a": [
+        10,
+        2
+      ],
+      "b": [
+        10,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.025383,
+      "uv_gap": 0.008895
+    },
+    {
+      "a": [
+        17,
+        2
+      ],
+      "b": [
+        17,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.078485,
+      "uv_gap": 0.055273
+    },
+    {
+      "a": [
+        17,
+        2
+      ],
+      "b": [
+        18,
+        2
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.039082,
+      "uv_gap": 0.05559
+    },
+    {
+      "a": [
+        18,
+        2
+      ],
+      "b": [
+        18,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.043259,
+      "uv_gap": 0.014975
+    },
+    {
+      "a": [
+        19,
+        2
+      ],
+      "b": [
+        19,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.03544,
+      "uv_gap": 0.012313
+    },
+    {
+      "a": [
+        20,
+        2
+      ],
+      "b": [
+        20,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.034632,
+      "uv_gap": 0.012038
+    },
+    {
+      "a": [
+        21,
+        2
+      ],
+      "b": [
+        21,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.033824,
+      "uv_gap": 0.011763
+    },
+    {
+      "a": [
+        22,
+        2
+      ],
+      "b": [
+        22,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.030554,
+      "uv_gap": 0.010652
+    },
+    {
+      "a": [
+        23,
+        2
+      ],
+      "b": [
+        23,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.024284,
+      "uv_gap": 0.008522
+    },
+    {
+      "a": [
+        24,
+        2
+      ],
+      "b": [
+        24,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.020131,
+      "uv_gap": 0.007115
+    },
+    {
+      "a": [
+        25,
+        2
+      ],
+      "b": [
+        25,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.017879,
+      "uv_gap": 0.006355
+    },
+    {
+      "a": [
+        26,
+        2
+      ],
+      "b": [
+        26,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015627,
+      "uv_gap": 0.005595
+    },
+    {
+      "a": [
+        6,
+        3
+      ],
+      "b": [
+        6,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015792,
+      "uv_gap": 0.005651
+    },
+    {
+      "a": [
+        7,
+        3
+      ],
+      "b": [
+        7,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.01691,
+      "uv_gap": 0.006028
+    },
+    {
+      "a": [
+        8,
+        3
+      ],
+      "b": [
+        8,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.02209,
+      "uv_gap": 0.007779
+    },
+    {
+      "a": [
+        8,
+        3
+      ],
+      "b": [
+        9,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.037861,
+      "uv_gap": 0.013118
+    },
+    {
+      "a": [
+        9,
+        3
+      ],
+      "b": [
+        9,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.038498,
+      "uv_gap": 0.013354
+    },
+    {
+      "a": [
+        10,
+        3
+      ],
+      "b": [
+        10,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.062718,
+      "uv_gap": 0.021606
+    },
+    {
+      "a": [
+        11,
+        3
+      ],
+      "b": [
+        11,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.069334,
+      "uv_gap": 0.023862
+    },
+    {
+      "a": [
+        12,
+        3
+      ],
+      "b": [
+        12,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.082945,
+      "uv_gap": 0.028503
+    },
+    {
+      "a": [
+        12,
+        3
+      ],
+      "b": [
+        13,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.039626,
+      "uv_gap": 0.013717
+    },
+    {
+      "a": [
+        13,
+        3
+      ],
+      "b": [
+        13,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.054501,
+      "uv_gap": 0.018805
+    },
+    {
+      "a": [
+        13,
+        3
+      ],
+      "b": [
+        14,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.018691,
+      "uv_gap": 0.006656
+    },
+    {
+      "a": [
+        14,
+        3
+      ],
+      "b": [
+        14,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.046837,
+      "uv_gap": 0.016193
+    },
+    {
+      "a": [
+        14,
+        3
+      ],
+      "b": [
+        15,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015042,
+      "uv_gap": 0.005447
+    },
+    {
+      "a": [
+        15,
+        3
+      ],
+      "b": [
+        15,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.041469,
+      "uv_gap": 0.014365
+    },
+    {
+      "a": [
+        16,
+        3
+      ],
+      "b": [
+        16,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.031958,
+      "uv_gap": 0.011129
+    },
+    {
+      "a": [
+        17,
+        3
+      ],
+      "b": [
+        17,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.032694,
+      "uv_gap": 0.011379
+    },
+    {
+      "a": [
+        18,
+        3
+      ],
+      "b": [
+        18,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.033428,
+      "uv_gap": 0.011629
+    },
+    {
+      "a": [
+        19,
+        3
+      ],
+      "b": [
+        19,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.033576,
+      "uv_gap": 0.011679
+    },
+    {
+      "a": [
+        20,
+        3
+      ],
+      "b": [
+        20,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.031514,
+      "uv_gap": 0.010978
+    },
+    {
+      "a": [
+        21,
+        3
+      ],
+      "b": [
+        21,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.025769,
+      "uv_gap": 0.009026
+    },
+    {
+      "a": [
+        22,
+        3
+      ],
+      "b": [
+        22,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.022484,
+      "uv_gap": 0.007912
+    },
+    {
+      "a": [
+        23,
+        3
+      ],
+      "b": [
+        23,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.0222,
+      "uv_gap": 0.007817
+    },
+    {
+      "a": [
+        24,
+        3
+      ],
+      "b": [
+        24,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.021917,
+      "uv_gap": 0.00772
+    },
+    {
+      "a": [
+        25,
+        3
+      ],
+      "b": [
+        25,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.021634,
+      "uv_gap": 0.007624
+    },
+    {
+      "a": [
+        26,
+        3
+      ],
+      "b": [
+        26,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.021118,
+      "uv_gap": 0.007449
+    },
+    {
+      "a": [
+        27,
+        3
+      ],
+      "b": [
+        27,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.020638,
+      "uv_gap": 0.007287
+    },
+    {
+      "a": [
+        28,
+        3
+      ],
+      "b": [
+        28,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.020638,
+      "uv_gap": 0.007288
+    },
+    {
+      "a": [
+        6,
+        4
+      ],
+      "b": [
+        6,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015789,
+      "uv_gap": 0.00565
+    },
+    {
+      "a": [
+        7,
+        4
+      ],
+      "b": [
+        7,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.02416,
+      "uv_gap": 0.00848
+    },
+    {
+      "a": [
+        8,
+        4
+      ],
+      "b": [
+        8,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.068972,
+      "uv_gap": 0.023738
+    },
+    {
+      "a": [
+        8,
+        4
+      ],
+      "b": [
+        9,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.054269,
+      "uv_gap": 0.018694
+    },
+    {
+      "a": [
+        9,
+        4
+      ],
+      "b": [
+        9,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.043991,
+      "uv_gap": 0.015224
+    },
+    {
+      "a": [
+        9,
+        4
+      ],
+      "b": [
+        10,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.035515,
+      "uv_gap": 0.012323
+    },
+    {
+      "a": [
+        10,
+        4
+      ],
+      "b": [
+        10,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019658,
+      "uv_gap": 0.006955
+    },
+    {
+      "a": [
+        11,
+        4
+      ],
+      "b": [
+        11,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019658,
+      "uv_gap": 0.006955
+    },
+    {
+      "a": [
+        12,
+        4
+      ],
+      "b": [
+        12,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019331,
+      "uv_gap": 0.006845
+    },
+    {
+      "a": [
+        13,
+        4
+      ],
+      "b": [
+        13,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.018934,
+      "uv_gap": 0.006711
+    },
+    {
+      "a": [
+        14,
+        4
+      ],
+      "b": [
+        14,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.018692,
+      "uv_gap": 0.006629
+    },
+    {
+      "a": [
+        15,
+        4
+      ],
+      "b": [
+        15,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.018041,
+      "uv_gap": 0.006409
+    },
+    {
+      "a": [
+        16,
+        4
+      ],
+      "b": [
+        16,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.016501,
+      "uv_gap": 0.005889
+    },
+    {
+      "a": [
+        6,
+        5
+      ],
+      "b": [
+        6,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.030228,
+      "uv_gap": 0.01054
+    },
+    {
+      "a": [
+        7,
+        5
+      ],
+      "b": [
+        7,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.059563,
+      "uv_gap": 0.02053
+    },
+    {
+      "a": [
+        7,
+        5
+      ],
+      "b": [
+        8,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.049484,
+      "uv_gap": 0.017066
+    },
+    {
+      "a": [
+        8,
+        5
+      ],
+      "b": [
+        8,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.037763,
+      "uv_gap": 0.013104
+    },
+    {
+      "a": [
+        8,
+        5
+      ],
+      "b": [
+        9,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.029288,
+      "uv_gap": 0.010216
+    },
+    {
+      "a": [
+        9,
+        5
+      ],
+      "b": [
+        9,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019558,
+      "uv_gap": 0.006921
+    },
+    {
+      "a": [
+        10,
+        5
+      ],
+      "b": [
+        10,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.018797,
+      "uv_gap": 0.006665
+    },
+    {
+      "a": [
+        11,
+        5
+      ],
+      "b": [
+        11,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.016023,
+      "uv_gap": 0.005729
+    },
+    {
+      "a": [
+        21,
+        5
+      ],
+      "b": [
+        21,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.004366,
+      "uv_gap": 0.319347
+    },
+    {
+      "a": [
+        22,
+        5
+      ],
+      "b": [
+        22,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.005368,
+      "uv_gap": 0.317034
+    },
+    {
+      "a": [
+        23,
+        5
+      ],
+      "b": [
+        23,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.006369,
+      "uv_gap": 0.314722
+    },
+    {
+      "a": [
+        24,
+        5
+      ],
+      "b": [
+        24,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.007127,
+      "uv_gap": 0.312328
+    },
+    {
+      "a": [
+        25,
+        5
+      ],
+      "b": [
+        25,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.007766,
+      "uv_gap": 0.309897
+    },
+    {
+      "a": [
+        26,
+        5
+      ],
+      "b": [
+        26,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.008405,
+      "uv_gap": 0.307466
+    },
+    {
+      "a": [
+        27,
+        5
+      ],
+      "b": [
+        27,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.009044,
+      "uv_gap": 0.305037
+    },
+    {
+      "a": [
+        28,
+        5
+      ],
+      "b": [
+        28,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.009683,
+      "uv_gap": 0.30261
+    },
+    {
+      "a": [
+        5,
+        6
+      ],
+      "b": [
+        6,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.026846,
+      "uv_gap": 0.009391
+    },
+    {
+      "a": [
+        6,
+        6
+      ],
+      "b": [
+        6,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.029927,
+      "uv_gap": 0.010438
+    },
+    {
+      "a": [
+        6,
+        6
+      ],
+      "b": [
+        7,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.042378,
+      "uv_gap": 0.014652
+    },
+    {
+      "a": [
+        7,
+        6
+      ],
+      "b": [
+        7,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.023822,
+      "uv_gap": 0.008365
+    },
+    {
+      "a": [
+        7,
+        6
+      ],
+      "b": [
+        8,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.027684,
+      "uv_gap": 0.009675
+    },
+    {
+      "a": [
+        17,
+        6
+      ],
+      "b": [
+        17,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.004271,
+      "uv_gap": 0.511097
+    },
+    {
+      "a": [
+        18,
+        6
+      ],
+      "b": [
+        18,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003255,
+      "uv_gap": 0.507832
+    },
+    {
+      "a": [
+        20,
+        6
+      ],
+      "b": [
+        21,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.00037,
+      "uv_gap": 0.321851
+    },
+    {
+      "a": [
+        5,
+        7
+      ],
+      "b": [
+        5,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019688,
+      "uv_gap": 0.006965
+    },
+    {
+      "a": [
+        5,
+        7
+      ],
+      "b": [
+        6,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.044502,
+      "uv_gap": 0.015373
+    },
+    {
+      "a": [
+        6,
+        7
+      ],
+      "b": [
+        6,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019596,
+      "uv_gap": 0.006935
+    },
+    {
+      "a": [
+        6,
+        7
+      ],
+      "b": [
+        7,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.036273,
+      "uv_gap": 0.01258
+    },
+    {
+      "a": [
+        7,
+        7
+      ],
+      "b": [
+        7,
+        8
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.008356,
+      "uv_gap": 0.413892
+    },
+    {
+      "a": [
+        7,
+        7
+      ],
+      "b": [
+        8,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.016428,
+      "uv_gap": 0.005904
+    },
+    {
+      "a": [
+        8,
+        7
+      ],
+      "b": [
+        8,
+        8
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.004603,
+      "uv_gap": 0.411174
+    },
+    {
+      "a": [
+        9,
+        7
+      ],
+      "b": [
+        9,
+        8
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.004588,
+      "uv_gap": 0.41003
+    },
+    {
+      "a": [
+        16,
+        7
+      ],
+      "b": [
+        16,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.005099,
+      "uv_gap": 0.514952
+    },
+    {
+      "a": [
+        16,
+        7
+      ],
+      "b": [
+        17,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.004135,
+      "uv_gap": 0.513355
+    },
+    {
+      "a": [
+        18,
+        7
+      ],
+      "b": [
+        19,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.000831,
+      "uv_gap": 0.506885
+    },
+    {
+      "a": [
+        19,
+        7
+      ],
+      "b": [
+        19,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.002953,
+      "uv_gap": 0.505255
+    },
+    {
+      "a": [
+        20,
+        7
+      ],
+      "b": [
+        20,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003507,
+      "uv_gap": 0.327432
+    },
+    {
+      "a": [
+        20,
+        7
+      ],
+      "b": [
+        21,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.00083,
+      "uv_gap": 0.324759
+    },
+    {
+      "a": [
+        4,
+        8
+      ],
+      "b": [
+        4,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015385,
+      "uv_gap": 0.005514
+    },
+    {
+      "a": [
+        4,
+        8
+      ],
+      "b": [
+        5,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.017087,
+      "uv_gap": 0.006122
+    },
+    {
+      "a": [
+        5,
+        8
+      ],
+      "b": [
+        5,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.026994,
+      "uv_gap": 0.009442
+    },
+    {
+      "a": [
+        5,
+        8
+      ],
+      "b": [
+        6,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.04441,
+      "uv_gap": 0.015342
+    },
+    {
+      "a": [
+        6,
+        8
+      ],
+      "b": [
+        6,
+        9
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.016077,
+      "uv_gap": 0.404426
+    },
+    {
+      "a": [
+        6,
+        8
+      ],
+      "b": [
+        7,
+        8
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.025033,
+      "uv_gap": 0.407966
+    },
+    {
+      "a": [
+        9,
+        8
+      ],
+      "b": [
+        10,
+        8
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.006415,
+      "uv_gap": 0.414103
+    },
+    {
+      "a": [
+        10,
+        8
+      ],
+      "b": [
+        10,
+        9
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002337,
+      "uv_gap": 0.399468
+    },
+    {
+      "a": [
+        12,
+        8
+      ],
+      "b": [
+        12,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015751,
+      "uv_gap": 0.005637
+    },
+    {
+      "a": [
+        15,
+        8
+      ],
+      "b": [
+        16,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.004648,
+      "uv_gap": 0.517184
+    },
+    {
+      "a": [
+        16,
+        8
+      ],
+      "b": [
+        16,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003276,
+      "uv_gap": 0.515891
+    },
+    {
+      "a": [
+        17,
+        8
+      ],
+      "b": [
+        17,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003324,
+      "uv_gap": 0.512724
+    },
+    {
+      "a": [
+        18,
+        8
+      ],
+      "b": [
+        18,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003371,
+      "uv_gap": 0.509559
+    },
+    {
+      "a": [
+        19,
+        8
+      ],
+      "b": [
+        19,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003428,
+      "uv_gap": 0.506394
+    },
+    {
+      "a": [
+        19,
+        8
+      ],
+      "b": [
+        20,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.000881,
+      "uv_gap": 0.227658
+    },
+    {
+      "a": [
+        3,
+        9
+      ],
+      "b": [
+        3,
+        10
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015844,
+      "uv_gap": 0.005668
+    },
+    {
+      "a": [
+        4,
+        9
+      ],
+      "b": [
+        4,
+        10
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.01774,
+      "uv_gap": 0.006308
+    },
+    {
+      "a": [
+        4,
+        9
+      ],
+      "b": [
+        5,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.028696,
+      "uv_gap": 0.010016
+    },
+    {
+      "a": [
+        5,
+        9
+      ],
+      "b": [
+        5,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.019456,
+      "uv_gap": 0.402044
+    },
+    {
+      "a": [
+        5,
+        9
+      ],
+      "b": [
+        6,
+        9
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.033493,
+      "uv_gap": 0.398174
+    },
+    {
+      "a": [
+        10,
+        9
+      ],
+      "b": [
+        11,
+        9
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.009645,
+      "uv_gap": 0.403848
+    },
+    {
+      "a": [
+        11,
+        9
+      ],
+      "b": [
+        11,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.012852,
+      "uv_gap": 0.388314
+    },
+    {
+      "a": [
+        11,
+        9
+      ],
+      "b": [
+        12,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.017029,
+      "uv_gap": 0.006103
+    },
+    {
+      "a": [
+        12,
+        9
+      ],
+      "b": [
+        12,
+        10
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.006663,
+      "uv_gap": 0.665565
+    },
+    {
+      "a": [
+        19,
+        9
+      ],
+      "b": [
+        20,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.002866,
+      "uv_gap": 0.333341
+    },
+    {
+      "a": [
+        4,
+        10
+      ],
+      "b": [
+        4,
+        11
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.016328,
+      "uv_gap": 0.40456
+    },
+    {
+      "a": [
+        4,
+        10
+      ],
+      "b": [
+        5,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.030412,
+      "uv_gap": 0.397828
+    },
+    {
+      "a": [
+        5,
+        10
+      ],
+      "b": [
+        6,
+        10
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.018478,
+      "uv_gap": 0.043751
+    },
+    {
+      "a": [
+        10,
+        10
+      ],
+      "b": [
+        11,
+        10
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.021041,
+      "uv_gap": 0.051352
+    },
+    {
+      "a": [
+        11,
+        10
+      ],
+      "b": [
+        12,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.01084,
+      "uv_gap": 0.333334
+    },
+    {
+      "a": [
+        12,
+        10
+      ],
+      "b": [
+        13,
+        10
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.006415,
+      "uv_gap": 0.669427
+    },
+    {
+      "a": [
+        13,
+        10
+      ],
+      "b": [
+        13,
+        11
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003017,
+      "uv_gap": 0.666867
+    },
+    {
+      "a": [
+        19,
+        10
+      ],
+      "b": [
+        19,
+        11
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003976,
+      "uv_gap": 0.484088
+    },
+    {
+      "a": [
+        19,
+        10
+      ],
+      "b": [
+        20,
+        10
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003285,
+      "uv_gap": 0.336889
+    },
+    {
+      "a": [
+        20,
+        10
+      ],
+      "b": [
+        20,
+        11
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.001099,
+      "uv_gap": 0.154082
+    },
+    {
+      "a": [
+        3,
+        11
+      ],
+      "b": [
+        3,
+        12
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.013268,
+      "uv_gap": 0.397599
+    },
+    {
+      "a": [
+        3,
+        11
+      ],
+      "b": [
+        4,
+        11
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.017628,
+      "uv_gap": 0.403313
+    },
+    {
+      "a": [
+        4,
+        11
+      ],
+      "b": [
+        5,
+        11
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.023607,
+      "uv_gap": 0.055076
+    },
+    {
+      "a": [
+        10,
+        11
+      ],
+      "b": [
+        11,
+        11
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.016804,
+      "uv_gap": 0.042186
+    },
+    {
+      "a": [
+        11,
+        11
+      ],
+      "b": [
+        12,
+        11
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.010919,
+      "uv_gap": 0.336512
+    },
+    {
+      "a": [
+        13,
+        11
+      ],
+      "b": [
+        14,
+        11
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003583,
+      "uv_gap": 0.66882
+    },
+    {
+      "a": [
+        14,
+        11
+      ],
+      "b": [
+        14,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.001484,
+      "uv_gap": 0.666319
+    },
+    {
+      "a": [
+        15,
+        11
+      ],
+      "b": [
+        15,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.002555,
+      "uv_gap": 0.665189
+    },
+    {
+      "a": [
+        17,
+        11
+      ],
+      "b": [
+        17,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003789,
+      "uv_gap": 0.490478
+    },
+    {
+      "a": [
+        18,
+        11
+      ],
+      "b": [
+        18,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.001486,
+      "uv_gap": 0.48745
+    },
+    {
+      "a": [
+        18,
+        11
+      ],
+      "b": [
+        19,
+        11
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.002225,
+      "uv_gap": 0.486452
+    },
+    {
+      "a": [
+        20,
+        11
+      ],
+      "b": [
+        21,
+        11
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.000347,
+      "uv_gap": 0.154309
+    },
+    {
+      "a": [
+        21,
+        11
+      ],
+      "b": [
+        21,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.000186,
+      "uv_gap": 0.151947
+    },
+    {
+      "a": [
+        3,
+        12
+      ],
+      "b": [
+        4,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019012,
+      "uv_gap": 0.044128
+    },
+    {
+      "a": [
+        10,
+        12
+      ],
+      "b": [
+        11,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015172,
+      "uv_gap": 0.03864
+    },
+    {
+      "a": [
+        11,
+        12
+      ],
+      "b": [
+        12,
+        12
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.010272,
+      "uv_gap": 0.340007
+    },
+    {
+      "a": [
+        15,
+        12
+      ],
+      "b": [
+        16,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003358,
+      "uv_gap": 0.666941
+    },
+    {
+      "a": [
+        16,
+        12
+      ],
+      "b": [
+        17,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.001956,
+      "uv_gap": 0.492846
+    },
+    {
+      "a": [
+        21,
+        12
+      ],
+      "b": [
+        22,
+        12
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.000524,
+      "uv_gap": 0.152506
+    }
+  ]
+}

@@ -3,8 +3,14 @@
 ## 2026-12-01 D07 观察四周视觉验收
 
 - 原 `HeadShake` 在模拟器触发前、中、后三帧几乎看不出区别，未通过观察四周视觉验收。现用可编辑 [91 帧动作母版](../../art/forest01/candidates/ambient-look-around-v1/look-around-v2.blend)替换正式 `ForestSpiritHeadShake.usdz`：先向左停留、经过正中、向右停留，再回到中性；耳叶和尾叶有轻微跟随。
-- 已亲自检查[30 fps 三分之四连续视频](../../art/forest01/candidates/ambient-look-around-v1/look-around-v2-review.mp4)及[模拟器手机连续录屏](../../art/forest01/candidates/ambient-look-around-v1/look-around-v2-phone-review.mp4)。手机尺寸可辨两侧转头和回正，四脚不漂、脸颊和耳根未见明显撕裂；触发前、右侧停留和恢复的截图保存在同目录。结构报告为 31 骨、14,958 三角面、脚掌漂移与循环误差为 0。动作包通过 ARKit 与主模型绑定检查，从配方重建的动画采样与正式资源一致。v13 候选骨架的 91 帧重定向网格最大偏差约 `1.82×10⁻⁷ m`。
-- 这是**模拟器视觉通过、已接入的待机动作**。真机性能与动作打断仍未验收；D07 的跑、跳、睡眠等状态不因本动作通过而完成。
+- 已亲自检查[30 fps 三分之四连续视频](../../art/forest01/candidates/ambient-look-around-v1/look-around-v2-review.mp4)及[模拟器手机连续录屏](../../art/forest01/candidates/ambient-look-around-v1/look-around-v2-phone-review.mp4)。[旧版与新版同机位峰值对照](../../art/forest01/candidates/ambient-look-around-v1/phone-old-vs-v2.png)可见新版转头明显。手机尺寸可辨两侧转头和回正，四脚不漂、脸颊和耳根未见明显撕裂；触发前、左/右停留和恢复的截图保存在同目录。结构报告为 31 骨、14,958 三角面、脚掌漂移与循环误差为 0。动作包通过 ARKit 与主模型绑定检查，从配方重建的动画采样与正式资源一致。v13 候选骨架的 91 帧重定向网格最大偏差约 `1.82×10⁻⁷ m`。
+- 这是**模拟器视觉通过、已接入的待机动作**。完整 Python 回归 **272/272 通过**、集成 **84/84 通过**，制作 skill 校验通过；iPhone 17 / iOS 26.5 独立模拟器完整 iOS 回归 **168/168 通过、0 失败**，结果包 `Test-Wildbound-2026.12.01_13-13-23-+0800.xcresult`；UI 用例验证头骨实际转动超过 10° 且回到待机。Release 模拟器构建通过，包内 `ForestSpiritHeadShake.usdz` 与正式源 SHA-256 一致，未携带 v13/Probe 调试资源。真机性能与动作打断仍未验收；D07 的跑、跳、睡眠等状态不因本动作通过而完成。
+
+## 2026-12-01 D06 嘴部可见面重新定位
+
+- 用 `expression-mouth-v1/render_mouth_landmarks.py` 将实际射线命中的口周点标到现行母资产正侧视：旧 v15 切口中心 `z=0.07 m` 落在自然嘴线以下，约 `z=0.09 m` 更接近可见口缝。探针图在 `review-landmarks-v1/`。
+- `build_mouth_band.py` 在原可见身体网格上切出窄的可变形深色带，不另贴白色唇片；生成 `mouth-band-v16.blend`，31 骨、`MouthOpen` 形态键、15,020 三角面。亲自检查 `review-band-v16/` 的中性/半开/全开正侧视后**否决**：中性脸有突兀的直线，张口幅度几乎不可读，侧面深色边还突出轮廓，并超过 15k 预算。这证明仅把原嘴线上的面改深色、下移下巴，不能代替上下唇分界与口腔形体。未导出 USDZ，未接入 App。两项诊断复现测试通过。
+- v16 的下唇位移衰减写错，真实开口不足 1 mm；v17 修正后下唇边界最大位移约 16.9 mm，半开与全开正面终于可辨，但口腔成为方形深色贴片，侧视呈突出的方块，中性硬直线仍在。`review-band-v17/` 正侧六帧已亲自检查，**仍否决**。这将后续工作明确收敛到可见外层的上下唇分界、圆润口角和内凹口腔，不再靠色带或下颌位移冒充真实开口。
 
 ## 2026-12-01 D08 背部轻拍与呼噜试稿
 
@@ -170,6 +176,36 @@ v3 视频抽取的 6×4 接触表显示躯干几乎水平、腾空腿部仍显�
 后续射线审计 `art/forest01/candidates/expression-mouth-v1/audit_face_layers.py` 确认口周同一射线上有多层表面。改按可见最外层删除 46 个面，得到 `mouth-open-v5.blend` 和 `review-v5/`；它仍有中性下巴折线和全开时白色面穿插，15,336 三角面。**v5 同样不通过**。这排除了单纯漏删朝后面的解释；当前脸部需要先做完整的局部层次与拓扑重建。
 
 低面数可收回贴片试验 `mouth-overlay-v1.blend` 将中性脸保持原样、控制在 14,990 三角面，但 `review-overlay-v1/` 的半开嘴被原脸遮住，全开正面偏斜且侧面露出悬浮黑片。**不通过**。不能用独立嘴贴片绕过口周重拓扑；它只证明不破坏中性脸仍不足以满足张嘴和过渡验收。
+
+2026-12-01 真唇缝候选：v18 首次拆开可见外层上下唇，但口腔段之间留有 16 条开放边；v19 共享内壁顶点后封闭，侧面却露出粉色外凸楔形。v20 把口腔内壁后退并改深色，正侧近景明显改善，但 15,016 三角面超预算。v22 缩窄局部切线范围后为 **15,000 三角面、31 骨、0 开放边**，`MouthOpen` 下唇峰值位移约 17.9 mm。`review-split-v22/` 的中性、半开、全开正侧近景和 `review-split-v22-phone/` 的 390 × 844 手机画幅显示中性脸基本不变、正面开口可读，侧面无此前的方形嘴块。与原母版相同机位的中性图像平均 RGB 差异为正面 0.089/255、侧面 0.064/255。37 帧、24 fps 的 `review-split-v22-phone/mouth-open-close.mp4` 经闭合、半开、全开、收回逐段目视复核，开合连续，头脸无可见跳变。**Blender 视觉闸门通过，仍是未接入候选**：变形叠加、USDZ/RealityKit、真机均未验收，不计入 D06 完成数。生成脚本为 `build_mouth_split.py`，复核脚本为 `render_mouth_open.py` 和 `render_mouth_transition.py`。
+
+后续导出审计发现 v22 `.blend` 保存时 `MouthOpen` 默认值为 1，首个诊断 USDZ 的待机动画权重每帧都是 `[Breathe=0, MouthOpen=1]`，因此 **v22 不能作为默认闭嘴资产**。v23 将 Shape Key 默认值固定为 0；隔离的完整模型 `review-split-v23-usd/mouth-split-v23-review.usdz` 通过 `usdchecker --arkit`，包含两个 BlendShape，首帧权重为 `[0, 0]`。这仅通过 USD 结构与默认状态审计，尚未证明 RealityKit 可按交互驱动嘴型；正式模型与 App 仍未替换。
+
+v23 的独立嘴型动作包 `review-split-v23-usd/mouth-motion-v23-review.usdz` 也通过 ARKit 检查；导出的 `SkelAnimation.blendShapeWeights` 在第 1/13/19/37 帧依次为 `0 / 0.5 / 1 / 0`，证明 Blender→USDZ 保留开合曲线。**RealityKit 手机播放仍未验收**，故此文件仅供隔离调试，不进入正式资源。
+
+正式资产适配 v24：已把唇缝移植到当前双材质母版 `expression-eye-v1/face-atlas-v4-v10-skin.blend`，保留 236 三角面的独立眼鼻脸板。成品候选总计 **14,995 三角面、31 骨**；身体原有开放边长度前后同为 1.613465 m，边数 60→61 是原边细分，不是新增洞。与正式母版同机位的中性脸平均 RGB 差异为正面 **0.0019/255**、侧面 **0.00065/255**；正侧近景和 390 × 844 手机图见 `review-split-v24/`、`review-split-v24-phone/`，正面开口可读，侧面未见外凸方块。双材质动作包 `review-split-v24-usd/mouth-motion-v24-split-face.usdz` 通过 `usdchecker --arkit`，`MouthOpen` 在第 1/13/19/37 帧为 `0/0.5/1/0`。**仍只通过 Blender 静帧和 USD 结构**；手机运行时 morph、动作叠加、中断及真机验收未完成，不替换正式 App 资产。
+正式资产适配 v24：已把唇缝移植到当前双材质母版 `expression-eye-v1/face-atlas-v4-v10-skin.blend`，保留 236 三角面的独立眼鼻脸板。成品候选总计 **14,995 三角面、31 骨**；身体原有开放边长度前后同为 1.613465 m，边数 60→61 是原边细分，不是新增洞。与正式母版同机位的中性脸平均 RGB 差异为正面 **0.0019/255**、侧面 **0.00065/255**；正侧近景和 390 × 844 手机图见 `review-split-v24/`、`review-split-v24-phone/`，正面开口可读，侧面未见外凸方块。37 帧、24 fps 的 `review-split-v24-phone/mouth-open-close.mp4` 已逐段复核闭合、半开、全开、收回，无可见脸板跳变。双材质动作包 `review-split-v24-usd/mouth-motion-v24-split-face.usdz` 通过 `usdchecker --arkit`，`MouthOpen` 在第 1/13/19/37 帧为 `0/0.5/1/0`；与正式主模型的 31 根关节、绑定矩阵、静止矩阵完全兼容。**Blender 视觉与 USD 结构通过，模拟器 morph、动作叠加、中断及真机仍未验收**，不替换正式 App 资产。
+正式资产适配 v24：已把唇缝移植到当前双材质母版 `expression-eye-v1/face-atlas-v4-v10-skin.blend`，保留 236 三角面的独立眼鼻脸板。成品候选总计 **14,995 三角面、31 骨**；身体原有开放边长度前后同为 1.613465 m，边数 60→61 是原边细分，不是新增洞。与正式母版同机位的中性脸平均 RGB 差异为正面 **0.0019/255**、侧面 **0.00065/255**；正侧近景和 390 × 844 手机图见 `review-split-v24/`、`review-split-v24-phone/`，正面开口可读，侧面未见外凸方块。37 帧、24 fps 的 `review-split-v24-phone/mouth-open-close.mp4` 已逐段复核闭合、半开、全开、收回，无可见脸板跳变。双材质动作包 `review-split-v24-usd/mouth-motion-v24-split-face.usdz` 通过 `usdchecker --arkit`，`MouthOpen` 在第 1/13/19/37 帧为 `0/0.5/1/0`；与正式主模型的 31 根关节、绑定矩阵、静止矩阵完全兼容。双材质贴图的 SHA-256 与正式 App USDZ 内两张贴图逐张一致。**Blender 视觉与 USD 结构通过，模拟器 morph、动作叠加、中断及真机仍未验收**，不替换正式 App 资产。
+
+2026-12-01 手机运行验证：v24/v26 的 USDZ 在 RealityKit 均导入一个带 `MouthOpen` 的 BlendShape 权重集，但直接播放 USD 形变动画与运行时生成 `SampledAnimation<BlendShapeWeights>`，手机录屏都没有可见开口；关掉骨骼待机后采样动画仍无效。手动把权重设为 1 则能张嘴，说明模型形变本身可用。v24 张嘴时内壁呈绿色，原因是口腔上下内壁的面朝向与 RealityKit 背面剔除不匹配；v26 修正两面朝向，烘焙张嘴的模拟器截图显示暗色内壁。采用 Debug 每秒 24 次直接更新 `BlendShapeWeightsComponent.weightSet`，在骨骼待机同时运行时，`review-split-v26-usd/simulator-mouth-driven-v26.mp4` 可见重复张合；定向 UI 测试检查单个权重集确实进入全开和全闭。**这仅证明 iOS 18+ 的手机运行候选路径**。项目最低 iOS 17、动作与触摸叠加、中断恢复、真机外观仍未完成，因此 v26 不替换正式模型，也不把 D06「惊讶/开心」计为完成。
+
+同机位近景视觉复核发现 v26 的侧面开口仍露暗色楔形，不能通过 D06 视觉闸门。v27 将下唇后缩从 6 mm 加到 13 mm，侧面出现浅色三角折面；v29 把左右开口集中到中心后，正面成尖三角、侧面仍有暗角。两版均否决。缝隙两端的上下唇本来共享顶点，问题不是缺端盖；下一版须重新制作圆润的嘴角和脸颊过渡，不能继续只改位移系数。
+
+后续 v30 把内壁深度从 13 mm 降到 6 mm，v31 改成无内壁的深色平面，二者正面仍是硬边三角口、侧面仍有深色楔形。v32 让原有脸颊顶点随张嘴向两侧鼓起，侧面却从鼻旁到嘴角撕出长黑缝，说明当前重叠脸壳不适合直接拉动来遮嘴角。三版均已正侧同机位目视否决，未导出正式资源。为给新唇环腾面数，另审计背部可安全简化区域：连续 UV 且三面共顶点的候选仅 1 个，短边候选所在面法线差较大，不宜盲目删减。下一版从口周可见外层重建连续脸颊过渡，并对中性脸、形变和手机侧视重新验收。
+
+另一条 iOS 17 可用的表情材质路径有了底座：按可见表面射线报告，把嘴周 31 个原面从身体网格**原位分离**为独立蒙皮材质层，仍为 **14,958 三角面、31 骨**，保留原 UV、权重和法线传递。与当前正式双材质母版同镜头的中性脸平均 RGB 差异为正面 **0.00017/255**、侧面 **0.00010/255**；两张近景无可见补片边。相反，把面复制并前移 0.6 mm 会露矩形补片，已否决。`build_mouth_surface_panel.py`、`tests/test_mouth_surface_panel.py` 固化这一可复现底座。其第一张深色椭圆表情稿虽正面可读，侧面却是一条斜色带，淡出处理后仍不合格；仅保留诊断，不接入 App。下一步在独立口周 UV 岛上设计符合鼻口曲面的表情，再经手机画面和材质切换验收。
+
+面板动态蒙皮也已单独验收：`compare_mouth_panel_deformation.py` 把候选的身体、脸板、嘴板全部 14,958 个三角面映射回正式母版，待机第 1、61、121、181、241 帧的世界顶点误差均为 **0 m**；报告为 `expression-mouth-v1/mouth-panel-neutral-v2-deformation.json`。这只证明原位分离不会破坏待机蒙皮，不改变深色椭圆侧面视觉否决和 D06 尚未完成的结论。
+
+基于同一嘴板试做细曲线微笑 `mouth-panel-smile-v1.blend`。已亲自查看 `review-panel-smile-v1/` 的正侧近景及 `review-panel-smile-v1-phone/` 的手机尺寸图：正面口线能读成轻微微笑，侧面收成短嘴缝，没有前一版椭圆的侧面黑条；手机全身视角仍偏轻。此稿仅通过 **Blender 静帧视觉初筛**，尚未烘焙成独立贴图、检查动态切换或在 iOS 模拟器中验收，不接入正式 App，也不把 D06「开心」计为完成。
+
+随后尝试 Blender 直接烘焙，第一、二版因目标 UV 与渲染 UV 不一致，正面出现整块黑色口周，已视觉否决并保留 `bake_mouth_smile_probe_rejected.py` 和对应对照图。改为逐三角面插值旧 UV、采样原图，再写入独立 1024² UV 岛；`bake_mouth_smile_probe.py` 可复现中性/微笑两张 PNG。改用双线性采样后，贴图中性状态对母资产的正面/侧面平均 RGB 差分别为 **0.0021/0.0009（0–255）**、最大通道差 1；`review-panel-neutral-raster-v2/` 亲自检查无可见补片。`review-panel-smile-raster-v2/` 的正面、侧面微笑也已亲自检查，侧面是短口线，没有大黑块。这完成 **可烘焙的 Blender 候选**，模拟器材质切换、动静组合和真机仍未验收，不接入正式 App。
+
+三材质候选 `review-panel-smile-usd-v1/mouth-panel-smile-v1.usdz` 已导出，14,958 三角面、31 骨，`usdchecker --arkit` 成功；与正式主模型的关节顺序、绑定矩阵和静止矩阵一致。此结构检查不代表 RealityKit 已正确显示第三材质。
+
+模拟器定向验收继续推进：Debug 独立资源 `ForestSpiritMouthPanelPreview.usdz` 在 RealityKit 导入为三材质蒙皮模型；第三材质可在手机运行时切换中性/微笑 PNG。`review-panel-smile-usd-v1/simulator-toggle-attachments/` 的微笑→中性→恢复三张 iPhone 截图已逐张视觉检查，嘴线随状态出现/消失/恢复，眼鼻和身体纹理未串位，口周无可见补片。与原有闭眼贴图组合后，`simulator-blink-attachments/` 的眨眼恢复截图也已检查；两项定向 UI 测试通过。这是 **模拟器静态切换与组合通过的 Debug 候选**，还缺动态情绪时序、触摸打断、不同朝向连续录像、真机性能与完整回归；正式主资源仍未替换。
+
+收尾检查：Blender 可编辑表情源把所需贴图打包进 `.blend`，避免换机器后丢失绝对路径；相关母版、复现脚本和精选手机截图纳入仓库。Release 模拟器构建通过，构建包含正式 `ForestSpirit.usdz`，排除了所有 `ForestSpiritMouth*` 调试 USDZ 与中性嘴板 PNG。完整 iOS 首轮为 **171/173**：抬爪中断用例只等待短暂的“动作完成”字样，失败截图实际显示 `Tail responded`；旧嘴部 24Hz 预览用例等待瞬时“张开/闭合”状态，也容易错过。嘴部用例改为完整开合后持久标记 `cycled`，定向通过。第二轮完整 iOS 为 **174/175**，仅抬爪用例失败：响应已出现，但测试错误地等待“reactions ready”；`playTailWag` 结束后实际留下稳定的 “Animated, tail motion complete” 状态。断言现改为依次验证 `Tail responded` 和尾巴动作结束，定向复测及第三轮完整 iPhone 17 / iOS 26.5 模拟器回归 **175/175 通过、0 失败**，结果包 `Test-Wildbound-2026.12.01_18-34-30-+0800.xcresult`。完整 Python **293/293**、独立集成 **84/84**、skill 校验通过。微笑仍是 Debug 候选，正式资源没有替换。
 
 ## D08 触摸交互
 

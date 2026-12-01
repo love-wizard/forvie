@@ -1,0 +1,115 @@
+"""Check the extracted mouth material layer against the approved neutral face."""
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pytest
+from PIL import Image
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CASE = ROOT / "art/forest01/candidates/expression-mouth-v1"
+SOURCE = ROOT / "art/forest01/candidates/expression-eye-v1/face-atlas-v4-v10-skin.blend"
+VISIBLE = CASE / "mouth-visible-grid-report-v1.json"
+
+
+def blender(script, *args):
+    result = subprocess.run([
+        shutil.which("blender"), "--python-exit-code", "1", "-b",
+        "--python", str(CASE / script), "--", *map(str, args),
+    ], capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def rgb(path):
+    return np.asarray(Image.open(path).convert("RGB"), dtype=np.int16)
+
+
+def test_extracted_mouth_panel_preserves_neutral_face_and_budget(tmp_path):
+    if not shutil.which("blender"):
+        pytest.skip("Blender CLI is unavailable")
+    candidate = tmp_path / "mouth-panel.blend"
+    blender("build_mouth_surface_panel.py", SOURCE, VISIBLE, candidate, "--extract")
+    audit = json.loads(candidate.with_suffix(".json").read_text())
+    assert audit["extracted"]
+    assert audit["panel_faces"] == audit["panel_triangles"] == 31
+    assert audit["total_triangles"] == 14958
+    assert audit["bones"] == 31
+    assert audit["status"] == "neutral_visual_candidate_only"
+    deformation_report = tmp_path / "deformation.json"
+    blender("compare_mouth_panel_deformation.py", SOURCE, candidate, deformation_report)
+    deformation = json.loads(deformation_report.read_text())
+    assert deformation["matched_triangles"] == 14958
+    assert deformation["max_world_position_error_m"] < .0001
+    assert deformation["status"] == "deformation_parity_pass"
+
+    source_frames, candidate_frames = tmp_path / "source", tmp_path / "candidate"
+    blender("render_mouth_open.py", SOURCE, source_frames, "--neutral-only")
+    blender("render_mouth_open.py", candidate, candidate_frames, "--neutral-only")
+    for view in ("front", "side"):
+        before = rgb(source_frames / f"mouth-{view}-neutral.png")
+        after = rgb(candidate_frames / f"mouth-{view}-neutral.png")
+        assert np.abs(before - after).mean() < .01
+
+
+def test_painted_oval_probe_exposes_side_stain(tmp_path):
+    if not shutil.which("blender"):
+        pytest.skip("Blender CLI is unavailable")
+    panel = tmp_path / "mouth-panel.blend"
+    painted = tmp_path / "painted.blend"
+    blender("build_mouth_surface_panel.py", SOURCE, VISIBLE, panel, "--extract")
+    blender("build_mouth_paint_probe.py", panel, painted)
+    source_frames, painted_frames = tmp_path / "source", tmp_path / "painted"
+    blender("render_mouth_open.py", SOURCE, source_frames, "--neutral-only")
+    blender("render_mouth_open.py", painted, painted_frames, "--neutral-only")
+    front_delta = np.abs(rgb(source_frames / "mouth-front-neutral.png") -
+                         rgb(painted_frames / "mouth-front-neutral.png"))
+    side_delta = np.abs(rgb(source_frames / "mouth-side-neutral.png") -
+                        rgb(painted_frames / "mouth-side-neutral.png"))
+    assert front_delta[500:590, 300:550].mean() > 10
+    # This dark side stripe is why the shader probe stays out of the App.
+    assert side_delta[500:590, 300:550].mean() > 3
+
+
+def test_smile_atlas_preserves_neutral_and_changes_mouth(tmp_path):
+    if not shutil.which("blender"):
+        pytest.skip("Blender CLI is unavailable")
+    panel, probe = tmp_path / "panel.blend", tmp_path / "smile-probe.blend"
+    atlas, neutral = tmp_path / "smile-atlas.blend", tmp_path / "neutral-atlas.blend"
+    blender("build_mouth_surface_panel.py", SOURCE, VISIBLE, panel, "--extract")
+    blender("build_mouth_smile_probe.py", panel, probe)
+    blender("bake_mouth_smile_probe.py", probe, atlas)
+    packed = subprocess.run([
+        shutil.which("blender"), "-b", str(atlas), "--python-expr",
+        'import bpy; print("MOUTH_ATLAS_PACKED", '
+        'bpy.data.images["mouth-panel-smile-atlas-v2"].packed_file is not None)',
+    ], capture_output=True, text=True)
+    assert packed.returncode == 0, packed.stdout + packed.stderr
+    assert "MOUTH_ATLAS_PACKED True" in packed.stdout
+    blender("select_mouth_texture_state.py", atlas, neutral, "neutral")
+    source_frames, neutral_frames, smile_frames = (
+        tmp_path / "source", tmp_path / "neutral", tmp_path / "smile")
+    for blend, output in ((SOURCE, source_frames), (neutral, neutral_frames),
+                          (atlas, smile_frames)):
+        blender("render_mouth_open.py", blend, output, "--neutral-only")
+    for view in ("front", "side"):
+        before = rgb(source_frames / f"mouth-{view}-neutral.png")
+        unchanged = rgb(neutral_frames / f"mouth-{view}-neutral.png")
+        expressed = rgb(smile_frames / f"mouth-{view}-neutral.png")
+        assert np.abs(before - unchanged).mean() < .01
+        assert np.abs(before - unchanged).max() <= 2
+        assert np.abs(unchanged - expressed).mean() > .05
+
+    if shutil.which("usdzip") and shutil.which("usdchecker"):
+        usdz = tmp_path / "mouth-panel.usdz"
+        blender("export_mouth_panel_usdz.py", atlas, usdz)
+        export = json.loads(usdz.with_suffix(".json").read_text())
+        assert export["triangles"] == 14958
+        assert export["bones"] == 31
+        assert len(export["textures"]) == 3
+        checked = subprocess.run(["usdchecker", "--arkit", str(usdz)],
+                                 capture_output=True, text=True)
+        assert checked.returncode == 0, checked.stdout + checked.stderr

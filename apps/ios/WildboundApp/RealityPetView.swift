@@ -195,6 +195,11 @@ final class RealityPetController: NSObject {
     private var backPatAnimation: AnimationResource?
     private var nodAnimation: AnimationResource?
     private var headShakeAnimation: AnimationResource?
+    #if DEBUG
+    private var mouthBlendShapeSetCount = 0
+    private var mouthSampledPlayback: AnimationPlaybackController?
+    private var mouthDrivenTimer: Timer?
+    #endif
     private var lookBackAnimations: [PetLookBackMotion: AnimationResource] = [:]
     private var lookBackLoadRequests: [AnyCancellable] = []
     private var tailTouchHeldLoadRequests: [AnyCancellable] = []
@@ -223,6 +228,10 @@ final class RealityPetController: NSObject {
     #if DEBUG
     private var previewAnimations: [PetPreviewMotion: AnimationResource] = [:]
     private var previewLoadRequests: [AnyCancellable] = []
+    private var mouthPanelModel: ModelEntity?
+    private var mouthPanelNeutralTexture: PhysicallyBasedMaterial.Texture?
+    private var mouthPanelSmileTexture: PhysicallyBasedMaterial.Texture?
+    private var mouthPanelShowsSmile = true
     #endif
     private var ambientWork: DispatchWorkItem?
     private var ambientMotionCount = 0
@@ -292,7 +301,21 @@ final class RealityPetController: NSObject {
     private func loadPet() {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
-        let resource = arguments.contains("-forestSpiritV10ReferencePreview")
+        let resource = arguments.contains("-forestSpiritMouthPanelPreview")
+            ? "ForestSpiritMouthPanelPreview"
+            : arguments.contains("-forestSpiritMouthManualOpenPreview")
+            ? "ForestSpiritMouthMotionPreview"
+            : arguments.contains("-forestSpiritMouthSampledPreview")
+            ? "ForestSpiritMouthMotionPreview"
+            : arguments.contains("-forestSpiritMouthDrivenPreview")
+            ? "ForestSpiritMouthMotionPreview"
+            : arguments.contains("-forestSpiritMouthOpenBakedPreview")
+            ? "ForestSpiritMouthOpenBakedPreview"
+            : arguments.contains("-forestSpiritMouthOpenStaticPreview")
+            ? "ForestSpiritMouthOpenStaticPreview"
+            : arguments.contains("-forestSpiritMouthMotionPreview")
+            ? "ForestSpiritMouthMotionPreview"
+            : arguments.contains("-forestSpiritV10ReferencePreview")
             ? "ForestSpiritV10ReferencePreview"
             : arguments.contains("-forestSpiritFaceClosedPreview")
             ? "ForestSpiritFaceClosedPreview"
@@ -344,6 +367,14 @@ final class RealityPetController: NSObject {
         loaded.addChild(hitVolume)
         pet = loaded
         animationOwner = findAnimation(named: "HeroIdle", in: loaded)?.owner
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-forestSpiritMouth") }) {
+            mouthBlendShapeSetCount = 0
+            inspectMouthBlendShapes(in: loaded)
+            let names = animationOwner?.availableAnimations.compactMap(\.name) ?? []
+            print("MOUTH_PREVIEW_ANIMATIONS \(names)")
+        }
+        #endif
         // The Blender character faces +X. Turn its face toward the camera.
         yaw = -.pi / 2 + 0.30
         frontYaw = yaw
@@ -351,7 +382,22 @@ final class RealityPetController: NSObject {
         applyDisplayTransform()
         view?.accessibilityLabel = "Real Forest Spirit loaded"
         view?.accessibilityValue = animationOwner == nil ? "Static" : "Animated"
+        #if DEBUG
+        if !ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthManualOpenPreview") &&
+            !ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthSampledPreview") {
+            playIdleIfAllowed()
+        }
+        #else
         playIdleIfAllowed()
+        #endif
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthSampledPreview") {
+            startMouthSampledPreview(in: loaded)
+        }
+        if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthDrivenPreview") {
+            startMouthDrivenPreview(in: loaded)
+        }
+        #endif
         loadPetLean()
         loadLiftMotions()
         loadTailWag()
@@ -368,6 +414,15 @@ final class RealityPetController: NSObject {
         loadClosedFaceMaterial()
         #if DEBUG
         loadPreviewMotions()
+        if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelPreview") {
+            mouthPanelModel = findMouthPanelModel(in: loaded)
+            if let texture = try? TextureResource.load(named: "ForestSpiritMouthPanelNeutralPreview") {
+                mouthPanelNeutralTexture = .init(texture)
+            }
+            mouthPanelSmileTexture = (mouthPanelModel?.model?.materials[2] as? PhysicallyBasedMaterial)?
+                .baseColor.texture
+            mouthPanelShowsSmile = true
+        }
         #endif
     }
 
@@ -665,15 +720,44 @@ final class RealityPetController: NSObject {
     }
 
     private func findFaceModel(in entity: Entity) -> ModelEntity? {
-        // RealityKit imports the split face and body as one skinned ModelEntity
-        // with two material slots, even though USD contains separate meshes.
+        // RealityKit merges the skinned meshes. The mouth-panel preview adds a
+        // third material while keeping the face atlas in the first slot.
         if let model = entity as? ModelEntity,
-           model.model?.materials.count == 2 { return model }
+           let count = model.model?.materials.count,
+           count == 2 || count == 3 { return model }
         for child in entity.children {
             if let result = findFaceModel(in: child) { return result }
         }
         return nil
     }
+
+    #if DEBUG
+    private func findMouthPanelModel(in entity: Entity) -> ModelEntity? {
+        if let model = entity as? ModelEntity,
+           model.model?.materials.count == 3 { return model }
+        for child in entity.children {
+            if let result = findMouthPanelModel(in: child) { return result }
+        }
+        return nil
+    }
+
+    func toggleMouthPanelPreview() {
+        guard let mouthPanelModel, var component = mouthPanelModel.model,
+              component.materials.count == 3,
+              var mouth = component.materials[2] as? PhysicallyBasedMaterial,
+              let neutral = mouthPanelNeutralTexture,
+              let smile = mouthPanelSmileTexture else {
+            view?.accessibilityValue = "Mouth panel preview unavailable"
+            return
+        }
+        mouthPanelShowsSmile.toggle()
+        mouth.baseColor.texture = mouthPanelShowsSmile ? smile : neutral
+        component.materials[2] = mouth
+        mouthPanelModel.model = component
+        view?.accessibilityValue = mouthPanelShowsSmile
+            ? "Mouth panel smile visible" : "Mouth panel neutral visible"
+    }
+    #endif
 
     private func loadClosedFaceMaterial() {
         guard openFaceTexture != nil,
@@ -689,7 +773,7 @@ final class RealityPetController: NSObject {
     private func setFaceTexture(_ texture: PhysicallyBasedMaterial.Texture,
                                 isOpen: Bool) {
         guard let faceModel, var component = faceModel.model,
-              component.materials.count == 2,
+              component.materials.count == 2 || component.materials.count == 3,
               var face = component.materials[0] as? PhysicallyBasedMaterial else { return }
         face.baseColor.texture = texture
         component.materials[0] = face
@@ -943,6 +1027,16 @@ final class RealityPetController: NSObject {
             : arguments.contains("-forestSpiritBlinkPreview")
                 ? (closedFaceTexture == nil ? "Animated, blink preview loading"
                    : isOpenFace ? "Blink preview ready" : "Blink preview failed to restore")
+            : arguments.contains("-forestSpiritMouthPanelPreview")
+                ? "Mouth panel preview ready"
+            : arguments.contains("-forestSpiritMouthMotionPreview")
+                ? "Mouth motion preview ready, blend sets \(mouthBlendShapeSetCount)"
+            : arguments.contains("-forestSpiritMouthManualOpenPreview")
+                ? "Mouth manual preview ready, blend sets \(mouthBlendShapeSetCount)"
+            : arguments.contains("-forestSpiritMouthSampledPreview")
+                ? "Mouth sampled preview ready, blend sets \(mouthBlendShapeSetCount)"
+            : arguments.contains("-forestSpiritMouthDrivenPreview")
+                ? "Mouth driven preview ready, blend sets \(mouthBlendShapeSetCount)"
             : arguments.contains("-forestSpiritFaceAtlasPreview")
                 ? "Animated, split face reactions ready" : "Animated, reactions ready"
         #else
@@ -959,6 +1053,119 @@ final class RealityPetController: NSObject {
         }
         return nil
     }
+
+    #if DEBUG
+    private func inspectMouthBlendShapes(in entity: Entity) {
+        guard #available(iOS 18.0, *) else { return }
+        if var component = entity.components[BlendShapeWeightsComponent.self] {
+            mouthBlendShapeSetCount += component.weightSet.count
+            if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthManualOpenPreview") {
+                var weightSet = component.weightSet
+                for var data in weightSet {
+                    if let index = data.weightNames.firstIndex(of: "MouthOpen") {
+                        data.weights[index] = 1
+                        weightSet.set(data)
+                    }
+                }
+                component.weightSet = weightSet
+                entity.components.set(component)
+            }
+            let sets = component.weightSet.map { data in
+                "\(data.id):\(data.weightNames):\(Array(data.weights))"
+            }
+            print("MOUTH_BLEND_ENTITY \(entity.name) \(sets)")
+        }
+        for child in entity.children {
+            inspectMouthBlendShapes(in: child)
+        }
+    }
+
+    private func startMouthSampledPreview(in entity: Entity) {
+        guard #available(iOS 18.0, *) else { return }
+        if let component = entity.components[BlendShapeWeightsComponent.self] {
+            for data in component.weightSet {
+                guard let mouthIndex = data.weightNames.firstIndex(of: "MouthOpen") else { continue }
+                let frames: [BlendShapeWeights] = (0..<37).map { frame in
+                    let open: Float
+                    switch frame {
+                    case ..<7: open = 0
+                    case 7..<19: open = Float(frame - 7) / 12
+                    case 19..<25: open = 1
+                    default: open = Float(37 - frame) / 12
+                    }
+                    var values = Array(data.weights)
+                    values[mouthIndex] = max(0, min(1, open))
+                    return BlendShapeWeights(values)
+                }
+                let definition = SampledAnimation<BlendShapeWeights>(
+                    weightNames: data.weightNames, frames: frames,
+                    name: "MouthSampledPreview", frameInterval: 1.0 / 24.0,
+                    bindTarget: .blendShapeWeightsWithID(data.id),
+                    blendLayer: 50, repeatMode: .repeat
+                )
+                do {
+                    let resource = try AnimationResource.generate(with: definition)
+                    mouthSampledPlayback = entity.playAnimation(
+                        resource, transitionDuration: 0, startsPaused: false
+                    )
+                } catch {
+                    print("MOUTH_SAMPLED_ERROR \(error)")
+                }
+                return
+            }
+        }
+        for child in entity.children {
+            startMouthSampledPreview(in: child)
+        }
+    }
+
+    private func startMouthDrivenPreview(in entity: Entity) {
+        guard #available(iOS 18.0, *) else { return }
+        if let component = entity.components[BlendShapeWeightsComponent.self] {
+            for data in component.weightSet {
+                guard let mouthIndex = data.weightNames.firstIndex(of: "MouthOpen") else { continue }
+                let targetID = data.id
+                let setCount = mouthBlendShapeSetCount
+                var tick = 0
+                var hasOpened = false
+                var hasCompletedCycle = false
+                mouthDrivenTimer?.invalidate()
+                mouthDrivenTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 24.0, repeats: true) { [weak self] _ in
+                    guard var current = entity.components[BlendShapeWeightsComponent.self],
+                          var weights = current.weightSet.first(where: { $0.id == targetID }) else { return }
+                    let frame = tick % 37
+                    let open: Float
+                    switch frame {
+                    case ..<7: open = 0
+                    case 7..<19: open = Float(frame - 7) / 12
+                    case 19..<25: open = 1
+                    default: open = Float(37 - frame) / 12
+                    }
+                    weights.weights[mouthIndex] = max(0, min(1, open))
+                    current.weightSet.set(weights)
+                    entity.components.set(current)
+                    if open >= 0.9 { hasOpened = true }
+                    if hasOpened && open <= 0.1 { hasCompletedCycle = true }
+                    let status = hasCompletedCycle
+                        ? "Mouth driven preview cycled, blend sets \(setCount)"
+                        : open >= 0.9
+                        ? "Mouth driven preview open, blend sets \(setCount)"
+                        : open <= 0.1
+                            ? "Mouth driven preview closed, blend sets \(setCount)"
+                            : "Mouth driven preview moving, blend sets \(setCount)"
+                    Task { @MainActor [weak self] in
+                        self?.view?.accessibilityValue = status
+                    }
+                    tick += 1
+                }
+                return
+            }
+        }
+        for child in entity.children {
+            startMouthDrivenPreview(in: child)
+        }
+    }
+    #endif
 
     private func jointRotation(endingIn jointName: String) -> simd_quatf? {
         guard let model = animationOwner as? ModelEntity,

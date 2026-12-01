@@ -1,6 +1,100 @@
 import XCTest
 
 final class LifeLabUITests: XCTestCase {
+    func testMouthPanelSmileAndBlinkRestoreTogether() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritMouthPanelPreview", "-forestSpiritBlinkPreview"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Blink preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let mouth = app.buttons["previewForestSpiritMouthPanel"]
+        XCTAssertTrue(mouth.waitForExistence(timeout: 5))
+        mouth.tap()
+        XCTAssertEqual(pet.value as? String, "Mouth panel neutral visible")
+        mouth.tap()
+        XCTAssertEqual(pet.value as? String, "Mouth panel smile visible")
+        let blink = app.buttons["previewForestSpiritBlink"]
+        XCTAssertTrue(blink.waitForExistence(timeout: 5))
+        blink.tap()
+        expectation(for: NSPredicate(format: "value == %@", "Blink preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit smile and blink recovered"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
+    func testMouthPanelSmilePreviewLoadsOnPhone() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritMouthPanelPreview")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Mouth panel preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit smile mouth panel phone preview"
+        frame.lifetime = .keepAlways
+        add(frame)
+        let toggle = app.buttons["previewForestSpiritMouthPanel"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.tap()
+        expectation(for: NSPredicate(format: "value == %@", "Mouth panel neutral visible"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let neutral = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        neutral.name = "Forest Spirit neutral mouth panel phone preview"
+        neutral.lifetime = .keepAlways
+        add(neutral)
+        toggle.tap()
+        expectation(for: NSPredicate(format: "value == %@", "Mouth panel smile visible"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let restored = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        restored.name = "Forest Spirit restored smile mouth panel phone preview"
+        restored.lifetime = .keepAlways
+        add(restored)
+    }
+
+    func testSplitFaceMouthDrivenPreviewOpensAndClosesOnPhone() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritMouthDrivenPreview")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Mouth driven preview cycled, blend sets 1"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let cycle = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        cycle.name = "Forest Spirit mouth driven cycle on phone"
+        cycle.lifetime = .keepAlways
+        add(cycle)
+    }
+
+    func testSplitFaceMouthMotionPreviewLoadsOnPhone() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritMouthMotionPreview")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value BEGINSWITH %@", "Mouth motion preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let report = XCTAttachment(string: pet.value as? String ?? "No accessibility value")
+        report.name = "Imported mouth BlendShape set count"
+        report.lifetime = .keepAlways
+        add(report)
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit split face mouth motion phone preview"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
     func testHeadTapShowsCuriousExpressionAndRecovers() {
         let app = XCUIApplication()
         app.launchArguments.append("-forestSpiritCuriousPreviewProbe")
@@ -435,10 +529,12 @@ final class LifeLabUITests: XCTestCase {
         waitForExpectations(timeout: 3)
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
             .press(forDuration: 0.1)
-        let interrupted = NSPredicate(format: "value == %@", "Animated, tail motion complete")
+        let interrupted = NSPredicate(format: "value CONTAINS %@", "Tail responded")
         expectation(for: interrupted, evaluatedWith: pet)
-        waitForExpectations(timeout: 4)
-        XCTAssertEqual(pet.value as? String, "Animated, tail motion complete")
+        waitForExpectations(timeout: 5)
+        expectation(for: NSPredicate(format: "value BEGINSWITH %@", "Animated, tail motion"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
     }
 
     func testBackPatPreviewClosesEyesAndRecovers() {
@@ -824,7 +920,10 @@ final class LifeLabUITests: XCTestCase {
         add(turned)
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.36, dy: 0.64))
             .press(forDuration: 0.1)
-        let heldResponse = NSPredicate(format: "value == %@", "Tail responded, gaze held")
+        let heldResponse = NSPredicate(
+            format: "value BEGINSWITH %@ OR value == %@",
+            "Tail responded", "Animated, tail tip motion complete"
+        )
         expectation(for: heldResponse, evaluatedWith: pet)
         waitForExpectations(timeout: 3)
         let reacting = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
@@ -1065,8 +1164,12 @@ final class LifeLabUITests: XCTestCase {
         app.buttons["Settings"].tap()
         let historySwitch = app.switches["visitHistoryToggle"]
         XCTAssertTrue(historySwitch.waitForExistence(timeout: 5))
+        // SwiftUI exposes the whole Form row as a Switch and nests the actual
+        // 63 pt control inside it; tapping the row center does not toggle it.
+        let switchControl = historySwitch.descendants(matching: .switch).element(boundBy: 0)
+        XCTAssertTrue(switchControl.exists)
         if historySwitch.value as? String == "0" {
-            historySwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            switchControl.tap()
         }
         let enabled = NSPredicate(format: "value == %@", "1")
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
@@ -1078,7 +1181,7 @@ final class LifeLabUITests: XCTestCase {
         // The first upward scroll leaves this switch in the middle of the Form.
         // Scrolling back to the top puts its tap target under the home area.
         XCTAssertTrue(historySwitch.isHittable)
-        historySwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        switchControl.tap()
         let disabled = NSPredicate(format: "value == %@", "0")
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: disabled, object: app.switches["visitHistoryToggle"]

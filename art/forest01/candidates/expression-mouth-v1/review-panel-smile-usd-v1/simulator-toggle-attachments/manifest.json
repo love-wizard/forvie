@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "4EB66682-1862-4D01-8B95-7568263C733E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Forest Spirit restored smile mouth panel phone preview_0_D7B0AEA8-B1D7-4E94-9AE7-3B5796FEA977.png",
+        "timestamp" : 1796118613.033
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "ABEA02A0-DC24-4450-9C45-7CA8CC773FC5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Forest Spirit neutral mouth panel phone preview_0_71963C29-FF10-4003-99D1-960152D4603A.png",
+        "timestamp" : 1796118611.55
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "6E10D66D-C079-4B39-BFB7-0BE03029C203.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Forest Spirit smile mouth panel phone preview_0_4AC975F7-6644-463C-853E-BCA2C97BBFFC.png",
+        "timestamp" : 1796118608.877
+      }
+    ],
+    "testIdentifier" : "LifeLabUITests/testMouthPanelSmilePreviewLoadsOnPhone()",
+    "testIdentifierURL" : "test://com.apple.xcode/Wildbound/WildboundUITests/LifeLabUITests/testMouthPanelSmilePreviewLoadsOnPhone"
+  }
+]
