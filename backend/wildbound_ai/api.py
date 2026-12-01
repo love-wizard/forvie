@@ -450,9 +450,11 @@ def create_app(*, verifier: TokenVerifier, events: SQLiteEventStore,
             return WriteResult(created=created, object_id=memory.memory_id)
 
         @app.get("/v1/pets/{pet_id}/memories", response_model=list[MemorySnippet])
-        def list_memories(pet_id: UUID, consent_version: int = Query(ge=1),
+        def list_memories(pet_id: UUID, response: Response,
+                          consent_version: int = Query(ge=1),
                           principal: TrustedPrincipal = Depends(current_principal)) -> list[MemorySnippet]:
             require_pet(principal, pet_id)
+            response.headers["Cache-Control"] = "no-store"
             try:
                 return memories.list(principal.account_id, pet_id,
                                      cloud_processing_consent=True,
@@ -470,7 +472,8 @@ def create_app(*, verifier: TokenVerifier, events: SQLiteEventStore,
                                           consent_version=consent_version)
             except PermissionError as error:
                 raise HTTPException(status_code=403, detail=str(error)) from error
-            return Response(content=content, media_type="application/json")
+            return Response(content=content, media_type="application/json",
+                            headers={"Cache-Control": "no-store"})
 
         @app.patch("/v1/pets/{pet_id}/memories/{memory_id}", response_model=UpdateResult)
         def edit_memory(pet_id: UUID, memory_id: UUID, edit: MemoryEdit,

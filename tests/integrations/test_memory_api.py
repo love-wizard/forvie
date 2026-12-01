@@ -73,10 +73,14 @@ def test_memory_http_requires_explicit_consent_and_saved_same_pet_source(tmp_pat
                     json=draft).status_code == 403
     assert api.post(memory_path, headers=headers, json=draft).json()["created"] is True
     assert api.post(memory_path, headers=headers, json=draft).json()["created"] is False
-    assert api.get(memory_path, headers=headers,
-                   params={"consent_version": 1}).json()[0]["source_ref"] == str(event_id)
-    assert api.get(f"{memory_path}/export", headers=headers,
-                   params={"consent_version": 1}).json()[0]["content"] == "We walked together"
+    listed = api.get(memory_path, headers=headers,
+                     params={"consent_version": 1})
+    assert listed.headers["cache-control"] == "no-store"
+    assert listed.json()[0]["source_ref"] == str(event_id)
+    exported = api.get(f"{memory_path}/export", headers=headers,
+                       params={"consent_version": 1})
+    assert exported.headers["cache-control"] == "no-store"
+    assert exported.json()[0]["content"] == "We walked together"
     for invalid_version in (0, -1):
         assert api.get(memory_path, headers=headers,
                        params={"consent_version": invalid_version}).status_code == 422
