@@ -869,7 +869,7 @@ final class RealityPetController: NSObject {
             guard let self, self.reactionID == currentReaction else { return }
             self.stopReaction()
             self.playIdleIfAllowed()
-            self.updateReadyStatus()
+            if motion != .backPatV3 { self.updateReadyStatus() }
             self.scheduleAmbientMotion(after: AmbientPetMotion.betweenMotions)
         }
     }
@@ -919,7 +919,7 @@ final class RealityPetController: NSObject {
             guard let self, self.reactionID == currentReaction else { return }
             self.stopReaction()
             self.playIdleIfAllowed()
-            if motion != .backPatV3 { self.updateReadyStatus() }
+            self.updateReadyStatus()
             self.scheduleAmbientMotion(after: AmbientPetMotion.betweenMotions)
         }
     }
