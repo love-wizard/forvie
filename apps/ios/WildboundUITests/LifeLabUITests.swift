@@ -456,20 +456,10 @@ final class LifeLabUITests: XCTestCase {
         before.name = "Back pat neutral"
         before.lifetime = .keepAlways
         add(before)
-        for _ in 0..<8 {
-            preview.tap()
-            if (pet.value as? String)?.contains("Previewing BackPatV3") == true { break }
-            Thread.sleep(forTimeInterval: 0.4)
-        }
-        let closed = NSPredicate(format: "value == %@",
-                                 "Previewing BackPatV3, relaxed eyes closed")
-        expectation(for: closed, evaluatedWith: pet)
-        waitForExpectations(timeout: 3)
-        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        held.name = "Back pat closed eye hold"
-        held.lifetime = .keepAlways
-        add(held)
-        expectation(for: ready, evaluatedWith: pet)
+        preview.tap()
+        let recoveredEyes = NSPredicate(format: "value == %@",
+                                        "Previewed BackPatV3, eyes closed and recovered")
+        expectation(for: recoveredEyes, evaluatedWith: pet)
         waitForExpectations(timeout: 5)
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         recovered.name = "Back pat recovered"

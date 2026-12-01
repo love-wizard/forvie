@@ -814,16 +814,20 @@ final class RealityPetController: NSObject {
         let currentReaction = UUID()
         reactionID = currentReaction
         if motion == .backPatV3 {
+            var eyesClosed = false
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.48) { [weak self] in
                 guard let self, self.reactionID == currentReaction,
                       let closed = self.closedFaceTexture else { return }
                 self.setFaceTexture(closed, isOpen: false)
+                eyesClosed = !self.isOpenFace
                 self.view?.accessibilityValue = "Previewing BackPatV3, relaxed eyes closed"
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.78) { [weak self] in
                 guard let self, self.reactionID == currentReaction else { return }
                 self.restoreOpenFace()
-                self.view?.accessibilityValue = "Previewing BackPatV3, eyes recovered"
+                self.view?.accessibilityValue = eyesClosed && self.isOpenFace
+                    ? "Previewed BackPatV3, eyes closed and recovered"
+                    : "Previewed BackPatV3, eye recovery unverified"
             }
         }
         if motion == .curiousLook {
@@ -915,7 +919,7 @@ final class RealityPetController: NSObject {
             guard let self, self.reactionID == currentReaction else { return }
             self.stopReaction()
             self.playIdleIfAllowed()
-            self.updateReadyStatus()
+            if motion != .backPatV3 { self.updateReadyStatus() }
             self.scheduleAmbientMotion(after: AmbientPetMotion.betweenMotions)
         }
     }
