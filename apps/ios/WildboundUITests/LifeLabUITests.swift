@@ -806,7 +806,8 @@ final class LifeLabUITests: XCTestCase {
         expectation(for: ready, evaluatedWith: pet)
         waitForExpectations(timeout: 20)
 
-        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.63))
+        // Target the visible chest; the lower point can land between thin forelegs.
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
             .press(forDuration: 0.1)
         let completed = NSPredicate(format: "value == %@", "Animated, tail motion complete")
         expectation(for: completed, evaluatedWith: pet)
