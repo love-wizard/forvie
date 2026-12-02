@@ -716,8 +716,14 @@ final class LifeLabUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
         app.launch()
-        app.buttons["Adventure journal"].tap()
-        XCTAssertTrue(app.navigationBars["Adventure journal"].waitForExistence(timeout: 10))
+        let journal = app.buttons["Adventure journal"]
+        let journalPage = app.navigationBars["Adventure journal"]
+        XCTAssertTrue(journal.waitForExistence(timeout: 10))
+        for _ in 0..<3 where !journalPage.exists {
+            journal.tap()
+            _ = journalPage.waitForExistence(timeout: 3)
+        }
+        XCTAssertTrue(journalPage.exists, app.debugDescription)
         let save = app.buttons["saveAdventure"]
         XCTAssertTrue(save.waitForExistence(timeout: 10))
         save.tap()
@@ -1134,17 +1140,24 @@ final class LifeLabUITests: XCTestCase {
         app.launchEnvironment["WILDBOUND_TEST_RUN_ID"] = UUID().uuidString
         app.launch()
         XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
-        app.buttons["Settings"].tap()
         let tones = app.segmentedControls["personaTonePicker"]
-        XCTAssertTrue(tones.waitForExistence(timeout: 5), app.debugDescription)
+        for _ in 0..<3 where !tones.exists {
+            app.buttons["Settings"].tap()
+            _ = tones.waitForExistence(timeout: 3)
+        }
+        XCTAssertTrue(tones.exists, app.debugDescription)
         tones.buttons["Warm"].tap()
         XCTAssertTrue(app.staticTexts["Persona version 2"].waitForExistence(timeout: 5))
         app.buttons["Done"].tap()
         app.terminate()
         app.launch()
         XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
-        app.buttons["Settings"].tap()
         let reloaded = app.segmentedControls["personaTonePicker"]
+        for _ in 0..<3 where !reloaded.exists {
+            app.buttons["Settings"].tap()
+            _ = reloaded.waitForExistence(timeout: 3)
+        }
+        XCTAssertTrue(reloaded.exists, app.debugDescription)
         XCTAssertTrue(reloaded.buttons["Warm"].isSelected)
         app.buttons["resetPersonaButton"].tap()
         XCTAssertTrue(reloaded.buttons["Quiet"].isSelected)
@@ -1275,7 +1288,14 @@ final class LifeLabUITests: XCTestCase {
         XCTAssertEqual(enabledSwitch.value as? String, "1")
         let offControl = enabledSwitch.descendants(matching: .switch).element(boundBy: 0)
         XCTAssertTrue(offControl.exists)
-        offControl.tap()
+        // The export row pushes the switch below the visible Form viewport.
+        // Scroll it into view before dragging the nested control to off.
+        for _ in 0..<3 where offControl.frame.midY > app.frame.height * 0.75 {
+            app.swipeUp()
+        }
+        offControl.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5))
+            .press(forDuration: 0.05, thenDragTo: offControl.coordinate(
+                withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)))
         let disabled = NSPredicate(format: "value == %@", "0")
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: disabled, object: enabledSwitch
