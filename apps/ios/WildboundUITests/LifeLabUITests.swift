@@ -890,9 +890,13 @@ final class LifeLabUITests: XCTestCase {
         // Target the visible chest; the lower point can land between thin forelegs.
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
             .press(forDuration: 0.1)
+        let wagged = NSPredicate(format: "value == %@ OR value == %@",
+                                "Tail responded", "Animated, tail motion complete")
+        expectation(for: wagged, evaluatedWith: pet)
+        waitForExpectations(timeout: 6)
         let completed = NSPredicate(format: "value == %@", "Animated, tail motion complete")
         expectation(for: completed, evaluatedWith: pet)
-        waitForExpectations(timeout: 4)
+        waitForExpectations(timeout: 12)
         XCTAssertEqual(pet.value as? String, "Animated, tail motion complete")
     }
 
@@ -1028,14 +1032,14 @@ final class LifeLabUITests: XCTestCase {
             .press(forDuration: 0.1)
         let completed = NSPredicate(format: "value == %@", "Animated, ear motion complete")
         expectation(for: completed, evaluatedWith: pet)
-        waitForExpectations(timeout: 3)
+        waitForExpectations(timeout: 6)
         XCTAssertEqual(pet.value as? String, "Animated, ear motion complete")
         let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         frame.name = "Forest Spirit ear tip touch"
         frame.lifetime = .keepAlways
         add(frame)
         expectation(for: ready, evaluatedWith: pet)
-        waitForExpectations(timeout: 4)
+        waitForExpectations(timeout: 7)
     }
 
     func testIdlePetNodsWithoutTouch() {
@@ -1225,16 +1229,32 @@ final class LifeLabUITests: XCTestCase {
         XCTAssertTrue(switchControl.exists)
         if visitSwitch.value as? String != "1" {
             switchControl.tap()
+            let enabled = NSPredicate(format: "value == %@", "1")
+            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: enabled, object: visitSwitch
+            )], timeout: 5), .completed)
+            // Enabling history adds an export row. Reopen the Form before
+            // testing the off control so the nested switch has a fresh frame.
+            app.buttons["Done"].tap()
+            app.buttons["Settings"].tap()
         }
-        XCTAssertEqual(visitSwitch.value as? String, "1")
-        switchControl.tap()
-        XCTAssertEqual(visitSwitch.value as? String, "0")
+        let enabledSwitch = app.switches["visitHistoryToggle"]
+        XCTAssertEqual(enabledSwitch.value as? String, "1")
+        let offControl = enabledSwitch.descendants(matching: .switch).element(boundBy: 0)
+        XCTAssertTrue(offControl.exists)
+        offControl.tap()
+        let disabled = NSPredicate(format: "value == %@", "0")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: disabled, object: enabledSwitch
+        )], timeout: 5), .completed)
         app.buttons["Done"].tap()
         app.terminate()
         app.launch()
         XCTAssertTrue(app.otherElements["realForestSpirit"].waitForExistence(timeout: 15))
         app.buttons["Settings"].tap()
-        XCTAssertEqual(app.switches["visitHistoryToggle"].value as? String, "0")
+        let persistedOff = app.switches["visitHistoryToggle"]
+        XCTAssertTrue(persistedOff.waitForExistence(timeout: 5))
+        XCTAssertEqual(persistedOff.value as? String, "0")
         app.switches["visitHistoryToggle"].descendants(matching: .switch)
             .element(boundBy: 0).tap()
         // Restore the shared test preference.

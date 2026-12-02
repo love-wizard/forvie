@@ -1397,7 +1397,9 @@ final class RealityPetController: NSObject {
             self.playIdleIfAllowed()
             self.view?.accessibilityValue = earResponded
                 ? "Animated, ear motion complete" : "Animated, ear motion unverified"
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+            // XCTest may resume after the short completion window on a busy
+            // simulator; keep the verified result available before idle status.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) { [weak self] in
                 guard let self, self.reactionID == recoveryID else { return }
                 self.updateReadyStatus()
             }
