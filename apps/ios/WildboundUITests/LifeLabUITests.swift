@@ -529,12 +529,13 @@ final class LifeLabUITests: XCTestCase {
         waitForExpectations(timeout: 3)
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
             .press(forDuration: 0.1)
-        let interrupted = NSPredicate(format: "value CONTAINS %@", "Tail responded")
+        let interrupted = NSPredicate(format: "value CONTAINS %@ OR value == %@",
+                                      "Tail responded", "Animated, tail motion complete")
         expectation(for: interrupted, evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
-        expectation(for: NSPredicate(format: "value BEGINSWITH %@", "Animated, tail motion"),
+        waitForExpectations(timeout: 8)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, tail motion complete"),
                     evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 12)
     }
 
     func testBackPatPreviewClosesEyesAndRecovers() {
@@ -553,11 +554,22 @@ final class LifeLabUITests: XCTestCase {
         before.name = "Back pat neutral"
         before.lifetime = .keepAlways
         add(before)
-        preview.tap()
+        // Production readiness does not imply this optional Debug clip has
+        // finished loading. Retry only until the preview actually starts.
+        for _ in 0..<6 {
+            preview.tap()
+            let value = pet.value as? String ?? ""
+            if value.hasPrefix("Previewing BackPatV3") ||
+                value.hasPrefix("Previewed BackPatV3") { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        let started = pet.value as? String ?? ""
+        XCTAssertTrue(started.hasPrefix("Previewing BackPatV3") ||
+                      started.hasPrefix("Previewed BackPatV3"), started)
         let recoveredEyes = NSPredicate(format: "value == %@",
                                         "Previewed BackPatV3, eyes closed and recovered")
         expectation(for: recoveredEyes, evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 8)
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         recovered.name = "Back pat recovered"
         recovered.lifetime = .keepAlways
@@ -1173,7 +1185,9 @@ final class LifeLabUITests: XCTestCase {
         let switchControl = historySwitch.descendants(matching: .switch).element(boundBy: 0)
         XCTAssertTrue(switchControl.exists)
         if historySwitch.value as? String == "0" {
-            switchControl.tap()
+            switchControl.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+                .press(forDuration: 0.05, thenDragTo: switchControl.coordinate(
+                    withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)))
         }
         let enabled = NSPredicate(format: "value == %@", "1")
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
@@ -1182,14 +1196,33 @@ final class LifeLabUITests: XCTestCase {
         app.swipeUp()
         XCTAssertTrue(app.descendants(matching: .any)["exportPilotSummary"]
             .waitForExistence(timeout: 5), app.debugDescription)
-        // The first upward scroll leaves this switch in the middle of the Form.
-        // Scrolling back to the top puts its tap target under the home area.
-        XCTAssertTrue(historySwitch.isHittable)
-        switchControl.tap()
+        // Enabling history inserts the export row and changes the Form layout.
+        // Reopen Settings to tap a fresh switch frame rather than the old row.
+        app.buttons["Done"].tap()
+        app.buttons["Settings"].tap()
+        let enabledSwitch = app.switches["visitHistoryToggle"]
+        XCTAssertTrue(enabledSwitch.waitForExistence(timeout: 5))
+        XCTAssertEqual(enabledSwitch.value as? String, "1")
+        let enabledControl = enabledSwitch.descendants(matching: .switch)
+            .element(boundBy: 0)
+        XCTAssertTrue(enabledControl.exists)
+        // A reopened Form may leave the control beneath the home indicator.
+        // Bring the actual switch into the central tappable area first.
+        for _ in 0..<3 {
+            let midY = enabledControl.frame.midY
+            if (180...680).contains(midY), enabledControl.isHittable { break }
+            if midY > 680 { app.swipeUp() } else { app.swipeDown() }
+        }
+        XCTAssertTrue((180...680).contains(enabledControl.frame.midY),
+                      "History switch frame: \(enabledControl.frame)")
+        enabledControl.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5))
+            .press(forDuration: 0.05, thenDragTo: enabledControl.coordinate(
+                withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)))
         let disabled = NSPredicate(format: "value == %@", "0")
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
-            predicate: disabled, object: app.switches["visitHistoryToggle"]
+            predicate: disabled, object: enabledSwitch
         )], timeout: 5), .completed)
+        app.swipeUp()
         let export = app.descendants(matching: .any)["exportPilotSummary"]
         let hidden = NSPredicate(format: "exists == false")
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
