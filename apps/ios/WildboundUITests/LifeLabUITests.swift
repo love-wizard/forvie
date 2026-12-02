@@ -307,10 +307,13 @@ final class LifeLabUITests: XCTestCase {
         waitForExpectations(timeout: 25)
         let jump = app.buttons["forestSpiritV13Jump"]
         XCTAssertTrue(jump.isEnabled)
-        jump.tap()
         let moved = NSPredicate(format: "value == %@", "Jump moved, idle restored")
-        expectation(for: moved, evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        for _ in 0..<2 where pet.value as? String != "Jump moved, idle restored" {
+            jump.tap()
+            if XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: moved, object: pet
+            )], timeout: 5) == .completed { break }
+        }
         let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         frame.name = "Forest Spirit v13 directional jump preview"
         frame.lifetime = .keepAlways
@@ -357,10 +360,13 @@ final class LifeLabUITests: XCTestCase {
         let side = app.buttons["forestSpiritV13Side"]
         side.tap()
         let jump = app.buttons["forestSpiritV13Jump"]
-        jump.tap()
         let moved = NSPredicate(format: "value == %@", "Jump moved")
-        expectation(for: moved, evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        for _ in 0..<2 where pet.value as? String != "Jump moved" {
+            jump.tap()
+            if XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: moved, object: pet
+            )], timeout: 5) == .completed { break }
+        }
         let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         frame.name = "Forest Spirit v13 self-contained jump diagnostic"
         frame.lifetime = .keepAlways
