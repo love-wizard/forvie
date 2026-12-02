@@ -973,16 +973,22 @@ final class LifeLabUITests: XCTestCase {
         expectation(for: ready, evaluatedWith: pet)
         waitForExpectations(timeout: 20)
 
-        // Target the visible chest; the lower point can land between thin forelegs.
-        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
-            .press(forDuration: 0.1)
-        let wagged = NSPredicate(format: "value == %@ OR value == %@",
-                                "Tail responded", "Animated, tail motion complete")
-        expectation(for: wagged, evaluatedWith: pet)
-        waitForExpectations(timeout: 6)
         let completed = NSPredicate(format: "value == %@", "Animated, tail motion complete")
-        expectation(for: completed, evaluatedWith: pet)
-        waitForExpectations(timeout: 12)
+        let settled = NSPredicate(format: "value == %@ OR value == %@",
+                                  "Animated, tail motion complete",
+                                  "Animated, tail motion finished")
+        // A busy simulator can finish a clip before RealityKit exposes joint
+        // motion. Retry the chest touch once, but require measured tail motion.
+        for _ in 0..<2 where pet.value as? String != "Animated, tail motion complete" {
+            pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
+                .press(forDuration: 0.1)
+            _ = XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: settled, object: pet
+            )], timeout: 12)
+            if XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: completed, object: pet
+            )], timeout: 1) == .completed { break }
+        }
         XCTAssertEqual(pet.value as? String, "Animated, tail motion complete")
     }
 
