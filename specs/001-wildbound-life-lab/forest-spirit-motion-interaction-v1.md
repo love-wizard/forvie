@@ -269,3 +269,7 @@ v23 的独立嘴型动作包 `review-split-v23-usd/mouth-motion-v23-review.usdz`
 
 在三材质口面 Debug 候选上，尝试让 `PetLean` 抚摸反应于 0.45 秒同时闭眼和切换微笑，结束时恢复中性。定向 iPhone 17 / iOS 26.5 模拟器 UI 测试的状态断言为 1/1 通过，但自主检查中性、动作保持、恢复三张实际手机截图后判定 **视觉不通过**：保持帧身体和耳朵出现大面积黑色，眼睛仍然睁开；恢复帧外观正常。证据在 `art/forest01/candidates/expression-mouth-v1/review-reaction-20261202/`。测试结果包为 `Test-Wildbound-2026.12.02_10-14-20-+0800.xcresult`。这说明当前的自动状态断言不能代表渲染成功；故障可能涉及动态材质切换、并行脸部贴图切换或蒙皮动画，尚未定位。已撤销这次 `PetLean` 动态接线和误导性的 UI 测试；现有手动 Debug 口面预览保持候选身份，Release 不含此资产，D06 开心表情与 D08 抚摸表情联动均不计为完成。
 
+后续隔离复现已查明黑色区域的原因：双材质正式 USDZ 的网格顺序为脸、身体；三材质口面 USDZ 为身体、脸、嘴。代码仍按双材质的槽位 0 写闭眼贴图，实际覆盖了三材质候选的身体，因而身体变黑、眼睛未闭。只禁用嘴贴切换时故障仍在；禁用脸贴切换时身体恢复正常。按三材质槽位 1 写脸贴后，iPhone 17 模拟器截图确认抚摸保持帧身体正常、闭眼和微笑可见，结束后恢复开眼与中性嘴；再次触摸打断也恢复中性。`testMouthPanelSmileFollowsHeadStrokeAndRecovers` 与 `testMouthPanelSmileClearsWhenHeadStrokeIsInterrupted` 定向运行各 1/1 通过。中性、保持、恢复和打断截图在 `review-reaction-20261202/fixed/`。这是 **Debug 前视角交互候选通过**，转身角度、完整连续播放、真机触点与性能仍未验收，Release 仍不包含三材质候选，D06/D08 生产完成数不变。
+
+本轮完整 iOS 回归 `Test-Wildbound-2026.12.02_12-07-55-+0800.xcresult` 为 **177/177 通过**；`conda run -n xvideo pytest tests -xq` 为 **294/294 通过**，`pytest tests/integrations -v` 为 **84/84 通过**。第一次 Python 全套在磁盘紧张时出现级联失败，清理已结束的 pytest 临时目录后重跑全绿。Release 模拟器构建通过，构建产物确认不含 `ForestSpiritMouthPanelPreview` 与中性口面预览贴图。新增 `test_forest_spirit_material_order.py` 审计两个 USDZ 的材质顺序，防止再次把眼部贴图写进身体槽。
+
