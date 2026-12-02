@@ -301,7 +301,8 @@ final class RealityPetController: NSObject {
     private func loadPet() {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
-        let resource = arguments.contains("-forestSpiritMouthPanelPreview")
+        let resource = arguments.contains("-forestSpiritMouthPanelPreview") ||
+            arguments.contains("-forestSpiritMouthPanelReactionPreview")
             ? "ForestSpiritMouthPanelPreview"
             : arguments.contains("-forestSpiritMouthManualOpenPreview")
             ? "ForestSpiritMouthMotionPreview"
@@ -408,13 +409,14 @@ final class RealityPetController: NSObject {
         loadAmbientMotions()
         loadLookBackMotions()
         faceModel = findFaceModel(in: loaded)
-        openFaceTexture = (faceModel?.model?.materials.first as? PhysicallyBasedMaterial)?
+        openFaceTexture = (faceModel?.model?.materials[faceMaterialIndex] as? PhysicallyBasedMaterial)?
             .baseColor.texture
         faceIsOpen = openFaceTexture != nil
         loadClosedFaceMaterial()
         #if DEBUG
         loadPreviewMotions()
-        if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelPreview") {
+        if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelPreview") ||
+            ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelReactionPreview") {
             mouthPanelModel = findMouthPanelModel(in: loaded)
             if let texture = try? TextureResource.load(named: "ForestSpiritMouthPanelNeutralPreview") {
                 mouthPanelNeutralTexture = .init(texture)
@@ -422,6 +424,9 @@ final class RealityPetController: NSObject {
             mouthPanelSmileTexture = (mouthPanelModel?.model?.materials[2] as? PhysicallyBasedMaterial)?
                 .baseColor.texture
             mouthPanelShowsSmile = true
+            if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelReactionPreview") {
+                setMouthPanelSmile(false)
+            }
         }
         #endif
     }
@@ -742,20 +747,28 @@ final class RealityPetController: NSObject {
     }
 
     func toggleMouthPanelPreview() {
+        guard setMouthPanelSmile(!mouthPanelShowsSmile) else {
+            view?.accessibilityValue = "Mouth panel preview unavailable"
+            return
+        }
+        view?.accessibilityValue = mouthPanelShowsSmile
+            ? "Mouth panel smile visible" : "Mouth panel neutral visible"
+    }
+
+    @discardableResult
+    private func setMouthPanelSmile(_ showSmile: Bool) -> Bool {
         guard let mouthPanelModel, var component = mouthPanelModel.model,
               component.materials.count == 3,
               var mouth = component.materials[2] as? PhysicallyBasedMaterial,
               let neutral = mouthPanelNeutralTexture,
               let smile = mouthPanelSmileTexture else {
-            view?.accessibilityValue = "Mouth panel preview unavailable"
-            return
+            return false
         }
-        mouthPanelShowsSmile.toggle()
-        mouth.baseColor.texture = mouthPanelShowsSmile ? smile : neutral
+        mouthPanelShowsSmile = showSmile
+        mouth.baseColor.texture = showSmile ? smile : neutral
         component.materials[2] = mouth
         mouthPanelModel.model = component
-        view?.accessibilityValue = mouthPanelShowsSmile
-            ? "Mouth panel smile visible" : "Mouth panel neutral visible"
+        return true
     }
     #endif
 
@@ -774,11 +787,17 @@ final class RealityPetController: NSObject {
                                 isOpen: Bool) {
         guard let faceModel, var component = faceModel.model,
               component.materials.count == 2 || component.materials.count == 3,
-              var face = component.materials[0] as? PhysicallyBasedMaterial else { return }
+              var face = component.materials[faceMaterialIndex] as? PhysicallyBasedMaterial else { return }
         face.baseColor.texture = texture
-        component.materials[0] = face
+        component.materials[faceMaterialIndex] = face
         faceModel.model = component
         faceIsOpen = isOpen
+    }
+
+    private var faceMaterialIndex: Int {
+        // RealityKit follows the USD mesh order: the three-material mouth
+        // candidate exports body, face, mouth; the shipped model exports face, body.
+        faceModel?.model?.materials.count == 3 ? 1 : 0
     }
 
     private var isOpenFace: Bool {
@@ -1027,7 +1046,8 @@ final class RealityPetController: NSObject {
             : arguments.contains("-forestSpiritBlinkPreview")
                 ? (closedFaceTexture == nil ? "Animated, blink preview loading"
                    : isOpenFace ? "Blink preview ready" : "Blink preview failed to restore")
-            : arguments.contains("-forestSpiritMouthPanelPreview")
+            : arguments.contains("-forestSpiritMouthPanelPreview") ||
+              arguments.contains("-forestSpiritMouthPanelReactionPreview")
                 ? "Mouth panel preview ready"
             : arguments.contains("-forestSpiritMouthMotionPreview")
                 ? "Mouth motion preview ready, blend sets \(mouthBlendShapeSetCount)"
@@ -1183,6 +1203,11 @@ final class RealityPetController: NSObject {
     private func stopReaction() {
         reactionID = UUID()
         restoreOpenFace()
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelReactionPreview") {
+            setMouthPanelSmile(false)
+        }
+        #endif
         reactionPlayback?.stop()
         reactionPlayback = nil
         isAmbientReaction = false
@@ -1221,6 +1246,10 @@ final class RealityPetController: NSObject {
                   let closed = self.closedFaceTexture else { return }
             self.setFaceTexture(closed, isOpen: false)
             #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelReactionPreview") {
+                self.setMouthPanelSmile(true)
+                self.view?.accessibilityValue = "Petting face and smile held"
+            }
             if ProcessInfo.processInfo.arguments.contains("-forestSpiritPettingFaceProbe") {
                 self.view?.accessibilityValue = "Petting face closed"
             }
@@ -1232,7 +1261,8 @@ final class RealityPetController: NSObject {
                   let current = self.jointRotation(endingIn: "head") else { return }
             if self.jointChangeDegrees(from: initialHeadRotation, to: current) > 5 {
                 #if DEBUG
-                if !ProcessInfo.processInfo.arguments.contains("-forestSpiritPettingFaceProbe") {
+                if !ProcessInfo.processInfo.arguments.contains("-forestSpiritPettingFaceProbe") &&
+                    !ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelReactionPreview") {
                     self.view?.accessibilityValue = "Petting, head responded"
                 }
                 #else
@@ -1246,6 +1276,10 @@ final class RealityPetController: NSObject {
             guard let self, self.reactionID == currentReaction else { return }
             self.restoreOpenFace()
             #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelReactionPreview") {
+                self.setMouthPanelSmile(false)
+                self.view?.accessibilityValue = "Petting face and smile recovered"
+            }
             if ProcessInfo.processInfo.arguments.contains("-forestSpiritPettingFaceProbe") {
                 self.view?.accessibilityValue = self.isOpenFace
                     ? "Petting face recovered" : "Petting face failed to recover"

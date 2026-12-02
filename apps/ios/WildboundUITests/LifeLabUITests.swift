@@ -1,6 +1,68 @@
 import XCTest
 
 final class LifeLabUITests: XCTestCase {
+    func testMouthPanelSmileClearsWhenHeadStrokeIsInterrupted() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritMouthPanelReactionPreview", "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Mouth panel preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.45))
+            .press(forDuration: 0.1,
+                   thenDragTo: pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.54)))
+        expectation(for: NSPredicate(format: "value == %@", "Petting face and smile held"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Mouth reaction before interruption"
+        held.lifetime = .keepAlways
+        add(held)
+
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
+            .press(forDuration: 0.1)
+        Thread.sleep(forTimeInterval: 0.35)
+        let interrupted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        interrupted.name = "Mouth reaction after body touch interruption"
+        interrupted.lifetime = .keepAlways
+        add(interrupted)
+        XCTAssertNotEqual(pet.value as? String, "Petting face and smile held")
+    }
+
+    func testMouthPanelSmileFollowsHeadStrokeAndRecovers() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritMouthPanelReactionPreview", "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Mouth panel preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let neutral = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        neutral.name = "Mouth reaction neutral phone frame"
+        neutral.lifetime = .keepAlways
+        add(neutral)
+        let head = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.45))
+        let chest = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.51, dy: 0.54))
+        head.press(forDuration: 0.1, thenDragTo: chest)
+        expectation(for: NSPredicate(format: "value == %@", "Petting face and smile held"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Mouth reaction closed-eye smile phone frame"
+        held.lifetime = .keepAlways
+        add(held)
+        expectation(for: NSPredicate(format: "value == %@", "Petting face and smile recovered"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Mouth reaction recovered phone frame"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     func testMouthPanelSmileAndBlinkRestoreTogether() {
         let app = XCUIApplication()
         app.launchArguments += ["-forestSpiritMouthPanelPreview", "-forestSpiritBlinkPreview"]
