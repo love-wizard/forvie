@@ -20,6 +20,16 @@ jobs:
           WILDBOUND_DERIVED_DATA_PATH: ${{ runner.temp }}/wildbound-derived
           WILDBOUND_ONLY_TESTING: ${{ inputs.only_testing }}
         run: ./script/test.sh
+      - name: Summarize failed iOS tests
+        if: failure()
+        run: |
+          for result in "${RUNNER_TEMP}"/wildbound-derived/Logs/Test/*.xcresult; do
+            [ -d "$result" ] || continue
+            xcrun xcresulttool get test-results summary --path "$result" |
+              jq '{result, totalTestCount, passedTests, failedTests, testFailures}'
+            xcrun xcresulttool get test-results tests --path "$result" |
+              jq -r '.. | objects | select(.nodeType? == "Failure Message") | .name'
+          done
       - name: Upload failed iOS test results
         if: failure()
         uses: actions/upload-artifact@v4
