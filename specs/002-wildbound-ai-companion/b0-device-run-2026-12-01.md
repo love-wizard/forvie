@@ -27,3 +27,7 @@
 | D1/D7 与再次携宠活动基线 | 未测 | 需真实用户研究记录 |
 
 **当前范围（用户 2026-12-01 选择）**：暂时只用试玩包。先验证触摸、离线手动活动、点击短台词、静音/停止和本地记忆；记录实际听感、误触、重启恢复与随行计时。HealthKit、Widget 共享和 Apple 登录仍需正式能力签名，暂缓真机验收，不能由试玩结果推断通过。
+
+## 2026-12-02 续记
+
+从 CI 全绿的 `bad8b40a4675a7096e4f6f7b79cf4473915d9afe` 干净工作区运行 `./script/build-playtest.sh`，在忽略目录 `artifacts/playtest/bad8b40/WildboundApp.app` 保留安装包和 `manifest.txt`。bundle ID 为 `com.wildbound.lifelab.playtest`，Team ID 为 `3WZ3M92KDJ`，可执行文件 SHA-256 为 `16e34a6d7a4315fb263156f6496b8c3a3d39cc8519a0719db540c395ea160f70`；`codesign --verify --deep --strict` 通过，脚本确认未带 HealthKit、App Group 或 Apple 登录 entitlement。该本机包未上传远程仓库；`xcrun devicectl list devices` 中 iPhone 14 Pro Max 为 `unavailable`，故新版未安装，上一版手机试玩反馈也不能据此升级为新版真机验收。
