@@ -1,7 +1,7 @@
 """Batch-render onset, peak, and recovery of every compiled pet motion.
 
 Usage: blender -b --python script/render-pet-motion-review.py -- \
-       compiled.blend pet-profile.json motion-recipe.json output-dir [clip,...] [--unlit]
+       compiled.blend pet-profile.json motion-recipe.json output-dir [clip,...] [--unlit] [--views=side,front,threequarter]
 """
 
 import json
@@ -16,6 +16,12 @@ arguments = sys.argv[sys.argv.index("--") + 1:]
 source_path, profile_path, recipe_path, output_dir = map(Path, arguments[:4])
 extras = arguments[4:]
 unlit = "--unlit" in extras
+view_arg = next((item.split("=", 1)[1] for item in extras
+                 if item.startswith("--views=")), None)
+views = tuple(view_arg.split(",")) if view_arg is not None else ("side", "front")
+if not views or len(set(views)) != len(views) or any(
+        view not in {"side", "front", "threequarter"} for view in views):
+    raise ValueError(f"Invalid review views: {views}")
 clip_filter = next((item for item in extras if not item.startswith("--")), None)
 selected = set(clip_filter.split(",")) if clip_filter else None
 profile = json.loads(profile_path.read_text())
@@ -77,8 +83,13 @@ for clip in recipe["clips"]:
     action = bpy.data.actions[action_name]
     arm.animation_data_create()
     arm.animation_data.action = action
-    for view in ("side", "front"):
-        camera.location = center + Vector(camera_config[view + "_offset"])
+    for view in views:
+        if view == "threequarter":
+            offset = (Vector(camera_config["front_offset"]) +
+                      Vector(camera_config["side_offset"])) * 0.5
+        else:
+            offset = Vector(camera_config[view + "_offset"])
+        camera.location = center + offset
         camera.rotation_euler = (
             center - camera.location
         ).to_track_quat("-Z", "Y").to_euler()

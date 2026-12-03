@@ -1100,6 +1100,17 @@ def test_recipe_actions_match_existing_animation_frame_by_frame(tmp_path):
     assert len(unlit_manifest["images"]) == 8
     assert all(Path(item["path"]).exists() for item in unlit_manifest["images"])
 
+    quarter_dir = tmp_path / "quarter-review"
+    quarter = run_blender(
+        blender, RENDERER, output, PROFILE, RECIPE, quarter_dir,
+        "CuriousLook", "--views=threequarter",
+    )
+    assert quarter.returncode == 0, quarter.stdout + quarter.stderr
+    quarter_manifest = json.loads((quarter_dir / "manifest.json").read_text())
+    assert len(quarter_manifest["images"]) == 4
+    assert {item["view"] for item in quarter_manifest["images"]} == {"threequarter"}
+    assert all(Path(item["path"]).is_file() for item in quarter_manifest["images"])
+
 
 def test_profile_tuning_reuses_recipe_and_floor_gate_catches_bad_setup(tmp_path):
     blender = shutil.which("blender")

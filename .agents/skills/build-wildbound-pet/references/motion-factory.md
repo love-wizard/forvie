@@ -20,9 +20,11 @@ script/build-pet-motions.sh \
   art/forest01/candidates/trellis2-forest-spirit-mobile-action-library-v1.blend
 ```
 
-The sixth argument is an optional old action library. It makes the build compare every frame of every compiled clip against the old library; omit it for a new pet. The compiler writes a `.blend` and same-stem `.json` structural report. The renderer writes a review directory and `manifest.json` with front/side onset, peak and recovery frames. The parity checker writes a same-stem `-parity.json` report. The scripts do not copy candidates into the app.
+The sixth argument is an optional old action library. It makes the build compare every frame of every compiled clip against the old library; omit it for a new pet. The compiler writes a `.blend` and same-stem `.json` structural report. The renderer writes a review directory and `manifest.json` with front, side and three-quarter onset, peak and recovery frames. The parity checker writes a same-stem `-parity.json` report. The scripts do not copy candidates into the app.
 
 When a dark patch appears only in a bent pose, rerun the same fixed-frame review with `script/render-pet-motion-review.py` and a trailing `--unlit`. This replaces each image-textured material's surface shader with emission while keeping geometry, camera and clip frames fixed; the manifest records `lighting: unlit`. If the dark patch disappears, investigate lighting, self-shadow and normals at that pose. If it persists, inspect first-hit mesh/UV, texture values and triangle orientation. An unlit pass diagnoses the cause; the standard lit frames and phone-size emotion still determine visual acceptance. Forest Spirit's rejected Sleepy ear-tip/root probes and lit/unlit comparison are in `art/forest01/candidates/expression-sleepy-v1/`.
+
+The renderer accepts `--views=side,front,threequarter` or a single view such as `--views=threequarter`; the default remains side and front. Three-quarter uses the midpoint of the profile's front and side camera offsets, matching `script/audit-paw-screen.py`. Inspect it for offered paws, chest layers and foot overlap before exporting to iOS. Forest Spirit's RaisePawV9 passed structural checks but still had only 3.8% frame separation from the nearest hind toe and failed this view, so a phone build was unnecessary.
 
 ## Add or adapt actions efficiently
 

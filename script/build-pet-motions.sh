@@ -30,7 +30,8 @@ if [[ -n "$reference_blend" ]]; then
 fi
 
 "$blender_bin" -b --python "$script_dir/render-pet-motion-review.py" -- \
-  "$output_blend" "$pet_profile" "$motion_recipe" "$review_dir"
+  "$output_blend" "$pet_profile" "$motion_recipe" "$review_dir" \
+  --views=side,front,threequarter
 if [[ ! -s "$review_dir/manifest.json" ]]; then
   echo "Motion renderer did not produce a review manifest" >&2
   exit 1
