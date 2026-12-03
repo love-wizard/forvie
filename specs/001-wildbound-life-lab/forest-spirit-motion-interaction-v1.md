@@ -315,3 +315,7 @@ v23 的独立嘴型动作包 `review-split-v23-usd/mouth-motion-v23-review.usdz`
 
 本轮完整 iOS 回归 `Test-Wildbound-2026.12.02_12-07-55-+0800.xcresult` 为 **177/177 通过**；`conda run -n xvideo pytest tests -xq` 为 **294/294 通过**，`pytest tests/integrations -v` 为 **84/84 通过**。第一次 Python 全套在磁盘紧张时出现级联失败，清理已结束的 pytest 临时目录后重跑全绿。Release 模拟器构建通过，构建产物确认不含 `ForestSpiritMouthPanelPreview` 与中性口面预览贴图。新增 `test_forest_spirit_material_order.py` 审计两个 USDZ 的材质顺序，防止再次把眼部贴图写进身体槽。
 
+### 抬爪 v6 胸前黑线定位（2026-12-04）
+
+同一 `RaisePawV6` 动作在 Blender 固定镜头无光照渲染中胸前平整；iPhone 17 模拟器三分之四视角 PBR 截图则出现黑色短线。隔离复制 iOS 工程，只将身体模型的 PBR 材质换成保留原贴图的 `UnlitMaterial`，同一个 `testProjectedPawTapQuarterView` 通过，抬爪峰值截图里大部分胸前黑线消失。因此光照、法线或阴影路径是黑线的重要成因，不能直接把它归因于胸前权重。无光照版本会把整体造型压平，且爪子仍与胸前叶片重叠，**视觉仍不通过，正式 App 未更换资源或材质**。PBR 与无光照对照截图分别在 `art/forest01/candidates/interaction-paw-v1/simulator-touch-v6/quarter/raised.png` 和 `simulator-touch-v6-unlit/quarter/raised.png`；后续先检查变形姿态下的法线、切线、自遮挡，再单独修正抬爪剪影。
+
