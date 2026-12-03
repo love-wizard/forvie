@@ -1232,6 +1232,15 @@ final class RealityPetController: NSObject {
     private func playPetLean() {
         guard !reduceMotion, reactionPlayback == nil,
               let animationOwner, let petLeanAnimation else { return }
+        #if DEBUG
+        let mouthPanelPreview = ProcessInfo.processInfo.arguments.contains(
+            "-forestSpiritMouthPanelReactionPreview"
+        )
+        #else
+        let mouthPanelPreview = false
+        #endif
+        let faceHoldDuration: TimeInterval = mouthPanelPreview ? 4.0 : 1.95
+        let recoveryObservationDelay: TimeInterval = mouthPanelPreview ? 2.0 : 0.05
         let initialHeadRotation = jointRotation(endingIn: "head")
         idlePlayback?.stop()
         idlePlayback = nil
@@ -1272,7 +1281,7 @@ final class RealityPetController: NSObject {
         }
         // Let the closed-eye comfort expression read as a held reaction,
         // rather than another quick blink during the three-second lean.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.95) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + faceHoldDuration) { [weak self] in
             guard let self, self.reactionID == currentReaction else { return }
             self.restoreOpenFace()
             #if DEBUG
@@ -1287,7 +1296,9 @@ final class RealityPetController: NSObject {
             #endif
         }
         // Imported USD animations can loop without a PlaybackCompleted event.
-        DispatchQueue.main.asyncAfter(deadline: .now() + max(0.3, petLeanAnimation.definition.duration) + 0.05) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() +
+            max(0.3, petLeanAnimation.definition.duration, faceHoldDuration) +
+            recoveryObservationDelay) { [weak self] in
             guard let self, self.reactionID == currentReaction,
                   let reactionPlayback = self.reactionPlayback else { return }
             reactionPlayback.stop()

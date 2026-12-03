@@ -1275,9 +1275,7 @@ final class LifeLabUITests: XCTestCase {
         let switchControl = historySwitch.descendants(matching: .switch).element(boundBy: 0)
         XCTAssertTrue(switchControl.exists)
         if historySwitch.value as? String == "0" {
-            switchControl.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
-                .press(forDuration: 0.05, thenDragTo: switchControl.coordinate(
-                    withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)))
+            switchControl.tap()
         }
         let enabled = NSPredicate(format: "value == %@", "1")
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
@@ -1305,9 +1303,7 @@ final class LifeLabUITests: XCTestCase {
         }
         XCTAssertTrue((180...680).contains(enabledControl.frame.midY),
                       "History switch frame: \(enabledControl.frame)")
-        enabledControl.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5))
-            .press(forDuration: 0.05, thenDragTo: enabledControl.coordinate(
-                withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)))
+        enabledControl.tap()
         let disabled = NSPredicate(format: "value == %@", "0")
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: disabled, object: enabledSwitch
@@ -1370,9 +1366,7 @@ final class LifeLabUITests: XCTestCase {
         for _ in 0..<3 where offControl.frame.midY > app.frame.height * 0.75 {
             app.swipeUp()
         }
-        offControl.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5))
-            .press(forDuration: 0.05, thenDragTo: offControl.coordinate(
-                withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)))
+        offControl.tap()
         let disabled = NSPredicate(format: "value == %@", "0")
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: disabled, object: enabledSwitch
