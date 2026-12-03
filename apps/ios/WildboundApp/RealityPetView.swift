@@ -384,6 +384,13 @@ final class RealityPetController: NSObject {
         // The Blender character faces +X. Turn its face toward the camera.
         yaw = -.pi / 2 + 0.30
         frontYaw = yaw
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepySidePreview") {
+            yaw += 1.05
+        } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepyQuarterPreview") {
+            yaw += 0.40
+        }
+        #endif
         displayedYaw = yaw
         applyDisplayTransform()
         view?.accessibilityLabel = "Real Forest Spirit loaded"

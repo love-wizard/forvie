@@ -710,6 +710,89 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
     }
 
+    func testSleepyHalfEyeThreeQuarterPhoneReview() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritSleepyPreview",
+                                "-forestSpiritSleepyQuarterPreview",
+                                "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Sleepy three quarter neutral"
+        before.lifetime = .keepAlways
+        add(before)
+
+        let preview = app.buttons["previewForestSpiritSleepy"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        for _ in 0..<6 {
+            preview.tap()
+            if (pet.value as? String ?? "").hasPrefix("Previewing Sleepy") { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        expectation(for: NSPredicate(format: "value == %@",
+                                     "Previewing Sleepy, eyes half closed, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Sleepy three quarter half eyes"
+        held.lifetime = .keepAlways
+        add(held)
+        expectation(for: NSPredicate(format: "value == %@",
+                                     "Previewed Sleepy, half eyes and recovered"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Sleepy three quarter recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testSleepyHalfEyeSidePhoneReview() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritSleepyPreview",
+                                "-forestSpiritSleepySidePreview",
+                                "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Sleepy side neutral"
+        before.lifetime = .keepAlways
+        add(before)
+        let preview = app.buttons["previewForestSpiritSleepy"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        for _ in 0..<6 {
+            preview.tap()
+            if (pet.value as? String ?? "").hasPrefix("Previewing Sleepy") { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        expectation(for: NSPredicate(format: "value == %@",
+                                     "Previewing Sleepy, eyes half closed, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Sleepy side half eyes"
+        held.lifetime = .keepAlways
+        add(held)
+        expectation(for: NSPredicate(format: "value == %@",
+                                     "Previewed Sleepy, half eyes and recovered"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Sleepy side recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     func testEarFlickPreviewKeepsFaceStable() {
         let app = XCUIApplication()
         app.launch()

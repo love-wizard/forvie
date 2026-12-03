@@ -1,0 +1,35 @@
+[
+  {
+    "attachments": [
+      {
+        "configurationName": "Test Scheme Action",
+        "deviceId": "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName": "Wildbound Test iPhone",
+        "exportedFileName": "phone-recovered.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "Sleepy side recovered_0_45D4E327-C385-4A40-BF96-926ECC9388BB.png",
+        "timestamp": 1796303511.095
+      },
+      {
+        "configurationName": "Test Scheme Action",
+        "deviceId": "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName": "Wildbound Test iPhone",
+        "exportedFileName": "phone-held.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "Sleepy side half eyes_0_76C8D9B7-9113-4EE9-9900-4B224D91A5C1.png",
+        "timestamp": 1796303508.947
+      },
+      {
+        "configurationName": "Test Scheme Action",
+        "deviceId": "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName": "Wildbound Test iPhone",
+        "exportedFileName": "phone-before.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "Sleepy side neutral_0_764B5EB8-03B4-4D45-AC8B-D4BB4D2BC17A.png",
+        "timestamp": 1796303506.3
+      }
+    ],
+    "testIdentifier": "LifeLabUITests/testSleepyHalfEyeSidePhoneReview()",
+    "testIdentifierURL": "test://com.apple.xcode/Wildbound/WildboundUITests/LifeLabUITests/testSleepyHalfEyeSidePhoneReview"
+  }
+]
