@@ -85,14 +85,45 @@ frames = profile["frames"]
 swing = profile["swing_fraction"]
 stride = profile["stride_m"]
 lift = profile["lift_m"]
+dynamics = profile.get("run_dynamics", {})
+compression = float(dynamics.get("compression_m", 0))
+flight_rise = float(dynamics.get("flight_rise_m", 0))
+flight_tuck = float(dynamics.get("flight_tuck_m", 0))
+flight_stride_reduction = float(dynamics.get("flight_stride_reduction", 0))
+flight_pitch_degrees = float(dynamics.get("flight_pitch_degrees", 0))
+flight_windows = dynamics.get("flight_windows", [[0.25, 0.39], [0.75, 0.89]])
+preload_windows = dynamics.get("preload_windows", [[0.13, 0.25], [0.63, 0.75]])
+assert 0 <= compression <= 0.04 and 0 <= flight_rise <= 0.04
+assert 0 <= flight_tuck <= 0.10
+assert 0 <= flight_stride_reduction <= 0.6
+assert 0 <= flight_pitch_degrees <= 12
+assert len(flight_windows) == len(preload_windows) == 2
+assert all(0 <= start < end <= 1 for start, end in flight_windows + preload_windows)
+
+
+def pulse(t, start, end):
+    return math.sin(math.pi * (t - start) / (end - start)) if start < t < end else 0
+
+
 for frame in range(1, frames + 1):
     t = (frame - 1) / (frames - 1)
+    # The diagonal swing overlaps twice per loop. Put the vertical apex and
+    # tucked limbs inside those overlap windows, with compression just before.
+    first_flight, second_flight = (pulse(t, *window) for window in flight_windows)
+    flight = first_flight + second_flight
+    preload = sum(pulse(t, *window) for window in preload_windows)
     root.location = local_axis(root, Vector((
         0,
         profile["body_sway_m"] * math.sin(2 * math.pi * t),
-        profile["body_bob_m"] * (1 - math.cos(4 * math.pi * t)) / 2,
+        profile["body_bob_m"] * (1 - math.cos(4 * math.pi * t)) / 2
+        + flight_rise * flight - compression * preload,
     )))
     root.keyframe_insert(data_path="location", frame=frame)
+    root.rotation_quaternion = Quaternion(
+        local_axis(root, Vector((0, 1, 0))),
+        math.radians(flight_pitch_degrees * (first_flight - second_flight)),
+    )
+    root.keyframe_insert(data_path="rotation_quaternion", frame=frame)
     for name, target in targets.items():
         phase = (t - phases[name]) % 1
         if phase < swing:
@@ -103,7 +134,10 @@ for frame in range(1, frames + 1):
             progress = (phase - swing) / (1 - swing)
             x = stride * (0.5 - progress)
             z = 0
-        target.location = rest[name] + Vector((x, 0, z))
+        target.location = rest[name] + Vector((
+            x * (1 - flight_stride_reduction * flight), 0,
+            z + flight_tuck * flight,
+        ))
         target.keyframe_insert(data_path="location", frame=frame)
     sway = math.sin(2 * math.pi * t)
     pitch = math.sin(4 * math.pi * t)
@@ -167,6 +201,7 @@ report = {"source": str(source), "profile": str(profile_path),
           "worst_ankle": worst_ankle,
           "max_lift_m": {name: round(value, 6) for name, value in max_lifts.items()},
           "airborne_frames": airborne_frames,
+          "run_dynamics": dynamics,
           "lowest_mesh_z_m": round(lowest_z, 6),
           "status": f"editable_{profile.get('gait', 'walk')}_loop_visual_review_required"}
 assert max_ankle_error < 0.002 and seam < 0.001, report

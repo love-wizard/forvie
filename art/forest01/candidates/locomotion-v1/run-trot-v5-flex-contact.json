@@ -1,0 +1,43 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/run-trot-v5-flex.blend",
+  "profile": "art/forest01/run-gait-profile-v5.json",
+  "action": "WB_FS_v1.0_RunTrot_v5_visual_candidate",
+  "fps": 30,
+  "frames": 25,
+  "contact_height_m": 0.005,
+  "solved_root_speed_mps": 0.48611,
+  "root_advance_per_cycle_m": 0.388888,
+  "stationary": {
+    "rms_stance_speed_mps": 0.48611,
+    "max_stance_speed_mps": 0.486116,
+    "stance_travel_m": {
+      "front_l": 0.129629,
+      "hind_r": 0.12963,
+      "front_r": 0.129629,
+      "hind_l": 0.12963
+    },
+    "stance_intervals": {
+      "front_l": 8,
+      "hind_r": 8,
+      "front_r": 8,
+      "hind_l": 8
+    }
+  },
+  "with_travel": {
+    "rms_stance_speed_mps": 5e-06,
+    "max_stance_speed_mps": 2.4e-05,
+    "stance_travel_m": {
+      "front_l": 1e-06,
+      "hind_r": 0.0,
+      "front_r": 1e-06,
+      "hind_l": 0.0
+    },
+    "stance_intervals": {
+      "front_l": 8,
+      "hind_r": 8,
+      "front_r": 8,
+      "hind_l": 8
+    }
+  },
+  "status": "contact_audit_visual_review_required"
+}

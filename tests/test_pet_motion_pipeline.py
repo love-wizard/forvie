@@ -342,6 +342,29 @@ def test_trot_on_four_leg_flex_has_short_flight_and_planted_ik(tmp_path):
     assert report["status"] == "editable_run_loop_visual_review_required"
 
 
+def test_bound_run_dynamics_keep_loop_and_ik_valid_without_approving_visuals(tmp_path):
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender CLI is unavailable")
+    output = tmp_path / "bound.blend"
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python",
+         str(ROOT / "script/build-looping-gait.py"), "--",
+         str(ROOT / "art/forest01/candidates/locomotion-v1/forest-spirit-v13-flex-four-rig.blend"),
+         str(ROOT / "art/forest01/run-gait-profile-v6.json"), str(output)],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    report = json.loads(output.with_suffix(".json").read_text())
+    assert report["bones"] == 31
+    assert report["loop_seam_m"] == report["mesh_loop_seam_m"] == 0
+    assert report["max_ankle_error_m"] < 0.002
+    assert report["airborne_frames"] == [8, 9, 10, 20, 21, 22]
+    assert report["run_dynamics"]["flight_pitch_degrees"] == 8.0
+    assert report["max_lift_m"]["front_l"] > 0.11
+    assert report["status"] == "editable_run_loop_visual_review_required"
+
+
 def test_run_travel_review_keeps_whole_character_in_fixed_camera(tmp_path):
     blender = shutil.which("blender")
     if not blender:
