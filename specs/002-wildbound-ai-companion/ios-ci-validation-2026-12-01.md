@@ -36,3 +36,8 @@
 - 上述时序修正后，本机 `./script/test.sh` 的结果包 `Test-Wildbound-2026.12.02_10-20-26-+0800.xcresult` 为 **175/175 通过**、脚本退出码 0；耳尖完成结果保持 5 秒后回待机，身体点击仍需先测得尾关节响应，再等动作结束。此本机结果不代替新提交的云端完整回归。
 - 加入访问历史开关测试修正后的最终本机完整回归，结果包 `Test-Wildbound-2026.12.02_10-41-25-+0800.xcresult` 为 **175/175 通过**、脚本退出码 0、失败项 0。云端新提交仍须完成独立验证。
 - `bad8b40` 推送到 `origin/main` 后，GitHub iOS 完整运行 [`46798331418`](https://github.com/love-wizard/forvie/actions/runs/46798331418) **通过**，`Test` 步骤成功，失败摘要与结果包上传步骤因无失败而跳过。同一提交的 Backend POC [`46798331438`](https://github.com/love-wizard/forvie/actions/runs/46798331438) 和 Godot [`46798331487`](https://github.com/love-wizard/forvie/actions/runs/46798331487) 亦通过。此结论只证明自动化门槛，真机与用户研究仍见 B0 验收表。
+
+## 2026-12-03 主线回归
+
+- `bf7ab628b563355296c397ad84d05365792e78a6` 的本机 `./script/test.sh` 结果包 `Test-Wildbound-2026.12.03_08-58-42-+0800.xcresult` 为 **177/177 通过**、失败 0；耳尖定向复测也通过。额外启动参数只关闭该用例的随机待机动作，仍要求观察到耳关节动作完成与恢复状态。
+- 同提交的 GitHub 主线 iOS [`47009462424`](https://github.com/love-wizard/forvie/actions/runs/47009462424) **通过**；Backend POC [`47009462419`](https://github.com/love-wizard/forvie/actions/runs/47009462419) 和 Godot [`47009462399`](https://github.com/love-wizard/forvie/actions/runs/47009462399) 均通过。本机已跟踪 Python 测试 **294/294**、集成测试 **84/84** 通过。之前 `be96843`、`65fecb3`、`fc93e84` 的 iOS 完整运行曾出现不同的动画与表单触控时序失败；本次绿色仅证明该提交的自动化回归，不等于角色视觉、真机交互或 D1/D7 用户验收。

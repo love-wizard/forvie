@@ -31,3 +31,9 @@
 ## 2026-12-02 续记
 
 从 CI 全绿的 `bad8b40a4675a7096e4f6f7b79cf4473915d9afe` 干净工作区运行 `./script/build-playtest.sh`，在忽略目录 `artifacts/playtest/bad8b40/WildboundApp.app` 保留安装包和 `manifest.txt`。bundle ID 为 `com.wildbound.lifelab.playtest`，Team ID 为 `3WZ3M92KDJ`，可执行文件 SHA-256 为 `16e34a6d7a4315fb263156f6496b8c3a3d39cc8519a0719db540c395ea160f70`；`codesign --verify --deep --strict` 通过，脚本确认未带 HealthKit、App Group 或 Apple 登录 entitlement。该本机包未上传远程仓库；`xcrun devicectl list devices` 中 iPhone 14 Pro Max 为 `unavailable`，故新版未安装，上一版手机试玩反馈也不能据此升级为新版真机验收。
+
+## 2026-12-03 续记
+
+从 `bf7ab628b563355296c397ad84d05365792e78a6` 干净工作区运行 `./script/build-playtest.sh`，最新版安装包保留在本机忽略目录 `artifacts/playtest/bf7ab62/WildboundApp.app`，构建信息见同目录 `manifest.txt`。bundle ID 仍为 `com.wildbound.lifelab.playtest`，Team ID 为 `3WZ3M92KDJ`，可执行文件 SHA-256 为 `2f42284a1adf5b1c33705e295946423b28449cdcab396c5d5ce0dd232d2bcec9`；复制后 `codesign --verify --deep --strict` 通过。试玩包脚本确认 `WildboundHealthImportEnabled=false` 且不含 HealthKit、App Group 或 Apple 登录 entitlement；不能用于这三项验收。
+
+同提交本机 iOS 完整套件 **177/177**、已跟踪 Python 测试 **294/294**、Python 集成 **84/84** 通过；GitHub 主线 iOS [`47009462424`](https://github.com/love-wizard/forvie/actions/runs/47009462424)、Backend [`47009462419`](https://github.com/love-wizard/forvie/actions/runs/47009462419)、Godot [`47009462399`](https://github.com/love-wizard/forvie/actions/runs/47009462399) 均通过。`xcrun devicectl list devices` 仍显示 iPhone 14 Pro Max 为 `unavailable`，本包尚未安装，故上表真机项目状态不变；先前用户对旧试玩包短台词的试听反馈不代表本包已验收。
