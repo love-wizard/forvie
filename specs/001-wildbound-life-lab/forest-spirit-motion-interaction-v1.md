@@ -329,3 +329,5 @@ v23 的独立嘴型动作包 `review-split-v23-usd/mouth-motion-v23-review.usdz`
 
 v2 试探把左右摆幅与抬升都加倍；同一母版编译结构通过，左右动画专用 USDZ 均通过 `usdchecker --arkit`，隔离替换后的定向 iOS 测试通过。手机前后帧显示尾端确实更外露，但浅色尾叶背面形成突兀的平片，整体仍不像自然的触摸反应，**视觉否决，已恢复原 App 资源**。可复现配方、结构报告、三分之四视角峰值和手机证据位于 `art/forest01/candidates/interaction-tail-v1/` 的 `tail-touch-held-recipe-v2.json`、`tail-touch-held-v2.json`、`review-held-v2/`。下一步先调整尾叶造型及背面材质，再细调运动轨迹。
 
+再用正式 v10 母版做尾骨世界 X/Y/Z 轴正反各 25° 的独立诊断，六项结构均通过。[同机位六方向峰值](../../art/forest01/candidates/interaction-tail-v1/tail-axis-review-v1/axis-grid.jpg)说明 X−、Y+ 把尾端带出身体时会露出大片浅色底壳；X+、Y− 把动作藏进背叶，单独 Z 向仍不够明显。另试过收紧 169 个浅色底面顶点（最大位移 44.3 mm），峰值出现锯齿状绿色色块，**视觉否决**。Debug 的屏幕叶光圈也只读成小点击标记，已撤销。三项试验均未改正式 App。下一步应在原有 14,958 面预算内重做尾端体积与 UV 分界，再用同一组轴向、手机连续播放和双向触摸复验。
+

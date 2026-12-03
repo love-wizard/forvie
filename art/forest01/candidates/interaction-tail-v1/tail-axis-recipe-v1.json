@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "description": "Isolated positive and negative world-axis tail rotation for silhouette and underside diagnosis; not a character action.",
+  "channels": {
+    "tail_x": [
+      [
+        "tail_1",
+        "x",
+        1
+      ],
+      [
+        "tail_2",
+        "x",
+        0.8
+      ],
+      [
+        "tail_3",
+        "x",
+        0.6
+      ],
+      [
+        "tail_4",
+        "x",
+        0.4
+      ]
+    ],
+    "tail_y": [
+      [
+        "tail_1",
+        "y",
+        1
+      ],
+      [
+        "tail_2",
+        "y",
+        0.8
+      ],
+      [
+        "tail_3",
+        "y",
+        0.6
+      ],
+      [
+        "tail_4",
+        "y",
+        0.4
+      ]
+    ],
+    "tail_z": [
+      [
+        "tail_1",
+        "z",
+        1
+      ],
+      [
+        "tail_2",
+        "z",
+        0.8
+      ],
+      [
+        "tail_3",
+        "z",
+        0.6
+      ],
+      [
+        "tail_4",
+        "z",
+        0.4
+      ]
+    ]
+  },
+  "clips": [
+    {
+      "name": "TailXPos",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.01,
+      "review_frames": [
+        1,
+        28,
+        61
+      ],
+      "fields": [
+        "tail_x"
+      ],
+      "keys": [
+        [
+          1,
+          0
+        ],
+        [
+          28,
+          25
+        ],
+        [
+          61,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "TailXNeg",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.01,
+      "review_frames": [
+        1,
+        28,
+        61
+      ],
+      "fields": [
+        "tail_x"
+      ],
+      "keys": [
+        [
+          1,
+          0
+        ],
+        [
+          28,
+          -25
+        ],
+        [
+          61,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "TailYPos",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.01,
+      "review_frames": [
+        1,
+        28,
+        61
+      ],
+      "fields": [
+        "tail_y"
+      ],
+      "keys": [
+        [
+          1,
+          0
+        ],
+        [
+          28,
+          25
+        ],
+        [
+          61,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "TailYNeg",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.01,
+      "review_frames": [
+        1,
+        28,
+        61
+      ],
+      "fields": [
+        "tail_y"
+      ],
+      "keys": [
+        [
+          1,
+          0
+        ],
+        [
+          28,
+          -25
+        ],
+        [
+          61,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "TailZPos",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.01,
+      "review_frames": [
+        1,
+        28,
+        61
+      ],
+      "fields": [
+        "tail_z"
+      ],
+      "keys": [
+        [
+          1,
+          0
+        ],
+        [
+          28,
+          25
+        ],
+        [
+          61,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "TailZNeg",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.01,
+      "review_frames": [
+        1,
+        28,
+        61
+      ],
+      "fields": [
+        "tail_z"
+      ],
+      "keys": [
+        [
+          1,
+          0
+        ],
+        [
+          28,
+          -25
+        ],
+        [
+          61,
+          0
+        ]
+      ]
+    }
+  ]
+}
