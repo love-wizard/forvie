@@ -4,14 +4,14 @@
 
 | 项目 | 当前证据与状态 |
 |---|---|
-| 试玩包 | `./script/build-playtest.sh` 可重复生成 `/tmp/wildbound-playtest-build/Build/Products/Debug-iphoneos/WildboundApp.app`；bundle ID `com.wildbound.lifelab.playtest`；版本 `1.0`；2026-12-01 13:27 CST 按 13:09 角色源码重建成功，包含中文/英文点击短台词、摸头回应、本地手动停止计数与双语虚构冒险目录；包内 `AdventureBehavior.json` 与共享目录逐字节一致 |
+| 2026-12-01 试玩包 | 当时的 `./script/build-playtest.sh` 生成 `/tmp/wildbound-playtest-build/Build/Products/Debug-iphoneos/WildboundApp.app`；bundle ID `com.wildbound.lifelab.playtest`；版本 `1.0`；2026-12-01 13:27 CST 按 13:09 角色源码重建成功，包含中文/英文点击短台词、摸头回应、本地手动停止计数与双语虚构冒险目录；包内 `AdventureBehavior.json` 与共享目录逐字节一致。当前脚本已改用 Release，旧路径仅作历史记录 |
 | 签名 | `codesign --verify --deep --strict` 通过；Apple Development: Zhong Yunxiao；Team `3WZ3M92KDJ` |
 | 包内能力 | 签名仅含 application identifier、team identifier、`get-task-allow`；不含 HealthKit、App Group、Sign in with Apple；`WildboundHealthImportEnabled=false`，日记明确提示本包不可导入 Apple Health。可测触摸、离线日记、语音与本地记忆，不能据此验收健康导入、Widget 共享或真实 Apple 登录 |
 | 完整功能工程签名 | `project.yml` 已为主 App 与 Widget 固定现有签名团队 `3WZ3M92KDJ` 并启用自动签名。14:37 在独立 `b93d700` 检出目录用 `-allowProvisioningUpdates` 复建仍失败：Xcode 报 `No Accounts`；现有通用描述文件不含 App Groups、HealthKit、Sign in with Apple，且不支持 `group.com.wildbound.lifelab`。需在 Xcode 登录开发者账户并取得对应能力描述文件后重建；试玩包可独立运行，但不具备这些能力 |
 | 目标设备 | iPhone 14 Pro Max，2026-12-01 14:18 CoreDevice 变为 `available (paired)`，有线连接，开发者模式已启用；13:27 试玩包已安装为 `com.wildbound.lifelab.playtest`。首次启动被 iOS 以签名/开发者信任错误拒绝；14:21 再次启动成功，CoreDevice 进程列表确认 `WildboundApp` PID 21694 正在运行。本地签名校验、描述文件有效期、Team、bundle ID 与手机 UDID 均匹配。用户随后在试玩包轻点宠物并使用“冒险日记 → Hear companion voice”，确认能听到短台词，暂未发现问题；其他操作仍待观察 |
 | 自动化基线 | 锁定依赖重装后，服务端集成 **84/84**、完整 Python **272/272** 通过；恢复任务文档后的冒险/文档契约定向 **17/17** 通过。13:13 隔离模拟器完整 iOS 回归 **168/168**；仓库 `./script/test.sh` 独立复验结果包 `Test-Wildbound-2026.12.01_13-28-16-+0800.xcresult` 亦为 **168/168**，脚本退出码 0。模拟器结果不替代下述真机项目 |
 | 桌面试玩 | 独立 `Wildbound Playtest iPhone`（iOS 26.5，UDID `DFFC0B9D-73E1-480C-B05A-948273273881`）已安装并启动 Release 模拟器包 `com.wildbound.lifelab`；07:31 截图 `/tmp/wildbound-playtest-release.png` 确认宠物主界面正常显示且无美术调试按钮。此构建未签正式 entitlement，不能替代手机授权/性能/语音听感验收 |
-| 下一版试玩包 | 17:24 CST 从干净的 `b6ff4e1` 检出重建到 `/tmp/wildbound-playtest-build/Build/Products/Debug-iphoneos/WildboundApp.app`，含本地访问历史开启时的首次记录修复；bundle ID `com.wildbound.lifelab.playtest`，`codesign --verify --deep --strict` 通过，`WildboundHealthImportEnabled=false`，主可执行文件 SHA-256 `b07aac19b854d4a887414539a9d877c8911ab378c0d1719c5edcb47d3afb6b4e`。这版尚未安装到手机；构建时 Xcode 报设备被密码锁住，且用户的手动随行试用可能正在进行 |
+| 2026-12-01 下一版试玩包 | 17:24 CST 从干净的 `b6ff4e1` 检出重建到当时的 `/tmp/wildbound-playtest-build/Build/Products/Debug-iphoneos/WildboundApp.app`，含本地访问历史开启时的首次记录修复；bundle ID `com.wildbound.lifelab.playtest`，`codesign --verify --deep --strict` 通过，`WildboundHealthImportEnabled=false`，主可执行文件 SHA-256 `b07aac19b854d4a887414539a9d877c8911ab378c0d1719c5edcb47d3afb6b4e`。这版尚未安装到手机；构建时 Xcode 报设备被密码锁住，且用户的手动随行试用可能正在进行 |
 
 ## 真机执行状态
 
@@ -34,6 +34,10 @@
 
 ## 2026-12-03 续记
 
-从 `bf7ab628b563355296c397ad84d05365792e78a6` 干净工作区运行 `./script/build-playtest.sh`，最新版安装包保留在本机忽略目录 `artifacts/playtest/bf7ab62/WildboundApp.app`，构建信息见同目录 `manifest.txt`。bundle ID 仍为 `com.wildbound.lifelab.playtest`，Team ID 为 `3WZ3M92KDJ`，可执行文件 SHA-256 为 `2f42284a1adf5b1c33705e295946423b28449cdcab396c5d5ce0dd232d2bcec9`；复制后 `codesign --verify --deep --strict` 通过。试玩包脚本确认 `WildboundHealthImportEnabled=false` 且不含 HealthKit、App Group 或 Apple 登录 entitlement；不能用于这三项验收。
+从 `bf7ab628b563355296c397ad84d05365792e78a6` 干净工作区运行当时的 `./script/build-playtest.sh`，该版安装包保留在本机忽略目录 `artifacts/playtest/bf7ab62/WildboundApp.app`，构建信息见同目录 `manifest.txt`。bundle ID 仍为 `com.wildbound.lifelab.playtest`，Team ID 为 `3WZ3M92KDJ`，可执行文件 SHA-256 为 `2f42284a1adf5b1c33705e295946423b28449cdcab396c5d5ce0dd232d2bcec9`；复制后 `codesign --verify --deep --strict` 通过。试玩包脚本确认 `WildboundHealthImportEnabled=false` 且不含 HealthKit、App Group 或 Apple 登录 entitlement；不能用于这三项验收。
 
 同提交本机 iOS 完整套件 **177/177**、已跟踪 Python 测试 **294/294**、Python 集成 **84/84** 通过；GitHub 主线 iOS [`47009462424`](https://github.com/love-wizard/forvie/actions/runs/47009462424)、Backend [`47009462419`](https://github.com/love-wizard/forvie/actions/runs/47009462419)、Godot [`47009462399`](https://github.com/love-wizard/forvie/actions/runs/47009462399) 均通过。`xcrun devicectl list devices` 仍显示 iPhone 14 Pro Max 为 `unavailable`，本包尚未安装，故上表真机项目状态不变；先前用户对旧试玩包短台词的试听反馈不代表本包已验收。
+
+### Release 试玩包外观核验
+
+`57e7673` 将 `./script/build-playtest.sh` 改为 Release 配置，输出 `Release-iphoneos/WildboundApp.app`，不再把 `#if DEBUG` 的美术预览按钮交给试玩用户。签名设备包保留于本机忽略目录 `artifacts/playtest/57e7673/WildboundApp.app`；`manifest.txt` 记录 Team、bundle ID、SHA-256 和构建配置，复制后的 `codesign --verify --deep --strict` 通过，健康导入仍关闭，签名不含 HealthKit、App Group 或 Apple 登录 entitlement。独立 iPhone 17、iOS 26.5 模拟器安装并启动同配置 Release 包，`artifacts/playtest/57e7673/home.png` 显示宠物、日记和设置入口，主屏无美术调试按钮。新脚本回归测试 **1/1**、Python 集成 **84/84**、本机标准 `./script/test.sh` **177/177** 通过，结果包 `Test-Wildbound-2026.12.03_09-51-18-+0800.xcresult`。此截图与模拟器测试不替代语音、触摸或真机性能验收；iPhone 14 Pro Max 仍为 `unavailable`，设备包未安装。
