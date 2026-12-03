@@ -123,6 +123,33 @@ final class LifeLabUITests: XCTestCase {
         add(restored)
     }
 
+    func testMouthPanelSmileRemainsReadableWhenTurned() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritMouthPanelPreview", "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Mouth panel preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+
+        let front = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        front.name = "Smile visual review front"
+        front.lifetime = .keepAlways
+        add(front)
+
+        for (name, endX) in [("threequarter", 0.60), ("turned", 0.77)] {
+            pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.62))
+                .press(forDuration: 0.1,
+                       thenDragTo: pet.coordinate(withNormalizedOffset: CGVector(dx: endX, dy: 0.62)))
+            Thread.sleep(forTimeInterval: 1.0)
+            let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            frame.name = "Smile visual review \(name)"
+            frame.lifetime = .keepAlways
+            add(frame)
+        }
+    }
+
     func testSplitFaceMouthDrivenPreviewOpensAndClosesOnPhone() {
         let app = XCUIApplication()
         app.launchArguments.append("-forestSpiritMouthDrivenPreview")

@@ -1,0 +1,8 @@
+{
+  "source": "art/forest01/candidates/expression-mouth-v1/mouth-panel-smile-v1.blend",
+  "atlas_uv": "Mouth panel atlas",
+  "neutral_texture": "/Users/zhongyunxiao/git/wildbound/art/forest01/candidates/expression-mouth-v1/review-panel-smile-bold-v1/mouth-panel-neutral-atlas-v2.png",
+  "smile_texture": "/Users/zhongyunxiao/git/wildbound/art/forest01/candidates/expression-mouth-v1/review-panel-smile-bold-v1/mouth-panel-smile-atlas-v2.png",
+  "panel_faces": 31,
+  "smile_profile": "bold_review"
+}

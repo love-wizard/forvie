@@ -1,5 +1,11 @@
 # 森灵动作、表情与触摸交互执行表
 
+## 2026-12-03 D06 微笑手机转身与口线加粗复核
+
+原 `MouthPanelPreview` 的调试微笑通过手机正面切换与触摸中断测试，但新增转身实拍显示三分之四口线偏轻，继续转向侧面后不易辨认。[手机三帧](../../art/forest01/candidates/expression-mouth-v1/review-panel-smile-usd-v1/simulator-rotation-strong/manifest.json)已亲自检查，定向 UI 用例通过。另用可复现的 [bold/balanced 参数试稿](../../art/forest01/candidates/expression-mouth-v1/review-panel-smile-balanced-v1/README.md)检查正侧近景和手机画幅：中性贴图不变，正面笑意增强，但侧面鼻口前缘留下深色贴片。**两种加粗稿均视觉否决**，原微笑仍只是 Debug 候选；正式 `ForestSpirit.usdz` 未更换，D06「开心」未通过。下一版需调整口角与脸颊/眼睑的整体表情，再作动态手机验收。
+
+新增参数试稿的中性贴图逐像素一致性测试通过；本地完整 Python **299/299**、独立集成 **84/84**、制作 skill 校验通过。iPhone 17 / iOS 26.5 模拟器全量首轮 **175/178**，运行超过三小时后屏幕表面截图接口超时，三项 UI 等待失败；重启模拟器后这三项分别通过，再次完整运行 **178/178、0 失败**，结果包 `Test-Wildbound-2026.12.03_15-15-17-+0800.xcresult`。测试通过不改变上述视觉否决，也未验证真机。
+
 ## 2026-12-03 耳内侧成品质感阻碍
 
 按固定三分之四机位复核[高模源、当前低模及否决的 UV 改色试稿](../../art/forest01/candidates/ear-inner-topology-review-v1/README.md)。高模的耳内白色叶片有完整轮廓；当前手机低模的叶片碎裂、白色溢入桃色耳内，这也在现有 iPhone 模拟器中可见。把 26 个浅色面的 UV 移到桃色采样点会误伤原本正确的白叶，仍留碎纹，故否决且未改变正式资产。下一步须优先保留或重建局部叶片几何并重烘焙，再验正侧背、转身和手机尺寸；现状不能计为视觉通过。

@@ -8,7 +8,11 @@ import bpy
 import numpy as np
 
 
-source, target = map(Path, sys.argv[sys.argv.index("--") + 1:][:2])
+arguments = sys.argv[sys.argv.index("--") + 1:]
+source, target = map(Path, arguments[:2])
+bold_smile = "--bold-smile" in arguments[2:]
+balanced_smile = "--balanced-smile" in arguments[2:]
+assert not (bold_smile and balanced_smile)
 bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
 panel = bpy.data.objects["WB_FS_mouth_surface_panel_candidate"]
 mesh = panel.data
@@ -75,9 +79,13 @@ for face in mesh.polygons:
     neutral[y, x] = skin
     position = weights @ xyz
     u = (position[:, 1] + .080) / .025
-    curve = .085 + .008 * u * u
-    mask = (1 - clamp(np.abs(position[:, 2] - curve), .0012, .0032))
+    curve = .085 + (.012 if bold_smile else .0095 if balanced_smile else .008) * u * u
+    mask = (1 - clamp(np.abs(position[:, 2] - curve),
+                      .0025 if bold_smile else .0020 if balanced_smile else .0012,
+                      .0050 if bold_smile else .0040 if balanced_smile else .0032))
     mask *= (1 - clamp(u * u, .65, 1.1)) * clamp(position[:, 0], .345, .375)
+    if balanced_smile:
+        mask *= 1 - clamp(position[:, 0], .395, .405)
     smile[y, x] = skin * (1 - mask[:, None]) + np.array([.115, .062, .047, 1]) * mask[:, None]
 
 # Expand edge pixels into the 15 px island margin for filtered texture sampling.
@@ -128,6 +136,7 @@ target.with_suffix(".json").write_text(json.dumps({
     "neutral_texture": neutral_image.filepath_raw,
     "smile_texture": smile_image.filepath_raw,
     "panel_faces": len(mesh.polygons),
+    "smile_profile": "bold_review" if bold_smile else "balanced_review" if balanced_smile else "original",
 }, indent=2) + "\n")
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(target.resolve()))

@@ -113,3 +113,26 @@ def test_smile_atlas_preserves_neutral_and_changes_mouth(tmp_path):
         checked = subprocess.run(["usdchecker", "--arkit", str(usdz)],
                                  capture_output=True, text=True)
         assert checked.returncode == 0, checked.stdout + checked.stderr
+
+
+def test_review_smile_profiles_preserve_neutral_texture(tmp_path):
+    if not shutil.which("blender"):
+        pytest.skip("Blender CLI is unavailable")
+    source = CASE / "mouth-panel-smile-v1.blend"
+    outputs = {}
+    for name, flag in (("original", None), ("bold", "--bold-smile"),
+                       ("balanced", "--balanced-smile")):
+        target = tmp_path / name / "smile.blend"
+        target.parent.mkdir()
+        blender("bake_mouth_smile_probe.py", source, target, *([flag] if flag else []))
+        outputs[name] = target.parent
+        report = json.loads(target.with_suffix(".json").read_text())
+        assert report["smile_profile"] == ("original" if name == "original" else name + "_review")
+
+    neutral_name = "mouth-panel-neutral-atlas-v2.png"
+    smile_name = "mouth-panel-smile-atlas-v2.png"
+    baseline_neutral = rgb(outputs["original"] / neutral_name)
+    baseline_smile = rgb(outputs["original"] / smile_name)
+    for name in ("bold", "balanced"):
+        assert np.array_equal(rgb(outputs[name] / neutral_name), baseline_neutral)
+        assert not np.array_equal(rgb(outputs[name] / smile_name), baseline_smile)
