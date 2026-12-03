@@ -1,0 +1,17 @@
+{
+  "source_triangles": 14958,
+  "leaf_triangles": 96,
+  "candidate_triangles": 15054,
+  "skinned_leaf_vertices": 81,
+  "leaf_bones": [
+    "ear_l_base",
+    "ear_l_tip",
+    "head"
+  ],
+  "leaf_objects": [
+    "EarLeafLower",
+    "EarLeafMiddle",
+    "EarLeafUpper"
+  ],
+  "status": "skinned_visual_candidate_only"
+}

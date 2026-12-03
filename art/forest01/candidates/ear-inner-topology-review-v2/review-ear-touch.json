@@ -1,0 +1,27 @@
+{
+  "status": "offline_pose_preview_only",
+  "action": "WB_FS_v1.0_EarTouch",
+  "leaf_vertex_count": 81,
+  "frames": {
+    "1": {
+      "max_displacement_m": 0.0,
+      "mean_displacement_m": 0.0
+    },
+    "11": {
+      "max_displacement_m": 0.067367,
+      "mean_displacement_m": 0.054743
+    },
+    "22": {
+      "max_displacement_m": 0.067386,
+      "mean_displacement_m": 0.054828
+    },
+    "33": {
+      "max_displacement_m": 0.055507,
+      "mean_displacement_m": 0.045624
+    },
+    "43": {
+      "max_displacement_m": 0.0,
+      "mean_displacement_m": 0.0
+    }
+  }
+}
