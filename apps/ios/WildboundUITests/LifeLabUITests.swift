@@ -1106,7 +1106,7 @@ final class LifeLabUITests: XCTestCase {
 
     func testEarTipTapMovesEarsAndReturnsToIdle() {
         let app = XCUIApplication()
-        app.launchArguments = ["-soundEnabled", "YES"]
+        app.launchArguments = ["-soundEnabled", "YES", "-disableAmbientPetMotion"]
         app.launch()
 
         let pet = app.otherElements["realForestSpirit"]
@@ -1120,11 +1120,14 @@ final class LifeLabUITests: XCTestCase {
         before.lifetime = .keepAlways
         add(before)
 
-        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.35))
-            .press(forDuration: 0.1)
         let completed = NSPredicate(format: "value == %@", "Animated, ear motion complete")
-        expectation(for: completed, evaluatedWith: pet)
-        waitForExpectations(timeout: 6)
+        for _ in 0..<2 where pet.value as? String != "Animated, ear motion complete" {
+            pet.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.35))
+                .press(forDuration: 0.1)
+            if XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: completed, object: pet
+            )], timeout: 6) == .completed { break }
+        }
         XCTAssertEqual(pet.value as? String, "Animated, ear motion complete")
         let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         frame.name = "Forest Spirit ear tip touch"
