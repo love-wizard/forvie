@@ -1,5 +1,11 @@
 # Forest Spirit locomotion experiment
 
+## Four-influence main on continuous phone playback (2026-12-04)
+
+An isolated Debug test paired the existing v13 jump clip with the fitted four-influence v13 main USDZ, changing only the main mesh package. `usdchecker --arkit` accepted the package and the targeted iOS UI test passed 1/1: the app loaded the action, observed root motion and returned to idle. The phone character was visible at neutral. In the uninterrupted 37.66-second simulator recording, the status changed to “Previewing Jump”, but the [12-frame phone contact sheet](bind-migration-v1/four-fit-continuous-review/four-fit-normal-playback-sheet.jpg), sampled every 0.25 seconds from 33.00 to 35.75 seconds, shows only a standing silhouette. There is no visible anticipation, airborne pose or landing. This is a stronger rejection than the earlier single-apex comparison. Four-influence fitting does not solve the continuous playback gate and is not an approved replacement main asset. The temporary app switch, test and bundled four-fit USDZ were removed after review. The original Debug v13 probe and production v10 asset remain as they were.
+
+The exact cause of the static skin during this playback remains unproven. A passing load, skeleton or root-motion assertion cannot substitute for a visible takeoff, airborne and landing sequence in phone video.
+
 ## Hind-sole skin-weight diagnostic (2026-12-04)
 
 `script/repair-pet-hind-sole-weights.py` found 141 strongly hind-paw-bound sole vertices in the current split-face mother with 18.443 total weight erroneously assigned to front-leg bones. A local candidate transfers those influences to the corresponding hind-paw bone. The rest positions, neutral evaluated surface, and all other vertices under a 35° foreleg bend remain unchanged within 0.000001 m; the largest changed-sole displacement is 0.080151 m. The automated test checks these facts and repeatability, **not visual quality**.
