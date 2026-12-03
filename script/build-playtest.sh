@@ -12,10 +12,10 @@ xcodegen generate --spec "$app_root/playtest.yml" --project "$build_root" \
   --project-root "$app_root"
 cp "$app_root/PlaytestInfo.plist" "$build_root/PlaytestInfo.plist"
 xcodebuild build -project "$build_root/WildboundPlaytest.xcodeproj" \
-  -scheme WildboundApp -destination 'generic/platform=iOS' \
+  -scheme WildboundApp -configuration Release -destination 'generic/platform=iOS' \
   -derivedDataPath "$derived_data" -quiet DEVELOPMENT_TEAM="$team_id"
 
-app="$derived_data/Build/Products/Debug-iphoneos/WildboundApp.app"
+app="$derived_data/Build/Products/Release-iphoneos/WildboundApp.app"
 codesign --verify --deep --strict "$app"
 if [[ "$(/usr/libexec/PlistBuddy -c 'Print :WildboundHealthImportEnabled' \
     "$app/Info.plist")" != "false" ]]; then
