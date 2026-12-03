@@ -70,3 +70,21 @@ def test_rejected_breathing_probe_is_isolated_from_reviewed_preview():
     report = json.loads((probe_dir / "forest-spirit-sleepy-split-face-v3.json").read_text())
     assert report["clips"]["Sleepy"]["max_paw_drift_m"] == 0
     assert report["clips"]["Sleepy"]["loop_error_degrees"] == 0
+
+
+def test_rejected_ear_droop_probes_keep_earlier_clips_and_contact():
+    probe_dir = ROOT / "art/forest01/candidates/expression-sleepy-v1"
+    reviewed = json.loads(RECIPE.read_text())
+    for version, filename, channel in (
+        (4, "sleepy-ear-tip-v4-recipe.json", "ear_tip_droop"),
+        (5, "sleepy-ear-root-v5-recipe.json", "ear_forward_droop"),
+    ):
+        probe = json.loads((probe_dir / filename).read_text())
+        assert probe["clips"][:-1] == reviewed["clips"][:-1]
+        assert channel in probe["channels"]
+        clip = probe["clips"][-1]
+        assert clip["name"] == "Sleepy"
+        assert clip["keys"][0][1:] == clip["keys"][-1][1:]
+        report = json.loads((probe_dir / f"forest-spirit-sleepy-split-face-v{version}.json").read_text())
+        assert report["clips"]["Sleepy"]["max_paw_drift_m"] == 0
+        assert report["clips"]["Sleepy"]["loop_error_degrees"] == 0

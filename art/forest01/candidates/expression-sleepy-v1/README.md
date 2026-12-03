@@ -33,3 +33,19 @@ blender --python-exit-code 1 -b --python script/compile-pet-motions.py -- \
 ```
 
 Run `script/render-pet-motion-review.py` with `Sleepy` as its final argument to render only this clip. The recipe is reusable; another pet must map the channels to its own rig, inspect its own skin, and decide whether the emotion reads at phone size.
+
+## Ear silhouette diagnostics (v4/v5, rejected)
+
+`sleepy-ear-tip-v4-recipe.json` adds a 24° ear-tip fold; `sleepy-ear-root-v5-recipe.json` instead drives the bases to 16° with 9.6° tips. Both preserve the eleven prior clip rows and compile to editable, packed `forest-spirit-sleepy-split-face-v4/v5.blend` sources. Their reports show zero paw drift and loop error, but the matched `review-open-v4/` and `review-open-v5/` front/side frames show an unnatural forward ear spike. The dark lit wedge is more prominent in v5. **Both are visual rejects and neither was exported to the App.**
+
+`review-emission-v4/` repeats v4 with the same camera and frames using `--unlit`. The dark wedge disappears in this diagnostic. A separate evaluated-ear mesh audit found no collapsed or reversed triangles among 1,650 ear-weighted faces at the held frame, and first-hit ray samples used the expected green body texture. This narrows the defect to pose-dependent shading or self-shadow rather than an absent mesh or dark source texel; the precise lighting mechanism is not yet established. The spike remains unacceptable even unlit. Stop searching larger ear rotations on this skin; revise ear topology/weights, light response and the half-lid edge before another phone preview.
+
+Reproduce the lighting comparison from the repository root:
+
+```bash
+blender --python-exit-code 1 -b --python script/render-pet-motion-review.py -- \
+  art/forest01/candidates/expression-sleepy-v1/forest-spirit-sleepy-split-face-v4.blend \
+  art/forest01/motion-profile-v1.json \
+  art/forest01/candidates/expression-sleepy-v1/sleepy-ear-tip-v4-recipe.json \
+  art/forest01/candidates/expression-sleepy-v1/review-emission-v4 Sleepy --unlit
+```

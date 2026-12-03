@@ -1,0 +1,68 @@
+{
+  "source": "art/forest01/candidates/expression-sleepy-v1/forest-spirit-sleepy-split-face-v4.blend",
+  "profile": "art/forest01/motion-profile-v1.json",
+  "recipe": "art/forest01/candidates/expression-sleepy-v1/sleepy-ear-tip-v4-recipe.json",
+  "images": [
+    {
+      "clip": "Sleepy",
+      "view": "side",
+      "frame": 1,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/side/Sleepy/frame-001.png"
+    },
+    {
+      "clip": "Sleepy",
+      "view": "side",
+      "frame": 20,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/side/Sleepy/frame-020.png"
+    },
+    {
+      "clip": "Sleepy",
+      "view": "side",
+      "frame": 32,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/side/Sleepy/frame-032.png"
+    },
+    {
+      "clip": "Sleepy",
+      "view": "side",
+      "frame": 68,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/side/Sleepy/frame-068.png"
+    },
+    {
+      "clip": "Sleepy",
+      "view": "side",
+      "frame": 91,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/side/Sleepy/frame-091.png"
+    },
+    {
+      "clip": "Sleepy",
+      "view": "front",
+      "frame": 1,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/front/Sleepy/frame-001.png"
+    },
+    {
+      "clip": "Sleepy",
+      "view": "front",
+      "frame": 20,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/front/Sleepy/frame-020.png"
+    },
+    {
+      "clip": "Sleepy",
+      "view": "front",
+      "frame": 32,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/front/Sleepy/frame-032.png"
+    },
+    {
+      "clip": "Sleepy",
+      "view": "front",
+      "frame": 68,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/front/Sleepy/frame-068.png"
+    },
+    {
+      "clip": "Sleepy",
+      "view": "front",
+      "frame": 91,
+      "path": "art/forest01/candidates/expression-sleepy-v1/review-open-v4/front/Sleepy/frame-091.png"
+    }
+  ],
+  "status": "visual_review_required"
+}

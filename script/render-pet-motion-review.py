@@ -1,7 +1,7 @@
 """Batch-render onset, peak, and recovery of every compiled pet motion.
 
 Usage: blender -b --python script/render-pet-motion-review.py -- \
-       compiled.blend pet-profile.json motion-recipe.json output-dir [clip,...]
+       compiled.blend pet-profile.json motion-recipe.json output-dir [clip,...] [--unlit]
 """
 
 import json
@@ -14,11 +14,29 @@ from mathutils import Vector
 
 arguments = sys.argv[sys.argv.index("--") + 1:]
 source_path, profile_path, recipe_path, output_dir = map(Path, arguments[:4])
-selected = set(arguments[4].split(",")) if len(arguments) > 4 else None
+extras = arguments[4:]
+unlit = "--unlit" in extras
+clip_filter = next((item for item in extras if not item.startswith("--")), None)
+selected = set(clip_filter.split(",")) if clip_filter else None
 profile = json.loads(profile_path.read_text())
 recipe = json.loads(recipe_path.read_text())
 output_dir.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str(source_path.resolve()))
+if unlit:
+    # Separate dark texture or missing mesh from shadows on bent skin.
+    for material in bpy.data.materials:
+        if not material.use_nodes:
+            continue
+        nodes = material.node_tree.nodes
+        output = next((node for node in nodes if node.type == "OUTPUT_MATERIAL"), None)
+        texture = next((node for node in nodes if node.type == "TEX_IMAGE" and node.image), None)
+        if output and texture:
+            emission = nodes.new("ShaderNodeEmission")
+            emission.inputs["Strength"].default_value = 1
+            material.node_tree.links.new(texture.outputs["Color"],
+                                         emission.inputs["Color"])
+            material.node_tree.links.new(emission.outputs["Emission"],
+                                         output.inputs["Surface"])
 scene = bpy.context.scene
 arm = bpy.data.objects[profile["armature"]]
 camera_config = profile["review_camera"]
@@ -49,6 +67,7 @@ center = Vector(camera_config["center"])
 
 manifest = {"source": str(source_path), "profile": str(profile_path),
             "recipe": str(recipe_path), "images": [],
+            "lighting": "unlit" if unlit else "standard",
             "status": "visual_review_required"}
 for clip in recipe["clips"]:
     name = clip["name"]

@@ -22,6 +22,8 @@ script/build-pet-motions.sh \
 
 The sixth argument is an optional old action library. It makes the build compare every frame of every compiled clip against the old library; omit it for a new pet. The compiler writes a `.blend` and same-stem `.json` structural report. The renderer writes a review directory and `manifest.json` with front/side onset, peak and recovery frames. The parity checker writes a same-stem `-parity.json` report. The scripts do not copy candidates into the app.
 
+When a dark patch appears only in a bent pose, rerun the same fixed-frame review with `script/render-pet-motion-review.py` and a trailing `--unlit`. This replaces each image-textured material's surface shader with emission while keeping geometry, camera and clip frames fixed; the manifest records `lighting: unlit`. If the dark patch disappears, investigate lighting, self-shadow and normals at that pose. If it persists, inspect first-hit mesh/UV, texture values and triangle orientation. An unlit pass diagnoses the cause; the standard lit frames and phone-size emotion still determine visual acceptance. Forest Spirit's rejected Sleepy ear-tip/root probes and lit/unlit comparison are in `art/forest01/candidates/expression-sleepy-v1/`.
+
 ## Add or adapt actions efficiently
 
 1. Define a semantic scalar channel once, with one or more `[bone_alias, world_axis, gain]` targets. The compiler transforms world-axis rotations into each bone's rest space; no per-pet Euler guessing is needed when the pet uses the +X/+Z convention.

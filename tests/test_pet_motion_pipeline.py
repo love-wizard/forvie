@@ -1068,6 +1068,18 @@ def test_recipe_actions_match_existing_animation_frame_by_frame(tmp_path):
     assert len(manifest["images"]) == 16
     assert {item["view"] for item in manifest["images"]} == {"front", "side"}
     assert all(Path(item["path"]).exists() for item in manifest["images"])
+    assert manifest["lighting"] == "standard"
+
+    unlit_dir = tmp_path / "unlit-review"
+    unlit = run_blender(
+        blender, RENDERER, output, PROFILE, RECIPE, unlit_dir,
+        "CuriousLook", "--unlit",
+    )
+    assert unlit.returncode == 0, unlit.stdout + unlit.stderr
+    unlit_manifest = json.loads((unlit_dir / "manifest.json").read_text())
+    assert unlit_manifest["lighting"] == "unlit"
+    assert len(unlit_manifest["images"]) == 8
+    assert all(Path(item["path"]).exists() for item in unlit_manifest["images"])
 
 
 def test_profile_tuning_reuses_recipe_and_floor_gate_catches_bad_setup(tmp_path):
