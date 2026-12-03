@@ -115,7 +115,7 @@ final class InteractionStateMachineTests: XCTestCase {
             paw, in: frame, projectedPawTip: paw
         ), .pawTip)
         XCTAssertEqual(PetTouchZone.classify(
-            CGPoint(x: 120, y: 280), in: frame, projectedPawTip: paw
+            CGPoint(x: 120, y: 340), in: frame, projectedPawTip: paw
         ), .body)
         XCTAssertEqual(PetTouchZone.classify(
             CGPoint(x: 60, y: 200), in: frame,
