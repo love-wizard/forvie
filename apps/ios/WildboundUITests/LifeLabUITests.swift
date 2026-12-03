@@ -671,7 +671,7 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
     }
 
-    func testSleepyPreviewClosesEyesDroopsHeadAndRecovers() {
+    func testSleepyPreviewHalfClosesEyesDroopsHeadAndRecovers() {
         let app = XCUIApplication()
         app.launchArguments += ["-forestSpiritSleepyPreview", "-disableAmbientPetMotion"]
         app.launch()
@@ -693,15 +693,15 @@ final class LifeLabUITests: XCTestCase {
             Thread.sleep(forTimeInterval: 0.5)
         }
         expectation(for: NSPredicate(format: "value == %@",
-                                      "Previewing Sleepy, eyes closed, head moved"),
+                                      "Previewing Sleepy, eyes half closed, head moved"),
                     evaluatedWith: pet)
         waitForExpectations(timeout: 4)
         let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        held.name = "Sleepy closed eyes and lowered head phone view"
+        held.name = "Sleepy half eyes and lowered head phone view"
         held.lifetime = .keepAlways
         add(held)
         expectation(for: NSPredicate(format: "value == %@",
-                                      "Previewed Sleepy, eyes closed and recovered"),
+                                      "Previewed Sleepy, half eyes and recovered"),
                     evaluatedWith: pet)
         waitForExpectations(timeout: 5)
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())

@@ -1,0 +1,35 @@
+[
+  {
+    "attachments": [
+      {
+        "configurationName": "Test Scheme Action",
+        "deviceId": "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName": "Wildbound Test iPhone",
+        "exportedFileName": "phone-recovered.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "Sleepy recovered phone view_0_193603B1-4961-45AF-B283-02C4F595511C.png",
+        "timestamp": 1796301326.322
+      },
+      {
+        "configurationName": "Test Scheme Action",
+        "deviceId": "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName": "Wildbound Test iPhone",
+        "exportedFileName": "phone-held.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "Sleepy half eyes and lowered head phone view_0_86E7F304-C274-4948-B98D-E72395129D54.png",
+        "timestamp": 1796301324.091
+      },
+      {
+        "configurationName": "Test Scheme Action",
+        "deviceId": "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName": "Wildbound Test iPhone",
+        "exportedFileName": "phone-before.png",
+        "isAssociatedWithFailure": false,
+        "suggestedHumanReadableName": "Sleepy neutral phone view_0_001453A3-81A4-4F05-8EFA-E0546F91C64F.png",
+        "timestamp": 1796301322.432
+      }
+    ],
+    "testIdentifier": "LifeLabUITests/testSleepyPreviewHalfClosesEyesDroopsHeadAndRecovers()",
+    "testIdentifierURL": "test://com.apple.xcode/Wildbound/WildboundUITests/LifeLabUITests/testSleepyPreviewHalfClosesEyesDroopsHeadAndRecovers"
+  }
+]

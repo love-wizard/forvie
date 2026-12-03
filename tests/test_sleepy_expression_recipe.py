@@ -49,3 +49,24 @@ def test_sleepy_preview_uses_the_reviewed_clip_and_stays_out_of_release():
     project = (ROOT / "apps/ios/project.yml").read_text()
     release_exclusions = project.split("Release:", 1)[1].split("dependencies:", 1)[0]
     assert "ForestSpiritSleepyPreview.usdz" in release_exclusions
+    half_source = (ROOT / "art/forest01/candidates/expression-eye-v1/"
+                   "half-eye-3d-v3.png")
+    half_preview = (ROOT / "apps/ios/WildboundApp/Assets/"
+                    "ForestSpiritFaceHalfSleepyPreview.png")
+    assert half_source.read_bytes() == half_preview.read_bytes()
+    assert "ForestSpiritFaceHalfSleepyPreview.png" in release_exclusions
+
+
+def test_rejected_breathing_probe_is_isolated_from_reviewed_preview():
+    probe_dir = ROOT / "art/forest01/candidates/expression-sleepy-v1"
+    probe = json.loads((probe_dir / "sleepy-breathing-v3-recipe.json").read_text())
+    reviewed = json.loads(RECIPE.read_text())
+    assert probe["clips"][:-1] == reviewed["clips"][:-1]
+    assert probe["clips"][-1]["name"] == "Sleepy"
+    assert [key[0] for key in probe["clips"][-1]["keys"]] == [
+        1, 10, 20, 32, 45, 56, 68, 80, 91
+    ]
+    assert probe["clips"][-1]["keys"][0][1:] == probe["clips"][-1]["keys"][-1][1:]
+    report = json.loads((probe_dir / "forest-spirit-sleepy-split-face-v3.json").read_text())
+    assert report["clips"]["Sleepy"]["max_paw_drift_m"] == 0
+    assert report["clips"]["Sleepy"]["loop_error_degrees"] == 0

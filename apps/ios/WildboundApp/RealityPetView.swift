@@ -226,6 +226,7 @@ final class RealityPetController: NSObject {
     private var faceModel: ModelEntity?
     private var openFaceTexture: PhysicallyBasedMaterial.Texture?
     private var closedFaceTexture: PhysicallyBasedMaterial.Texture?
+    private var sleepyHalfFaceTexture: PhysicallyBasedMaterial.Texture?
     private var faceIsOpen = false
     private var blinkPreviewID = UUID()
     private var blinkWork: DispatchWorkItem?
@@ -783,6 +784,11 @@ final class RealityPetController: NSObject {
             return
         }
         closedFaceTexture = .init(texture)
+        #if DEBUG
+        if let half = try? TextureResource.load(named: "ForestSpiritFaceHalfSleepyPreview") {
+            sleepyHalfFaceTexture = .init(half)
+        }
+        #endif
         updateReadyStatus()
         scheduleBlink()
     }
@@ -940,13 +946,13 @@ final class RealityPetController: NSObject {
             }
         }
         if motion == .sleepy {
-            var sawClosedEyes = false
+            var sawHalfEyes = false
             var sawHeadDroop = false
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { [weak self] in
                 guard let self, self.reactionID == currentReaction,
-                      let closed = self.closedFaceTexture else { return }
-                self.setFaceTexture(closed, isOpen: false)
-                sawClosedEyes = !self.isOpenFace
+                      let half = self.sleepyHalfFaceTexture else { return }
+                self.setFaceTexture(half, isOpen: false)
+                sawHalfEyes = !self.isOpenFace
             }
             for sampleTime in [0.90, 1.10, 1.30] {
                 DispatchQueue.main.asyncAfter(deadline: .now() + sampleTime) { [weak self] in
@@ -955,16 +961,16 @@ final class RealityPetController: NSObject {
                           let current = self.jointRotation(endingIn: "head") else { return }
                     sawHeadDroop = sawHeadDroop ||
                         self.jointChangeDegrees(from: initialSleepyHead, to: current) > 8
-                    if sawClosedEyes && sawHeadDroop {
-                        self.view?.accessibilityValue = "Previewing Sleepy, eyes closed, head moved"
+                    if sawHalfEyes && sawHeadDroop {
+                        self.view?.accessibilityValue = "Previewing Sleepy, eyes half closed, head moved"
                     }
                 }
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.55) { [weak self] in
                 guard let self, self.reactionID == currentReaction else { return }
                 self.restoreOpenFace()
-                self.view?.accessibilityValue = sawClosedEyes && sawHeadDroop && self.isOpenFace
-                    ? "Previewed Sleepy, eyes closed and recovered"
+                self.view?.accessibilityValue = sawHalfEyes && sawHeadDroop && self.isOpenFace
+                    ? "Previewed Sleepy, half eyes and recovered"
                     : "Previewed Sleepy, recovery unverified"
             }
         }
