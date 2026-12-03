@@ -1,0 +1,47 @@
+{
+  "video": "art/forest01/candidates/locomotion-v1/phone-motion-gate-review/walk-v6-active.mp4",
+  "crop_xyxy": [
+    0,
+    500,
+    1206,
+    1900
+  ],
+  "window_frames": [
+    0,
+    113
+  ],
+  "sample_every_frames": 12,
+  "foreground_rgb_min": [
+    65,
+    65,
+    25
+  ],
+  "missing_pet_frames": [],
+  "sample_frame_indices": [
+    0,
+    12,
+    24,
+    36,
+    48,
+    60,
+    72,
+    84,
+    96,
+    108
+  ],
+  "adjacent_silhouette_changes": [
+    0.06684,
+    0.05015,
+    0.069,
+    0.06175,
+    0.09851,
+    0.11029,
+    0.1192,
+    0.05285,
+    0.06567
+  ],
+  "silhouette_change_p90": 0.11207,
+  "max_centroid_travel_pixels": 6.07,
+  "contact_sheet": "art/forest01/candidates/locomotion-v1/phone-motion-gate-review/walk-v6-sheet.jpg",
+  "decision": "human_visual_review_required"
+}

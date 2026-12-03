@@ -2,9 +2,25 @@
 
 ## Four-influence main on continuous phone playback (2026-12-04)
 
-An isolated Debug test paired the existing v13 jump clip with the fitted four-influence v13 main USDZ, changing only the main mesh package. `usdchecker --arkit` accepted the package and the targeted iOS UI test passed 1/1: the app loaded the action, observed root motion and returned to idle. The phone character was visible at neutral. In the uninterrupted 37.66-second simulator recording, the status changed to “Previewing Jump”, but the [12-frame phone contact sheet](bind-migration-v1/four-fit-continuous-review/four-fit-normal-playback-sheet.jpg), sampled every 0.25 seconds from 33.00 to 35.75 seconds, shows only a standing silhouette. There is no visible anticipation, airborne pose or landing. This is a stronger rejection than the earlier single-apex comparison. Four-influence fitting does not solve the continuous playback gate and is not an approved replacement main asset. The temporary app switch, test and bundled four-fit USDZ were removed after review. The original Debug v13 probe and production v10 asset remain as they were.
+An isolated Debug test paired the existing v13 jump clip with the fitted four-influence v13 main USDZ, changing only the main mesh package. `usdchecker --arkit` accepted the package and the targeted iOS UI test passed 1/1: the app loaded the action, observed root motion and returned to idle. The phone character was visible at neutral. In the uninterrupted 37.66-second simulator recording, the status changed to “Previewing Jump”, but the [source-frame contact sheet](bind-migration-v1/four-fit-continuous-review/four-fit-action-frame-index.jpg) covers frames 540–620 **with that status visible** and shows only a standing silhouette; a [compact action excerpt](bind-migration-v1/four-fit-continuous-review/four-fit-active-frame-index.mp4) preserves the same view for replay. There is no visible anticipation, airborne pose or landing. This is a stronger rejection than the earlier single-apex comparison. Four-influence fitting does not solve the continuous playback gate and is not an approved replacement main asset. The temporary app switch, test and bundled four-fit USDZ were removed after review. The original Debug v13 probe and production v10 asset remain as they were.
 
 The exact cause of the static skin during this playback remains unproven. A passing load, skeleton or root-motion assertion cannot substitute for a visible takeoff, airborne and landing sequence in phone video.
+
+## Stop-all and frame-index phone review (2026-12-04)
+
+A second isolated Debug trial called `stopAllAnimations(recursive: true)` on the mesh-bearing owner before playing the same v13 jump. Its targeted UI test passed 1/1. The [normal-speed phone clip](phone-motion-gate-review/jump-stopall-active.mp4) and [frame-index sheet](phone-motion-gate-review/jump-stopall-sheet.jpg) show some foreleg movement and horizontal body travel, but no convincing takeoff, airborne gap or staggered landing. Stopping other animation controllers is therefore **not** a production jump fix. The launch flag, test and app code were removed after review. The [v6 walk phone clip](phone-motion-gate-review/walk-v6-active.mp4) and [sheet](phone-motion-gate-review/walk-v6-sheet.jpg) show alternating legs on the v10 main; this is a useful runtime comparison, not walk-loop approval or a full outing.
+
+`script/audit-phone-motion-video.py` creates a cropped, labeled contact sheet from **source frame indices**. Simulator MP4 captures can have irregular timestamps: dividing the frame number by the reported average FPS and even OpenCV's reported millisecond position selected the wrong action window in this trial. First inspect a full recording, then select the frame-index window that actually contains the action. Example using the saved stop-all excerpt:
+
+```bash
+conda activate xvideo
+python script/audit-phone-motion-video.py \
+  art/forest01/candidates/locomotion-v1/phone-motion-gate-review/jump-stopall-active.mp4 \
+  --start-frame 0 --end-frame 45 --sample-every 5 --crop 0 500 1206 1900 \
+  --sheet /tmp/jump-phone-sheet.jpg --output /tmp/jump-phone-audit.json
+```
+
+The optional centroid-aligned silhouette-change number only describes visible pixel differences inside the chosen crop; it can rise because of a turn, UI transition or another motion. The report always requires human visual review. Compare the full-speed phone video and side/three-quarter views before any action is promoted.
 
 ## Hind-sole skin-weight diagnostic (2026-12-04)
 

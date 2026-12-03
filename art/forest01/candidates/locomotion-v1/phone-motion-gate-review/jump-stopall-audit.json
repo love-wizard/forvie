@@ -1,0 +1,45 @@
+{
+  "video": "art/forest01/candidates/locomotion-v1/phone-motion-gate-review/jump-stopall-active.mp4",
+  "crop_xyxy": [
+    0,
+    500,
+    1206,
+    1900
+  ],
+  "window_frames": [
+    0,
+    45
+  ],
+  "sample_every_frames": 5,
+  "foreground_rgb_min": [
+    65,
+    65,
+    25
+  ],
+  "missing_pet_frames": [],
+  "sample_frame_indices": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40
+  ],
+  "adjacent_silhouette_changes": [
+    0.00816,
+    0.00933,
+    0.0436,
+    0.0036,
+    0.00641,
+    0.31317,
+    0.00154,
+    0.0003
+  ],
+  "silhouette_change_p90": 0.12447,
+  "max_centroid_travel_pixels": 23.43,
+  "contact_sheet": "art/forest01/candidates/locomotion-v1/phone-motion-gate-review/jump-stopall-sheet.jpg",
+  "decision": "human_visual_review_required"
+}
