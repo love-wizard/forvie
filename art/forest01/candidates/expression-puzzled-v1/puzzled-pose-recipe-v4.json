@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "description": "Forest Spirit Puzzled candidate: opposite head tilt, asymmetric ear question pose, planted hold and recovery.",
+  "channels": {
+    "neck_yaw": [
+      [
+        "neck",
+        "z",
+        1
+      ]
+    ],
+    "neck_pitch": [
+      [
+        "neck",
+        "y",
+        1
+      ]
+    ],
+    "neck_roll": [
+      [
+        "neck",
+        "x",
+        1
+      ]
+    ],
+    "head_yaw": [
+      [
+        "head",
+        "z",
+        1
+      ]
+    ],
+    "head_pitch": [
+      [
+        "head",
+        "y",
+        1
+      ]
+    ],
+    "head_roll": [
+      [
+        "head",
+        "x",
+        1
+      ]
+    ],
+    "left_ear_attention": [
+      [
+        "ear_l_base",
+        "x",
+        1
+      ],
+      [
+        "ear_l_tip",
+        "x",
+        -0.35
+      ]
+    ],
+    "right_ear_attention": [
+      [
+        "ear_r_base",
+        "x",
+        -1
+      ],
+      [
+        "ear_r_tip",
+        "x",
+        0.35
+      ]
+    ],
+    "tail_sway": [
+      [
+        "tail_1",
+        "z",
+        1
+      ],
+      [
+        "tail_2",
+        "z",
+        0.8
+      ],
+      [
+        "tail_3",
+        "z",
+        0.6
+      ],
+      [
+        "tail_4",
+        "z",
+        0.4
+      ]
+    ]
+  },
+  "clips": [
+    {
+      "name": "PuzzledPoseV4",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.08,
+      "review_frames": [
+        1,
+        10,
+        22,
+        36,
+        49,
+        65,
+        80
+      ],
+      "fields": [
+        "neck_yaw",
+        "neck_pitch",
+        "neck_roll",
+        "head_yaw",
+        "head_pitch",
+        "head_roll",
+        "left_ear_attention",
+        "right_ear_attention",
+        "tail_sway"
+      ],
+      "keys": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0.0,
+          0
+        ],
+        [
+          10,
+          -1,
+          -1,
+          2,
+          -2,
+          -2,
+          4.08,
+          0,
+          0.8800000000000001,
+          0
+        ],
+        [
+          22,
+          -3,
+          -2,
+          6,
+          -6,
+          -5,
+          11.56,
+          0,
+          3.9600000000000004,
+          -2
+        ],
+        [
+          36,
+          -3,
+          -2,
+          6,
+          -6,
+          -5,
+          11.56,
+          0,
+          3.9600000000000004,
+          -2
+        ],
+        [
+          49,
+          -2,
+          -1,
+          5,
+          -4,
+          -4,
+          9.520000000000001,
+          0,
+          3.0800000000000005,
+          -1
+        ],
+        [
+          65,
+          0,
+          0,
+          2,
+          -1,
+          -1,
+          2.72,
+          0,
+          0.8800000000000001,
+          0
+        ],
+        [
+          80,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.0,
+          0,
+          0.0,
+          0
+        ]
+      ]
+    }
+  ]
+}

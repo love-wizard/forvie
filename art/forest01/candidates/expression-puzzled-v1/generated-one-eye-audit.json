@@ -1,0 +1,23 @@
+{
+  "base": "art/forest01/candidates/expression-puzzled-v1/base-face-atlas.png",
+  "edit": "art/forest01/candidates/expression-puzzled-v1/generated-one-eye-rejected.png",
+  "base_size": [
+    1024,
+    1024
+  ],
+  "edit_size": [
+    1254,
+    1254
+  ],
+  "allowed_rectangles": [
+    [
+      138,
+      330,
+      310,
+      620
+    ]
+  ],
+  "size_matches": false,
+  "status": "rejected",
+  "reason": "atlas_dimensions_changed"
+}
