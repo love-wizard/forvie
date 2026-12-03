@@ -87,6 +87,16 @@ final class PetVoicePlayerTests: XCTestCase {
         XCTAssertEqual(prompt.nextLine(for: .body, at: start), "Hello, friend.")
     }
 
+    func testPawTouchHasItsOwnLine() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var english = PetTapVoicePrompt(preferredLanguage: "en")
+        XCTAssertEqual(english.nextLine(for: .pawTip, at: start), "Here, take my paw.")
+        var simplified = PetTapVoicePrompt(preferredLanguage: "zh-Hans-CN")
+        XCTAssertEqual(simplified.nextLine(for: .pawTip, at: start), "给你爪爪。")
+        var traditional = PetTapVoicePrompt(preferredLanguage: "zh-Hant-TW")
+        XCTAssertEqual(traditional.nextLine(for: .pawTip, at: start), "給你爪爪。")
+    }
+
     func testChineseTapLinesUseMatchingCaptionAndSystemVoice() {
         let start = Date(timeIntervalSince1970: 1_800_000_000)
         var simplified = PetTapVoicePrompt(preferredLanguage: "zh-Hans-CN")

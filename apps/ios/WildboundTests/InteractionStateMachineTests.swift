@@ -107,6 +107,22 @@ final class InteractionStateMachineTests: XCTestCase {
                                             projectedBack: surface), .earTip)
     }
 
+    func testPawTipRequiresProjectedLowerBodyAndKeepsChestTap() {
+        let frame = CGRect(x: 20, y: 100, width: 200, height: 300)
+        let paw = CGPoint(x: 155, y: 370)
+        XCTAssertEqual(PetTouchZone.classify(paw, in: frame), .body)
+        XCTAssertEqual(PetTouchZone.classify(
+            paw, in: frame, projectedPawTip: paw
+        ), .pawTip)
+        XCTAssertEqual(PetTouchZone.classify(
+            CGPoint(x: 120, y: 280), in: frame, projectedPawTip: paw
+        ), .body)
+        XCTAssertEqual(PetTouchZone.classify(
+            CGPoint(x: 155, y: 200), in: frame,
+            projectedPawTip: CGPoint(x: 155, y: 200)
+        ), .body)
+    }
+
     func testEarTouchMotionIsBundled() {
         XCTAssertNotNil(Bundle.main.url(forResource: "ForestSpiritEarTouch", withExtension: "usdz"))
     }

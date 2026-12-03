@@ -25,12 +25,14 @@ enum PetJointMotionSampling {
 enum PetTouchZone: Equatable {
     case earTip
     case tailTip
+    case pawTip
     case back
     case head
     case body
 
     static func classify(_ point: CGPoint, in projectedPetFrame: CGRect,
                          projectedTailTip: CGPoint? = nil,
+                         projectedPawTip: CGPoint? = nil,
                          projectedBack: CGPoint? = nil) -> Self {
         guard projectedPetFrame.width > 0, projectedPetFrame.height > 0 else { return .body }
         let x = (point.x - projectedPetFrame.minX) / projectedPetFrame.width
@@ -54,6 +56,15 @@ enum PetTouchZone: Equatable {
             if (0.22...0.78).contains(backX) && (0.32...0.78).contains(backY) &&
                 hypot(point.x - projectedBack.x, point.y - projectedBack.y) <= radius {
                 return .back
+            }
+        }
+        if let projectedPawTip {
+            let pawY = (projectedPawTip.y - projectedPetFrame.minY) /
+                projectedPetFrame.height
+            let radius = max(18, min(30, projectedPetFrame.width * 0.10))
+            if (0.68...1.0).contains(pawY) &&
+                hypot(point.x - projectedPawTip.x, point.y - projectedPawTip.y) <= radius {
+                return .pawTip
             }
         }
         if (0.30...0.90).contains(x) && (0.30...0.58).contains(y) {
@@ -388,6 +399,8 @@ final class RealityPetController: NSObject {
         if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepySidePreview") {
             yaw += 1.05
         } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepyQuarterPreview") {
+            yaw += 0.40
+        } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritPawTouchQuarterPreview") {
             yaw += 0.40
         }
         #endif
@@ -904,6 +917,10 @@ final class RealityPetController: NSObject {
                         return
                     }
                     self.previewAnimations[motion] = clip
+                    if motion == .raisePawV3 && ProcessInfo.processInfo.arguments.contains(
+                        "-forestSpiritPawTouchProbe") {
+                        self.view?.accessibilityValue = "Paw touch preview ready"
+                    }
                 })
             previewLoadRequests.append(request)
         }
@@ -1586,6 +1603,49 @@ final class RealityPetController: NSObject {
         }
     }
 
+    private func playRaisePawTouch() {
+        #if DEBUG
+        guard !reduceMotion, reactionPlayback == nil,
+              let animationOwner,
+              let clip = previewAnimations[.raisePawV3] else { return }
+        let initialPaw = jointRotation(endingIn: "front_r_lower")
+        idlePlayback?.stop()
+        idlePlayback = nil
+        reactionPlayback = animationOwner.playAnimation(
+            clip, transitionDuration: 0.18, startsPaused: false
+        )
+        view?.accessibilityValue = "Paw tip touched, raising paw"
+        let currentReaction = UUID()
+        reactionID = currentReaction
+        var pawResponded = false
+        for delay in PetJointMotionSampling.offsets(clipDuration: clip.definition.duration) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                guard let self, self.reactionID == currentReaction,
+                      let initialPaw,
+                      let current = self.jointRotation(endingIn: "front_r_lower") else { return }
+                if self.jointChangeDegrees(from: initialPaw, to: current) > 10 {
+                    pawResponded = true
+                    self.view?.accessibilityValue = "Paw tip touched, paw responded"
+                }
+            }
+        }
+        DispatchQueue.main.asyncAfter(
+            deadline: .now() + max(0.3, clip.definition.duration) + 0.05
+        ) { [weak self] in
+            guard let self, self.reactionID == currentReaction else { return }
+            self.stopReaction()
+            self.playIdleIfAllowed()
+            self.view?.accessibilityValue = pawResponded
+                ? "Animated, paw touch complete" : "Animated, paw touch unverified"
+            let recoveryID = self.reactionID
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) { [weak self] in
+                guard let self, self.reactionID == recoveryID else { return }
+                self.updateReadyStatus()
+            }
+        }
+        #endif
+    }
+
     private func playLiftOut() {
         guard !reduceMotion, let animationOwner, let liftOutAnimation else {
             stopReaction()
@@ -1672,8 +1732,15 @@ final class RealityPetController: NSObject {
         if let view, let frame = projectedPetFrame(in: view) {
             let tailTip = projectedTailTip(in: view)
             let back = projectedBackSurface(in: view)
+            #if DEBUG
+            let pawTip = ProcessInfo.processInfo.arguments.contains("-forestSpiritPawTouchProbe")
+                ? projectedPawTip(in: view) : nil
+            #else
+            let pawTip: CGPoint? = nil
+            #endif
             touchZone = PetTouchZone.classify(
                 point, in: frame, projectedTailTip: tailTip,
+                projectedPawTip: pawTip,
                 projectedBack: back
             )
         } else {
@@ -1681,7 +1748,8 @@ final class RealityPetController: NSObject {
         }
         // Thin ear tips can fall outside the box collision ray even when their
         // projected silhouette is touched. Keep the body on 3D hit testing.
-        guard touchZone == .earTip || touchZone == .tailTip || touchZone == .back ||
+        guard touchZone == .earTip || touchZone == .tailTip ||
+                touchZone == .pawTip || touchZone == .back ||
                 view?.entity(at: point) != nil else { return }
         blinkWork?.cancel()
         restoreOpenFace()
@@ -1764,6 +1832,7 @@ final class RealityPetController: NSObject {
             if touchZone == .earTip { playEarTouch() }
             else if touchZone == .head { playCuriousLook() }
             else if touchZone == .back { playBackPat() }
+            else if touchZone == .pawTip { playRaisePawTouch() }
             else { playTailWag(tailTouched: touchZone == .tailTip) }
             onPoke?(touchZone)
         }
@@ -1842,4 +1911,25 @@ final class RealityPetController: NSObject {
         let world = pet.convert(position: SIMD3<Float>(-0.08, 0, 0.12), to: nil)
         return view.project(world)
     }
+
+    private func projectedPawTip(in view: ForestARView) -> CGPoint? {
+        guard let pet else { return nil }
+        // Rest-pose front-right toe from the selected RaisePawV3 mother asset.
+        let world = pet.convert(position: SIMD3<Float>(0.265, -0.12, -0.48), to: nil)
+        return view.project(world)
+    }
+
+    #if DEBUG
+    func reportPawTouchAnchor() {
+        guard previewAnimations[.raisePawV3] != nil else {
+            view?.accessibilityValue = "Paw touch preview loading"
+            return
+        }
+        guard let view, let anchor = projectedPawTip(in: view),
+              view.bounds.width > 0, view.bounds.height > 0 else { return }
+        view.accessibilityValue = String(format: "Paw touch anchor %.3f %.3f",
+                                         anchor.x / view.bounds.width,
+                                         anchor.y / view.bounds.height)
+    }
+    #endif
 }

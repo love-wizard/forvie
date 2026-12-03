@@ -633,6 +633,98 @@ final class LifeLabUITests: XCTestCase {
         waitForExpectations(timeout: 12)
     }
 
+    func testProjectedPawTapRaisesPawAndKeepsBodyTap() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritPawTouchProbe", "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let anchorButton = app.buttons["previewPawTouchAnchor"]
+        XCTAssertTrue(anchorButton.waitForExistence(timeout: 10))
+        anchorButton.tap()
+        if pet.value as? String == "Paw touch preview loading" {
+            expectation(for: NSPredicate(format: "value == %@", "Paw touch preview ready"),
+                        evaluatedWith: pet)
+            waitForExpectations(timeout: 20)
+            anchorButton.tap()
+        }
+        let parts = (pet.value as? String ?? "").split(separator: " ")
+        XCTAssertEqual(parts.prefix(3).joined(separator: " "), "Paw touch anchor")
+        XCTAssertEqual(parts.count, 5)
+        guard parts.count == 5, let x = Double(parts[3]),
+              let y = Double(parts[4]) else { return }
+        XCTAssertTrue((0...1).contains(x))
+        XCTAssertTrue((0...1).contains(y))
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Paw touch before"
+        before.lifetime = .keepAlways
+        add(before)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: CGFloat(x), dy: CGFloat(y)))
+            .press(forDuration: 0.1)
+        expectation(for: NSPredicate(format: "value == %@", "Paw tip touched, paw responded"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let raised = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        raised.name = "Paw touch raised"
+        raised.lifetime = .keepAlways
+        add(raised)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, paw touch complete"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 6)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Paw touch recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
+            .press(forDuration: 0.1)
+        expectation(for: NSPredicate(format: "value CONTAINS %@", "Tail responded"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 6)
+    }
+
+    func testProjectedPawTapQuarterView() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritPawTouchProbe",
+                                "-forestSpiritPawTouchQuarterPreview",
+                                "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let anchorButton = app.buttons["previewPawTouchAnchor"]
+        XCTAssertTrue(anchorButton.waitForExistence(timeout: 10))
+        anchorButton.tap()
+        if pet.value as? String == "Paw touch preview loading" {
+            expectation(for: NSPredicate(format: "value == %@", "Paw touch preview ready"),
+                        evaluatedWith: pet)
+            waitForExpectations(timeout: 20)
+            anchorButton.tap()
+        }
+        let parts = (pet.value as? String ?? "").split(separator: " ")
+        XCTAssertEqual(parts.prefix(3).joined(separator: " "), "Paw touch anchor")
+        guard parts.count == 5, let x = Double(parts[3]),
+              let y = Double(parts[4]) else { return }
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Paw touch quarter before"
+        before.lifetime = .keepAlways
+        add(before)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: CGFloat(x), dy: CGFloat(y)))
+            .press(forDuration: 0.1)
+        expectation(for: NSPredicate(format: "value == %@", "Paw tip touched, paw responded"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let raised = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        raised.name = "Paw touch quarter raised"
+        raised.lifetime = .keepAlways
+        add(raised)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, paw touch complete"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 6)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Paw touch quarter recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     func testBackPatPreviewClosesEyesAndRecovers() {
         let app = XCUIApplication()
         app.launchArguments += ["-forestSpiritCuriousPreviewProbe"]

@@ -78,6 +78,12 @@ struct LifeLabView: View {
                         .position(x: geometry.size.width / 2, y: 225)
                         .zIndex(2)
                 }
+                if ProcessInfo.processInfo.arguments.contains("-forestSpiritPawTouchProbe") {
+                    Button("爪尖坐标") { creature.reportPawTouchAnchor() }
+                        .accessibilityIdentifier("previewPawTouchAnchor")
+                        .position(x: geometry.size.width / 2, y: 225)
+                        .zIndex(2)
+                }
                 HStack(spacing: 10) {
                     Text("动作预览")
                         .font(.system(size: 11, weight: .medium))

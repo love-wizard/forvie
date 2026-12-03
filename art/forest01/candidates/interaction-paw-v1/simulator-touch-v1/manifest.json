@@ -1,0 +1,13 @@
+{
+  "capture": "iPhone 17 iOS 26.5 XCTest phone screenshots",
+  "status": "visual_rejected",
+  "reason": "quarter view raised paw overlaps chest leaf and another foreleg",
+  "files": [
+    "front/before.png",
+    "front/raised.png",
+    "front/recovered.png",
+    "quarter/before.png",
+    "quarter/raised.png",
+    "quarter/recovered.png"
+  ]
+}

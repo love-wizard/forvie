@@ -138,6 +138,12 @@ struct PetTapVoicePrompt {
             case .simplifiedChinese: line = "好痒呀！"
             case .traditionalChinese: line = "好癢呀！"
             }
+        case .pawTip:
+            switch language {
+            case .english: line = "Here, take my paw."
+            case .simplifiedChinese: line = "给你爪爪。"
+            case .traditionalChinese: line = "給你爪爪。"
+            }
         case .back:
             return nil // The authored purr supplies this reaction's sound.
         case .body:
