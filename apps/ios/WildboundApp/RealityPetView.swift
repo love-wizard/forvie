@@ -1352,7 +1352,9 @@ final class RealityPetController: NSObject {
             reactionPlayback.stop()
             self.reactionPlayback = nil
             self.playIdleIfAllowed()
-            self.updateReadyStatus()
+            // Keep the recovered Debug state observable after a slow XCTest
+            // screenshot. The next interaction will replace this status.
+            if !mouthPanelPreview { self.updateReadyStatus() }
         }
     }
 

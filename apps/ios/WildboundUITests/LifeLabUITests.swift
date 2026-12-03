@@ -1307,6 +1307,7 @@ final class LifeLabUITests: XCTestCase {
 
     func testSettingsPersistAfterRelaunch() {
         let app = XCUIApplication()
+        app.launchArguments.append("-disableAmbientPetMotion")
         app.launch()
 
         let settingsButton = app.buttons["Settings"]
@@ -1322,18 +1323,18 @@ final class LifeLabUITests: XCTestCase {
         XCTAssertTrue(hapticsSwitch.exists)
 
         let original = soundSwitch.value as? String
-        let slideFrom = soundSwitch.coordinate(
-            withNormalizedOffset: CGVector(dx: original == "1" ? 0.91 : 0.84, dy: 0.5))
-        let slideTo = soundSwitch.coordinate(
-            withNormalizedOffset: CGVector(dx: original == "1" ? 0.79 : 0.96, dy: 0.5))
-        slideFrom.press(forDuration: 0.05, thenDragTo: slideTo)
+        // XCTest exposes the full Form row as the Switch frame. Its center
+        // misses the actual UISwitch at the trailing edge.
+        let soundControl = soundSwitch.coordinate(
+            withNormalizedOffset: CGVector(dx: 0.91, dy: 0.5))
+        soundControl.tap()
         let updatedSwitch = app.switches["Sound"]
         XCTAssertTrue(updatedSwitch.waitForExistence(timeout: 5), app.debugDescription)
         let changedValue = NSPredicate(format: "value != %@", original ?? "")
         if XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: changedValue, object: updatedSwitch
         )], timeout: 2) != .completed {
-            slideFrom.press(forDuration: 0.05, thenDragTo: slideTo)
+            soundControl.tap()
         }
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: changedValue, object: updatedSwitch
@@ -1355,10 +1356,18 @@ final class LifeLabUITests: XCTestCase {
 
         // Restore the previous preference for later manual checks.
         let restore = app.switches["Sound"]
-        restore.coordinate(withNormalizedOffset: CGVector(
-            dx: original == "1" ? 0.84 : 0.91, dy: 0.5
-        )).press(forDuration: 0.05, thenDragTo: restore.coordinate(
-            withNormalizedOffset: CGVector(dx: original == "1" ? 0.96 : 0.79, dy: 0.5)))
+        let restoreControl = restore.coordinate(
+            withNormalizedOffset: CGVector(dx: 0.91, dy: 0.5))
+        restoreControl.tap()
+        let originalValue = NSPredicate(format: "value == %@", original ?? "")
+        if XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: originalValue, object: restore
+        )], timeout: 2) != .completed {
+            restoreControl.tap()
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: originalValue, object: restore
+        )], timeout: 5), .completed)
     }
 
     func testCompanionTonePersistsAndCanResetWithoutChangingPet() {
