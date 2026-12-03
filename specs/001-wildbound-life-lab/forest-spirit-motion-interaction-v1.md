@@ -323,3 +323,7 @@ v23 的独立嘴型动作包 `review-split-v23-usd/mouth-motion-v23-review.usdz`
 
 同一 `RaisePawV6` 动作在 Blender 固定镜头无光照渲染中胸前平整；iPhone 17 模拟器三分之四视角 PBR 截图则出现黑色短线。隔离复制 iOS 工程，只将身体模型的 PBR 材质换成保留原贴图的 `UnlitMaterial`，同一个 `testProjectedPawTapQuarterView` 通过，抬爪峰值截图里大部分胸前黑线消失。因此光照、法线或阴影路径是黑线的重要成因，不能直接把它归因于胸前权重。无光照版本会把整体造型压平，且爪子仍与胸前叶片重叠，**视觉仍不通过，正式 App 未更换资源或材质**。PBR 与无光照对照截图分别在 `art/forest01/candidates/interaction-paw-v1/simulator-touch-v6/quarter/raised.png` 和 `simulator-touch-v6-unlit/quarter/raised.png`；后续先检查变形姿态下的法线、切线、自遮挡，再单独修正抬爪剪影。
 
+### 尾尖触摸连续视觉复核（2026-12-04）
+
+重新运行 `testOppositeTurnTailTipKeepsHeldGaze`：状态与尾骨超过 5° 的检测通过，头部保持回望。同步录制的模拟器连续画面，以及固定转身角度的触摸前后对照，显示尾叶在手机正常构图里仅有很小的可见变化，容易被背部叶片遮住。**尾尖触摸视觉不通过；现有自动测试不等于生产验收。** 证据：`art/forest01/candidates/interaction-tail-v1/review/simulator-continuous-20261204/tail-phone.mp4`、`before-after.jpg`。需要先让尾巴和躯干剪影分开，或设计清楚的次级反应，再复核双向触摸、中断和真机画面。此次未改正式资源。
+
