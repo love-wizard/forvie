@@ -327,3 +327,5 @@ v23 的独立嘴型动作包 `review-split-v23-usd/mouth-motion-v23-review.usdz`
 
 重新运行 `testOppositeTurnTailTipKeepsHeldGaze`：状态与尾骨超过 5° 的检测通过，头部保持回望。同步录制的模拟器连续画面，以及固定转身角度的触摸前后对照，显示尾叶在手机正常构图里仅有很小的可见变化，容易被背部叶片遮住。**尾尖触摸视觉不通过；现有自动测试不等于生产验收。** 证据：`art/forest01/candidates/interaction-tail-v1/review/simulator-continuous-20261204/tail-phone.mp4`、`before-after.jpg`。需要先让尾巴和躯干剪影分开，或设计清楚的次级反应，再复核双向触摸、中断和真机画面。此次未改正式资源。
 
+v2 试探把左右摆幅与抬升都加倍；同一母版编译结构通过，左右动画专用 USDZ 均通过 `usdchecker --arkit`，隔离替换后的定向 iOS 测试通过。手机前后帧显示尾端确实更外露，但浅色尾叶背面形成突兀的平片，整体仍不像自然的触摸反应，**视觉否决，已恢复原 App 资源**。可复现配方、结构报告、三分之四视角峰值和手机证据位于 `art/forest01/candidates/interaction-tail-v1/` 的 `tail-touch-held-recipe-v2.json`、`tail-touch-held-v2.json`、`review-held-v2/`。下一步先调整尾叶造型及背面材质，再细调运动轨迹。
+

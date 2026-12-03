@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "description": "Tail-tip phone silhouette probe v2: doubled lateral sway and lift; visual candidate only.",
+  "channels": {
+    "neck_yaw": [
+      [
+        "neck",
+        "z",
+        1
+      ]
+    ],
+    "head_yaw": [
+      [
+        "head",
+        "z",
+        1
+      ]
+    ],
+    "head_pitch": [
+      [
+        "head",
+        "y",
+        1
+      ]
+    ],
+    "head_roll": [
+      [
+        "head",
+        "x",
+        1
+      ]
+    ],
+    "tail_sway": [
+      [
+        "tail_1",
+        "z",
+        1
+      ],
+      [
+        "tail_2",
+        "z",
+        0.82
+      ],
+      [
+        "tail_3",
+        "z",
+        0.62
+      ],
+      [
+        "tail_4",
+        "z",
+        0.43
+      ]
+    ],
+    "tail_lift": [
+      [
+        "tail_1",
+        "y",
+        0.6
+      ],
+      [
+        "tail_2",
+        "y",
+        0.45
+      ],
+      [
+        "tail_3",
+        "y",
+        0.3
+      ],
+      [
+        "tail_4",
+        "y",
+        0.15
+      ]
+    ]
+  },
+  "clips": [
+    {
+      "name": "TailTouchHeldLeft",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.055,
+      "review_frames": [
+        1,
+        18,
+        28,
+        38,
+        61
+      ],
+      "fields": [
+        "neck_yaw",
+        "head_yaw",
+        "head_pitch",
+        "head_roll",
+        "tail_sway",
+        "tail_lift"
+      ],
+      "keys": [
+        [
+          1,
+          14,
+          30,
+          2,
+          -2,
+          0,
+          0
+        ],
+        [
+          8,
+          14,
+          30,
+          2,
+          -2,
+          16,
+          16
+        ],
+        [
+          18,
+          14,
+          30,
+          2,
+          -2,
+          -28,
+          28
+        ],
+        [
+          28,
+          14,
+          30,
+          2,
+          -2,
+          28,
+          36
+        ],
+        [
+          38,
+          14,
+          30,
+          2,
+          -2,
+          -28,
+          32
+        ],
+        [
+          48,
+          14,
+          30,
+          2,
+          -2,
+          20,
+          18
+        ],
+        [
+          61,
+          14,
+          30,
+          2,
+          -2,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "TailTouchHeldRight",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.055,
+      "review_frames": [
+        1,
+        18,
+        28,
+        38,
+        61
+      ],
+      "fields": [
+        "neck_yaw",
+        "head_yaw",
+        "head_pitch",
+        "head_roll",
+        "tail_sway",
+        "tail_lift"
+      ],
+      "keys": [
+        [
+          1,
+          -14,
+          -30,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          8,
+          -14,
+          -30,
+          2,
+          2,
+          16,
+          16
+        ],
+        [
+          18,
+          -14,
+          -30,
+          2,
+          2,
+          -28,
+          28
+        ],
+        [
+          28,
+          -14,
+          -30,
+          2,
+          2,
+          28,
+          36
+        ],
+        [
+          38,
+          -14,
+          -30,
+          2,
+          2,
+          -28,
+          32
+        ],
+        [
+          48,
+          -14,
+          -30,
+          2,
+          2,
+          20,
+          18
+        ],
+        [
+          61,
+          -14,
+          -30,
+          2,
+          2,
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}
