@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "description": "Raised right-front paw with outward shoulder separation from chest and planted foreleg",
+  "channels": {
+    "raise_upper": [
+      [
+        "front_r_upper",
+        "y",
+        1
+      ]
+    ],
+    "raise_lower": [
+      [
+        "front_r_lower",
+        "y",
+        1
+      ]
+    ],
+    "raise_paw": [
+      [
+        "front_r_paw",
+        "y",
+        1
+      ]
+    ],
+    "head_pitch": [
+      [
+        "head",
+        "y",
+        1
+      ]
+    ],
+    "head_roll": [
+      [
+        "head",
+        "x",
+        1
+      ]
+    ],
+    "tail_sway": [
+      [
+        "tail_1",
+        "z",
+        1
+      ],
+      [
+        "tail_2",
+        "z",
+        0.82
+      ],
+      [
+        "tail_3",
+        "z",
+        0.62
+      ],
+      [
+        "tail_4",
+        "z",
+        0.43
+      ]
+    ],
+    "raise_spread": [
+      [
+        "front_r_upper",
+        "x",
+        1
+      ],
+      [
+        "front_r_lower",
+        "x",
+        0.25
+      ]
+    ]
+  },
+  "clips": [
+    {
+      "name": "RaisePawV4",
+      "role": "free_transition",
+      "min_visible_displacement_m": 0.07,
+      "review_frames": [
+        1,
+        8,
+        17,
+        26,
+        36,
+        45,
+        61
+      ],
+      "fields": [
+        "raise_upper",
+        "raise_lower",
+        "raise_paw",
+        "head_pitch",
+        "head_roll",
+        "tail_sway",
+        "raise_spread"
+      ],
+      "keys": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          -10,
+          18,
+          -8,
+          -1,
+          -1,
+          2,
+          -4
+        ],
+        [
+          17,
+          -28,
+          54,
+          -25,
+          -4,
+          -2,
+          4,
+          -12
+        ],
+        [
+          26,
+          -34,
+          68,
+          -32,
+          -5,
+          -3,
+          5,
+          -17
+        ],
+        [
+          36,
+          -34,
+          68,
+          -32,
+          -5,
+          -3,
+          -2,
+          -17
+        ],
+        [
+          45,
+          -20,
+          38,
+          -17,
+          -3,
+          -1,
+          2,
+          -9
+        ],
+        [
+          61,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

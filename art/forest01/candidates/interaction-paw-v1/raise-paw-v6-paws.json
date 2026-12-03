@@ -1,0 +1,12 @@
+{
+  "source": "art/forest01/candidates/interaction-paw-v1/raise-paw-v6.blend",
+  "raised_paw": "front_r_paw",
+  "peak_height_m": 0.190451,
+  "peak_frame": 26,
+  "support_paw_drift_m": {
+    "front_l_paw": 0.0,
+    "hind_l_paw": 0.0,
+    "hind_r_paw": 0.0
+  },
+  "return_error_m": 0.0
+}

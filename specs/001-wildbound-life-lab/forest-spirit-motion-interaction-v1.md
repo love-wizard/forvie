@@ -148,6 +148,8 @@ v3 视频抽取的 6×4 接触表显示躯干几乎水平、腾空腿部仍显�
 
 2026-12-04 直接触爪交互复核：为 `RaisePawV3` 增加仅 Debug 启用的投影爪尖触区、可访问性坐标探针、实际骨骼响应采样和对应语音；正面与固定三分之四手机模拟器定向 UI 测试各 1/1 通过，并确认动作后回待机、邻近身体点击仍可用。[六张手机前/抬爪/恢复截图](../../art/forest01/candidates/interaction-paw-v1/simulator-touch-v1/manifest.json)已自行逐张验收。正面动作可见，但三分之四视角下抬起的爪与胸前深色叶片、另一前腿重叠，像双脚而不是主动递爪，**视觉否决**。候选保持 Debug-only，Release 排除该 USDZ，不能计入 D08 生产完成。
 
+同日继续做可编辑 v4–v8 配方与投影审计，查明 v3 所谓“外展”实际把爪尖从 `y=-0.120 m` 移到胸口中线附近 `y=-0.006 m`。v6 抬高 19.0 cm、三支撑爪漂移和首尾误差均为 0，ARKit 与 31 骨绑定检查通过；独立 iOS 工程的正面、三分之四触爪 UI 测试 2/2 通过。但[手机峰值](../../art/forest01/candidates/interaction-paw-v1/simulator-touch-v6/quarter/raised.png)仍与后脚叠形，胸毛出现黑裂，**视觉否决**。v8 的屏幕分离量更大，但[手机峰值](../../art/forest01/candidates/interaction-paw-v1/simulator-touch-v8/quarter/raised.png)变成横折胸前并留下黑洞，同样否决。胸毛最差点带约 14.9% 右前肩骨权重，v6 局部位移达 20.3 mm；下一步先修正式母资产局部蒙皮及剪影，再重审所有已接动作。正式 App 仍使用 v3 Debug 候选，D08 完成状态不变。构建配方、投影审计和全速三分之四视频见[候选记录](../../art/forest01/candidates/interaction-paw-v1/README.md)。
+
 连续镜头复核：`interaction-paw-v1/raise-paw-v3-threequarter.mp4` 为 30 fps、61 帧、2.033 秒的固定三分之四视角视频。已按正常速度及 0、0.43、1.0、1.5、2.03 秒检查；起势、爪子贴胸的保持段与落爪收势可读，头脸稳定，前胸叶片随抬爪轻微挪动但未见破面。**Blender/模拟器候选视觉关卡通过**；这不等于 D07 生产完成，仍缺真实 iPhone 的性能/触摸体验及表情联动。
 
 ## D06 表情系统

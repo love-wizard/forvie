@@ -1,0 +1,23 @@
+{
+  "source": "art/forest01/candidates/interaction-paw-v1/raise-paw-v5.blend",
+  "action": "WB_FS_v1.0_RaisePawV5",
+  "view": "threequarter",
+  "peak_frame": 26,
+  "world_lift_m": 0.116688,
+  "screen_lift_fraction": 0.043708,
+  "screen_separation_from_supports": {
+    "front_l_paw": 0.118502,
+    "hind_l_paw": 0.077051,
+    "hind_r_paw": 0.165852
+  },
+  "rest_world_tip": [
+    0.265,
+    -0.12,
+    -0.48
+  ],
+  "peak_world_tip": [
+    0.334205,
+    -0.227298,
+    -0.363312
+  ]
+}

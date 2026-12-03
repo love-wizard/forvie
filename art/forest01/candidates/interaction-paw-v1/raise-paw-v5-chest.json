@@ -1,0 +1,15 @@
+{
+  "source": "art/forest01/candidates/interaction-paw-v1/raise-paw-v5.blend",
+  "profile": "art/forest01/walk-gait-profile-v3.json",
+  "region_vertices": 921,
+  "chest_world_excursion_m": 0.01577,
+  "chest_skin_distortion_m": 0.01577,
+  "worst_world": [
+    26,
+    3308
+  ],
+  "worst_skin": [
+    26,
+    3308
+  ]
+}

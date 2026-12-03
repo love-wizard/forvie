@@ -1,0 +1,11 @@
+{
+  "capture": "iPhone 17 iOS 26.5 isolated Debug candidate",
+  "candidate": "v8",
+  "ui_tests": "passed",
+  "visual_acceptance": "rejected",
+  "files": [
+    "quarter/before.png",
+    "quarter/raised.png",
+    "quarter/recovered.png"
+  ]
+}

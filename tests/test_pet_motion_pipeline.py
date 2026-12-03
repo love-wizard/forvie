@@ -188,6 +188,25 @@ def test_raise_paw_candidate_lifts_one_paw_without_moving_support_paws(tmp_path)
     assert report["return_error_m"] <= 0.001
 
 
+def test_raise_paw_screen_audit_exposes_support_overlap(tmp_path):
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender CLI is unavailable")
+    reports = {}
+    for version in (3, 6):
+        output = tmp_path / f"paw-v{version}-screen.json"
+        result = run_blender(
+            blender, ROOT / "script/audit-paw-screen.py",
+            ROOT / f"art/forest01/candidates/interaction-paw-v1/raise-paw-v{version}.blend",
+            PROFILE, f"WB_FS_v1.0_RaisePawV{version}", "threequarter", output,
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        reports[version] = json.loads(output.read_text())
+    assert reports[6]["world_lift_m"] > reports[3]["world_lift_m"] + 0.1
+    assert reports[6]["screen_lift_fraction"] > reports[3]["screen_lift_fraction"]
+    assert reports[6]["screen_separation_from_supports"]["hind_l_paw"] < 0.06
+
+
 def test_mouth_probe_offsets_cut_without_changing_rig(tmp_path):
     blender = shutil.which("blender")
     if not blender:
