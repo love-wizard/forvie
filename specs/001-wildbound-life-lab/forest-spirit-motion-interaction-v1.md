@@ -8,6 +8,8 @@
 
 补拍的真正正面图更清楚地暴露叶片之间的旧橙白碎纹。24 面桃色底层覆盖虽遮住局部，却生成硬直色块边界并压平叶片层次，已否决。接下来的改动必须落在原耳面与 atlas 烘焙本身。
 
+后续[可见面反查与局部 UV 试验](../../art/forest01/candidates/ear-inner-topology-review-v3/README.md)把 1149 个正面像素采样对应回原身体/新叶片，定位 40 个露白原面。临时改为桃色后仍有硬三角色块、棕色叶缘及侧面白色薄片，亲自查看正、三分之四、侧面图后**再次否决**。诊断脚本与输入隔离回归通过；正式资产未改变。`ea7fd73` 的远程 iOS、Backend、Godot CI 均已通过。
+
 ## 2026-12-01 D07 观察四周视觉验收
 
 - 原 `HeadShake` 在模拟器触发前、中、后三帧几乎看不出区别，未通过观察四周视觉验收。现用可编辑 [91 帧动作母版](../../art/forest01/candidates/ambient-look-around-v1/look-around-v2.blend)替换正式 `ForestSpiritHeadShake.usdz`：先向左停留、经过正中、向右停留，再回到中性；耳叶和尾叶有轻微跟随。
