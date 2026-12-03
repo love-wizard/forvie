@@ -1,5 +1,11 @@
 # Forest Spirit locomotion experiment
 
+## Hind-sole skin-weight diagnostic (2026-12-04)
+
+`script/repair-pet-hind-sole-weights.py` found 141 strongly hind-paw-bound sole vertices in the current split-face mother with 18.443 total weight erroneously assigned to front-leg bones. A local candidate transfers those influences to the corresponding hind-paw bone. The rest positions, neutral evaluated surface, and all other vertices under a 35° foreleg bend remain unchanged within 0.000001 m; the largest changed-sole displacement is 0.080151 m. The automated test checks these facts and repeatability, **not visual quality**.
+
+The fixed-camera bent-pose closeups [before](review-hind-sole-fix/source-bent-sole.png) and [after](review-hind-sole-fix/fixed-bent-sole.png) show a new black opening at the toe after the transfer. **Visual reject.** The candidate `.blend` remains local and is not a production mother; the app USDZ is unchanged. Rework the local sole topology or weight gradient and rerender both neutral and bent full-body and closeup views before trying this in a gait or stretch. Do not equate a lower cross-limb-weight count with a better deformation.
+
 ## Directional jump v9 visual gate (2026-12-01)
 
 `build_directional_jump.py` accepts the optional `v9-leap` variant. Its editable `jump-directional-v9-leap.blend` and 36-frame side/three-quarter 30 fps reviews are in `review-jump-directional-v9-leap/`. The v9 structure passes 31-joint, floor, stance, IK, and bake checks; the v13 animation-only USDZ passes ARKit validation and matches the isolated v13 main bind matrices. The current production v10 main differs at eight bind matrices. V9 was manually authored; **UniMate did not generate it**.
