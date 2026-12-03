@@ -12,6 +12,7 @@ arguments = sys.argv[sys.argv.index("--") + 1:]
 source, target = map(Path, arguments[:2])
 bold_smile = "--bold-smile" in arguments[2:]
 balanced_smile = "--balanced-smile" in arguments[2:]
+surface_facing_smile = "--surface-facing-smile" in arguments[2:]
 assert not (bold_smile and balanced_smile)
 bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
 panel = bpy.data.objects["WB_FS_mouth_surface_panel_candidate"]
@@ -47,6 +48,7 @@ for face in mesh.polygons:
     uv = np.array([atlas.data[i].uv[:] for i in loops])
     original = np.array([old_uv.data[i].uv[:] for i in loops])
     xyz = np.array([mesh.vertices[i].co[:] for i in face.vertices])
+    normals = np.array([mesh.vertices[i].normal[:] for i in face.vertices])
     low = np.maximum(np.floor(uv.min(axis=0) * size).astype(int), 0)
     high = np.minimum(np.ceil(uv.max(axis=0) * size).astype(int), size - 1)
     px, py = np.meshgrid(np.arange(low[0], high[0] + 1), np.arange(low[1], high[1] + 1))
@@ -86,6 +88,13 @@ for face in mesh.polygons:
     mask *= (1 - clamp(u * u, .65, 1.1)) * clamp(position[:, 0], .345, .375)
     if balanced_smile:
         mask *= 1 - clamp(position[:, 0], .395, .405)
+    if surface_facing_smile:
+        # The side-facing cheek must not become a dark patch at profile yaw.
+        interpolated_normals = weights @ normals
+        interpolated_normals /= np.maximum(
+            np.linalg.norm(interpolated_normals, axis=1)[:, None], 1e-8
+        )
+        mask *= clamp(interpolated_normals[:, 0], .62, .88)
     smile[y, x] = skin * (1 - mask[:, None]) + np.array([.115, .062, .047, 1]) * mask[:, None]
 
 # Expand edge pixels into the 15 px island margin for filtered texture sampling.
@@ -136,7 +145,10 @@ target.with_suffix(".json").write_text(json.dumps({
     "neutral_texture": neutral_image.filepath_raw,
     "smile_texture": smile_image.filepath_raw,
     "panel_faces": len(mesh.polygons),
-    "smile_profile": "bold_review" if bold_smile else "balanced_review" if balanced_smile else "original",
+    "smile_profile": "surface_facing_bold_review" if surface_facing_smile and bold_smile else
+                     "surface_facing_review" if surface_facing_smile else
+                     "bold_review" if bold_smile else
+                     "balanced_review" if balanced_smile else "original",
 }, indent=2) + "\n")
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(target.resolve()))

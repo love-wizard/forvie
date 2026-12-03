@@ -120,11 +120,13 @@ def test_review_smile_profiles_preserve_neutral_texture(tmp_path):
         pytest.skip("Blender CLI is unavailable")
     source = CASE / "mouth-panel-smile-v1.blend"
     outputs = {}
-    for name, flag in (("original", None), ("bold", "--bold-smile"),
-                       ("balanced", "--balanced-smile")):
+    for name, flags in (("original", ()), ("bold", ("--bold-smile",)),
+                        ("balanced", ("--balanced-smile",)),
+                        ("surface_facing", ("--surface-facing-smile",)),
+                        ("surface_facing_bold", ("--bold-smile", "--surface-facing-smile"))):
         target = tmp_path / name / "smile.blend"
         target.parent.mkdir()
-        blender("bake_mouth_smile_probe.py", source, target, *([flag] if flag else []))
+        blender("bake_mouth_smile_probe.py", source, target, *flags)
         outputs[name] = target.parent
         report = json.loads(target.with_suffix(".json").read_text())
         assert report["smile_profile"] == ("original" if name == "original" else name + "_review")
@@ -133,6 +135,11 @@ def test_review_smile_profiles_preserve_neutral_texture(tmp_path):
     smile_name = "mouth-panel-smile-atlas-v2.png"
     baseline_neutral = rgb(outputs["original"] / neutral_name)
     baseline_smile = rgb(outputs["original"] / smile_name)
-    for name in ("bold", "balanced"):
+    for name in ("bold", "balanced", "surface_facing", "surface_facing_bold"):
         assert np.array_equal(rgb(outputs[name] / neutral_name), baseline_neutral)
         assert not np.array_equal(rgb(outputs[name] / smile_name), baseline_smile)
+    bold_darkening = np.maximum(0, baseline_neutral - rgb(outputs["bold"] / smile_name)).sum()
+    facing_darkening = np.maximum(
+        0, baseline_neutral - rgb(outputs["surface_facing_bold"] / smile_name)
+    ).sum()
+    assert .3 * bold_darkening < facing_darkening < .65 * bold_darkening
