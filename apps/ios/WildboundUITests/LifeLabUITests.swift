@@ -123,7 +123,7 @@ final class LifeLabUITests: XCTestCase {
         add(restored)
     }
 
-    func testMouthPanelSmileRemainsReadableWhenTurned() {
+    func testMouthPanelSmileTurnedVisualReviewCapturesFrames() {
         let app = XCUIApplication()
         app.launchArguments += ["-forestSpiritMouthPanelPreview", "-disableAmbientPetMotion"]
         app.launch()
