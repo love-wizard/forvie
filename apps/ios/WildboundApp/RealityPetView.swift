@@ -110,6 +110,7 @@ enum PetPreviewMotion: String, CaseIterable {
     case walkLoop = "WalkLoop_v6_baked"
     case raisePawV3 = "RaisePawV3"
     case backPatV3 = "BackPatV3"
+    case sleepy = "Sleepy"
 
     var title: String {
         switch self {
@@ -120,10 +121,13 @@ enum PetPreviewMotion: String, CaseIterable {
         case .walkLoop: return "走路试稿"
         case .raisePawV3: return "抬爪试稿"
         case .backPatV3: return "背部轻拍试稿"
+        case .sleepy: return "困倦试稿"
         }
     }
 
-    var resourceName: String { "ForestSpirit" + rawValue }
+    var resourceName: String {
+        self == .sleepy ? "ForestSpiritSleepyPreview" : "ForestSpirit" + rawValue
+    }
 }
 #endif
 
@@ -909,6 +913,8 @@ final class RealityPetController: NSObject {
             ? jointRotation(endingIn: "head") : nil
         let initialLookAroundHead = motion == .headShake
             ? jointRotation(endingIn: "head") : nil
+        let initialSleepyHead = motion == .sleepy
+            ? jointRotation(endingIn: "head") : nil
         let previewClip = motion == .walkLoop ? clip.repeat() : clip
         reactionPlayback = animationOwner.playAnimation(
             previewClip, transitionDuration: 0.25, startsPaused: false
@@ -931,6 +937,35 @@ final class RealityPetController: NSObject {
                 self.view?.accessibilityValue = eyesClosed && self.isOpenFace
                     ? "Previewed BackPatV3, eyes closed and recovered"
                     : "Previewed BackPatV3, eye recovery unverified"
+            }
+        }
+        if motion == .sleepy {
+            var sawClosedEyes = false
+            var sawHeadDroop = false
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { [weak self] in
+                guard let self, self.reactionID == currentReaction,
+                      let closed = self.closedFaceTexture else { return }
+                self.setFaceTexture(closed, isOpen: false)
+                sawClosedEyes = !self.isOpenFace
+            }
+            for sampleTime in [0.90, 1.10, 1.30] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + sampleTime) { [weak self] in
+                    guard let self, self.reactionID == currentReaction,
+                          let initialSleepyHead,
+                          let current = self.jointRotation(endingIn: "head") else { return }
+                    sawHeadDroop = sawHeadDroop ||
+                        self.jointChangeDegrees(from: initialSleepyHead, to: current) > 8
+                    if sawClosedEyes && sawHeadDroop {
+                        self.view?.accessibilityValue = "Previewing Sleepy, eyes closed, head moved"
+                    }
+                }
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.55) { [weak self] in
+                guard let self, self.reactionID == currentReaction else { return }
+                self.restoreOpenFace()
+                self.view?.accessibilityValue = sawClosedEyes && sawHeadDroop && self.isOpenFace
+                    ? "Previewed Sleepy, eyes closed and recovered"
+                    : "Previewed Sleepy, recovery unverified"
             }
         }
         if motion == .curiousLook {
@@ -972,7 +1007,7 @@ final class RealityPetController: NSObject {
             guard let self, self.reactionID == currentReaction else { return }
             self.stopReaction()
             self.playIdleIfAllowed()
-            if motion != .backPatV3 { self.updateReadyStatus() }
+            if motion != .backPatV3 && motion != .sleepy { self.updateReadyStatus() }
             self.scheduleAmbientMotion(after: AmbientPetMotion.betweenMotions)
         }
     }

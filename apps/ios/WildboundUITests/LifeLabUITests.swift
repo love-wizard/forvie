@@ -671,6 +671,45 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
     }
 
+    func testSleepyPreviewClosesEyesDroopsHeadAndRecovers() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritSleepyPreview", "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let preview = app.buttons["previewForestSpiritSleepy"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Sleepy neutral phone view"
+        before.lifetime = .keepAlways
+        add(before)
+        for _ in 0..<6 {
+            preview.tap()
+            if (pet.value as? String ?? "").hasPrefix("Previewing Sleepy") { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        expectation(for: NSPredicate(format: "value == %@",
+                                      "Previewing Sleepy, eyes closed, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Sleepy closed eyes and lowered head phone view"
+        held.lifetime = .keepAlways
+        add(held)
+        expectation(for: NSPredicate(format: "value == %@",
+                                      "Previewed Sleepy, eyes closed and recovered"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Sleepy recovered phone view"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     func testEarFlickPreviewKeepsFaceStable() {
         let app = XCUIApplication()
         app.launch()

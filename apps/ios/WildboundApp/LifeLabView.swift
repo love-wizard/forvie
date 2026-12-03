@@ -72,11 +72,17 @@ struct LifeLabView: View {
                         .position(x: geometry.size.width / 2, y: 225)
                         .zIndex(2)
                 }
+                if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepyPreview") {
+                    Button("困倦试稿") { creature.playPreview(.sleepy) }
+                        .accessibilityIdentifier("previewForestSpiritSleepy")
+                        .position(x: geometry.size.width / 2, y: 225)
+                        .zIndex(2)
+                }
                 HStack(spacing: 10) {
                     Text("动作预览")
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(Color.white.opacity(0.7))
-                    ForEach(PetPreviewMotion.allCases, id: \.self) { motion in
+                    ForEach(PetPreviewMotion.allCases.filter { $0 != .sleepy }, id: \.self) { motion in
                         Button(motion.title) { creature.playPreview(motion) }
                             .font(.system(size: 12, weight: .semibold))
                             .padding(.horizontal, 11)

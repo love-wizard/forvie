@@ -1,0 +1,22 @@
+{
+  "result": [
+    "FINISHED"
+  ],
+  "bytes": 40311,
+  "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+  "bones": 31,
+  "shape_keys": [
+    "Basis",
+    "Breathe"
+  ],
+  "png_textures": [],
+  "payload_bytes": 40145,
+  "clip": "WB_FS_v1.0_Sleepy",
+  "animation_only": true,
+  "binding_proxy": true,
+  "frame_range": [
+    1,
+    91
+  ],
+  "status": "realitykit_import_probe_only"
+}

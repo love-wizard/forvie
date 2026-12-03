@@ -1,0 +1,76 @@
+{
+  "compiled": "art/forest01/candidates/expression-sleepy-v1/forest-spirit-sleepy-split-face-v1.blend",
+  "reference": "art/forest01/candidates/locomotion-v1/forest-spirit-listen-recipe-v3.blend",
+  "clips": {
+    "WB_FS_v1.0_PetLean": {
+      "frames_compared": 91,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_Nod": {
+      "frames_compared": 61,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_HeadShake": {
+      "frames_compared": 61,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_TailWag": {
+      "frames_compared": 61,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_CuriousLook": {
+      "frames_compared": 61,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_LookBackLeft": {
+      "frames_compared": 73,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_LookBackRight": {
+      "frames_compared": 73,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_EarFlick": {
+      "frames_compared": 61,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_LiftIn": {
+      "frames_compared": 31,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_LiftOut": {
+      "frames_compared": 31,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    },
+    "WB_FS_v1.0_Listen": {
+      "frames_compared": 61,
+      "max_rotation_difference_degrees": 0.0,
+      "worst_frame": null,
+      "worst_bone": null
+    }
+  },
+  "new_clips_without_reference": [
+    "WB_FS_v1.0_Sleepy"
+  ],
+  "status": "parity_pass_existing_actions_only"
+}

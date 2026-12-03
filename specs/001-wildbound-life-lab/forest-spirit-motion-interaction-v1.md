@@ -1,5 +1,9 @@
 # 森灵动作、表情与触摸交互执行表
 
+## 2026-12-03 D06「困倦」候选与远程回归
+
+在正式 v10 分材质骨架上新增 91 帧 `Sleepy` 头颈低垂、耳尾轻收动作，复用已接入的闭眼贴图。新动作四脚漂移和回位误差均为零、头骨峰值约 13.34°，旧 11 个动作逐帧旋转差为零；独立 USDZ 通过 ARKit 和正式主模型 31 骨绑定审计。Debug 手机预览的定向 UI 测试 **1/1 通过**，亲自检查[手机前/保持/恢复图](../../art/forest01/candidates/expression-sleepy-v1/README.md)和正常速度录像：闭眼及恢复可见，头部下垂偏轻，容易与已有「舒服」混淆。加强至约 20° 的 v2 在 Blender 正侧峰值出现耳根和颈部黑色三角缝，视觉否决。**v1 仅为 Debug 候选，未接入正式交互，D06「困倦」未完成；D07 休息姿态也未完成。** 需修正强姿态蒙皮并做差异化半眯眼/耳朵语言，之后再做真机验收。前次提交 `ad2187c` 的远程 iOS、Backend 与 Godot CI 最终均通过。本次完整回归：Python **302/302**、集成 **84/84**、全新 DerivedData 的 iOS **179/179**；Release 模拟器构建通过且不含候选预览资源。
+
 ## 2026-12-03 D06 微笑手机转身与口线加粗复核
 
 原 `MouthPanelPreview` 的调试微笑通过手机正面切换与触摸中断测试，但新增转身实拍显示三分之四口线偏轻，继续转向侧面后不易辨认。[手机三帧](../../art/forest01/candidates/expression-mouth-v1/review-panel-smile-usd-v1/simulator-rotation-strong/manifest.json)已亲自检查，定向 UI 用例通过。另用可复现的 [bold/balanced 参数试稿](../../art/forest01/candidates/expression-mouth-v1/review-panel-smile-balanced-v1/README.md)检查正侧近景和手机画幅：中性贴图不变，正面笑意增强，但侧面鼻口前缘留下深色贴片。**两种加粗稿均视觉否决**，原微笑仍只是 Debug 候选；正式 `ForestSpirit.usdz` 未更换，D06「开心」未通过。下一版需调整口角与脸颊/眼睑的整体表情，再作动态手机验收。
