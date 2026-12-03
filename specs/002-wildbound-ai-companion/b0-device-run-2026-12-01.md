@@ -41,3 +41,9 @@
 ### Release 试玩包外观核验
 
 `57e7673` 将 `./script/build-playtest.sh` 改为 Release 配置，输出 `Release-iphoneos/WildboundApp.app`，不再把 `#if DEBUG` 的美术预览按钮交给试玩用户。签名设备包保留于本机忽略目录 `artifacts/playtest/57e7673/WildboundApp.app`；`manifest.txt` 记录 Team、bundle ID、SHA-256 和构建配置，复制后的 `codesign --verify --deep --strict` 通过，健康导入仍关闭，签名不含 HealthKit、App Group 或 Apple 登录 entitlement。独立 iPhone 17、iOS 26.5 模拟器安装并启动同配置 Release 包，`artifacts/playtest/57e7673/home.png` 显示宠物、日记和设置入口，主屏无美术调试按钮。新脚本回归测试 **1/1**、Python 集成 **84/84**、本机标准 `./script/test.sh` **177/177** 通过，结果包 `Test-Wildbound-2026.12.03_09-51-18-+0800.xcresult`。此截图与模拟器测试不替代语音、触摸或真机性能验收；iPhone 14 Pro Max 仍为 `unavailable`，设备包未安装。
+
+### `051a006` Release 模拟器续验
+
+从远程 `main` 的 `051a0062c56e51a96a5684aff975ed2a8f15c6b4` 重建受限 Release 设备包，保留在忽略目录 `artifacts/playtest/051a006/WildboundApp.app`。可执行文件 SHA-256 为 `f596904ff74cd2b33bdee1313c4d325c6d83b50fc9c4a83026df05ae8c9eff89`；复制后严格验签通过，健康导入关闭，签名仍只有试玩用 Team、bundle ID 与开发调试授权。用户确认手机暂未连接，先继续模拟器验证。
+
+同源码的 Release 模拟器包在独立 iPhone 17 / iOS 26.5 模拟器成功安装启动，`artifacts/playtest/051a006/home.png` 显示宠物、日记、设置入口且没有美术调试按钮。Release 配置 XCTest（仅测试构建开启 Swift 可测试性）覆盖手动冒险与语音播放/停止按钮、随行取消、访问历史开关、记忆编辑及摸头反应。首批四项中 **3/4** 通过；记忆编辑项读到前一项已保存的同一故事，因为 Release 构建不会启用调试版的测试数据目录。卸载测试 App 清空数据后，记忆编辑单项 **1/1** 通过；摸头反应单项 **1/1** 通过。结果包分别为 `Test-Wildbound-2026.12.03_11-19-32-+0800.xcresult`、`Test-Wildbound-2026.12.03_11-23-59-+0800.xcresult`、`Test-Wildbound-2026.12.03_11-25-08-+0800.xcresult`。这些用例只证明模拟器上的 UI 行为，不证明扬声器听感、实机后台中断、户外误触或电量。

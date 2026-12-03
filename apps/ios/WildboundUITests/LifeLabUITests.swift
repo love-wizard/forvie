@@ -1288,26 +1288,32 @@ final class LifeLabUITests: XCTestCase {
         // Reopen Settings to tap a fresh switch frame rather than the old row.
         app.buttons["Done"].tap()
         app.buttons["Settings"].tap()
-        let enabledSwitch = app.switches["visitHistoryToggle"]
-        XCTAssertTrue(enabledSwitch.waitForExistence(timeout: 5))
-        XCTAssertEqual(enabledSwitch.value as? String, "1")
-        let enabledControl = enabledSwitch.descendants(matching: .switch)
-            .element(boundBy: 0)
-        XCTAssertTrue(enabledControl.exists)
-        // A reopened Form may leave the control beneath the home indicator.
-        // Bring the actual switch into the central tappable area first.
-        for _ in 0..<3 {
-            let midY = enabledControl.frame.midY
-            if (180...680).contains(midY), enabledControl.isHittable { break }
-            if midY > 680 { app.swipeUp() } else { app.swipeDown() }
-        }
-        XCTAssertTrue((180...680).contains(enabledControl.frame.midY),
-                      "History switch frame: \(enabledControl.frame)")
-        enabledControl.tap()
         let disabled = NSPredicate(format: "value == %@", "0")
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
-            predicate: disabled, object: enabledSwitch
-        )], timeout: 5), .completed)
+        // The export row changes the Form layout. Reopen Settings and
+        // reacquire the nested switch if a tap leaves the value unchanged.
+        for attempt in 0..<3 {
+            let currentSwitch = app.switches["visitHistoryToggle"]
+            XCTAssertTrue(currentSwitch.waitForExistence(timeout: 5))
+            if currentSwitch.value as? String == "0" { break }
+            let control = currentSwitch.descendants(matching: .switch)
+                .element(boundBy: 0)
+            XCTAssertTrue(control.exists)
+            for _ in 0..<3 {
+                let midY = control.frame.midY
+                if (180...680).contains(midY), control.isHittable { break }
+                if midY > 680 { app.swipeUp() } else { app.swipeDown() }
+            }
+            if control.isHittable { control.tap() }
+            if XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+                predicate: disabled, object: currentSwitch
+            )], timeout: 3) == .completed { break }
+            if attempt < 2 {
+                app.buttons["Done"].tap()
+                app.buttons["Settings"].tap()
+            }
+        }
+        XCTAssertEqual(app.switches["visitHistoryToggle"].value as? String,
+                       "0", app.debugDescription)
         app.swipeUp()
         let export = app.descendants(matching: .any)["exportPilotSummary"]
         let hidden = NSPredicate(format: "exists == false")
