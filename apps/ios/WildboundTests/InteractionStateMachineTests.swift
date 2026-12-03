@@ -195,7 +195,7 @@ final class InteractionStateMachineTests: XCTestCase {
     func testPreviewMotionResourcesAreBundledWithTheApp() {
         XCTAssertEqual(Set(PetPreviewMotion.allCases.map(\.rawValue)),
                        Set(["CuriousLook", "EarFlick", "Listen", "WalkLoop_v6_baked",
-                            "RaisePawV3", "BackPatV3", "HeadShake", "Sleepy"]))
+                            "RaisePawV3", "BackPatV3", "HeadShake", "Sleepy", "GreetBow"]))
         for motion in PetPreviewMotion.allCases {
             XCTAssertNotNil(Bundle.main.url(forResource: motion.resourceName,
                                             withExtension: "usdz"), motion.resourceName)

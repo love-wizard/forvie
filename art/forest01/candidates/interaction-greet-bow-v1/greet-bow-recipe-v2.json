@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "description": "Forest Spirit greeting bow v2: lower neck bend to protect chest, stronger head pitch to retain readable bow.",
+  "channels": {
+    "neck_pitch": [
+      [
+        "neck",
+        "y",
+        1
+      ]
+    ],
+    "head_pitch": [
+      [
+        "head",
+        "y",
+        1
+      ]
+    ],
+    "left_ear_soften": [
+      [
+        "ear_l_base",
+        "x",
+        1
+      ],
+      [
+        "ear_l_tip",
+        "x",
+        -0.35
+      ]
+    ],
+    "right_ear_soften": [
+      [
+        "ear_r_base",
+        "x",
+        -1
+      ],
+      [
+        "ear_r_tip",
+        "x",
+        0.35
+      ]
+    ],
+    "tail_sway": [
+      [
+        "tail_1",
+        "z",
+        1
+      ],
+      [
+        "tail_2",
+        "z",
+        0.8
+      ],
+      [
+        "tail_3",
+        "z",
+        0.6
+      ],
+      [
+        "tail_4",
+        "z",
+        0.4
+      ]
+    ]
+  },
+  "clips": [
+    {
+      "name": "GreetBow",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.06,
+      "review_frames": [
+        1,
+        10,
+        23,
+        35,
+        47,
+        60,
+        76
+      ],
+      "fields": [
+        "neck_pitch",
+        "head_pitch",
+        "left_ear_soften",
+        "right_ear_soften",
+        "tail_sway"
+      ],
+      "keys": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          -2,
+          -3,
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          6,
+          32,
+          4,
+          4,
+          6
+        ],
+        [
+          35,
+          6,
+          32,
+          4,
+          4,
+          -6
+        ],
+        [
+          47,
+          6,
+          32,
+          4,
+          4,
+          5
+        ],
+        [
+          60,
+          2,
+          11,
+          2,
+          2,
+          2
+        ],
+        [
+          76,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

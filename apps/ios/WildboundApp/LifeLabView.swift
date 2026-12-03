@@ -78,6 +78,12 @@ struct LifeLabView: View {
                         .position(x: geometry.size.width / 2, y: 225)
                         .zIndex(2)
                 }
+                if ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowPreview") {
+                    Button("示好鞠躬试稿") { creature.playPreview(.greetBow) }
+                        .accessibilityIdentifier("previewForestSpiritGreetBow")
+                        .position(x: geometry.size.width / 2, y: 225)
+                        .zIndex(2)
+                }
                 if ProcessInfo.processInfo.arguments.contains("-forestSpiritPawTouchProbe") {
                     Button("爪尖坐标") { creature.reportPawTouchAnchor() }
                         .accessibilityIdentifier("previewPawTouchAnchor")
@@ -88,7 +94,9 @@ struct LifeLabView: View {
                     Text("动作预览")
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(Color.white.opacity(0.7))
-                    ForEach(PetPreviewMotion.allCases.filter { $0 != .sleepy }, id: \.self) { motion in
+                    ForEach(PetPreviewMotion.allCases.filter {
+                        $0 != .sleepy && $0 != .greetBow
+                    }, id: \.self) { motion in
                         Button(motion.title) { creature.playPreview(motion) }
                             .font(.system(size: 12, weight: .semibold))
                             .padding(.horizontal, 11)

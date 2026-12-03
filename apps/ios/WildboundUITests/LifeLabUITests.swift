@@ -240,6 +240,38 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
     }
 
+    func testGreetBowPreviewClosesEyesAndRecovers() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritGreetBowPreview", "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Greet bow preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let button = app.buttons["previewForestSpiritGreetBow"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        let neutral = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        neutral.name = "Forest Spirit greeting bow neutral"
+        neutral.lifetime = .keepAlways
+        add(neutral)
+        button.tap()
+        expectation(for: NSPredicate(format: "value == %@", "Previewing GreetBow, eyes closed, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Forest Spirit greeting bow held"
+        held.lifetime = .keepAlways
+        add(held)
+        expectation(for: NSPredicate(format: "value == %@", "Previewed GreetBow, eyes recovered, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Forest Spirit greeting bow recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     func testShippedSplitFaceCanBeComparedWithOriginalV10() {
         let baseline = XCUIApplication()
         baseline.launchArguments.append("-forestSpiritV10ReferencePreview")

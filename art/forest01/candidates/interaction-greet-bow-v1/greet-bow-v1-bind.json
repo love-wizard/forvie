@@ -1,0 +1,37 @@
+{
+  "main": "apps/ios/WildboundApp/Assets/ForestSpirit.usdz",
+  "action": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v1.usdz",
+  "joint_count": 31,
+  "same_joint_order": true,
+  "max_bind_element_delta": 0.0,
+  "max_rest_element_delta": 0.046916812658309937,
+  "changed_bind_joints": [],
+  "changed_rest_joints": [
+    {
+      "joint": "root/pelvis/spine/chest/leaf_shoulder",
+      "delta": 0.002978414297103882
+    },
+    {
+      "joint": "root/pelvis/spine/leaf_back",
+      "delta": 0.006287962198257446
+    },
+    {
+      "joint": "root/pelvis/tail_1",
+      "delta": 0.026759058237075806
+    },
+    {
+      "joint": "root/pelvis/tail_1/tail_2",
+      "delta": 0.04263995587825775
+    },
+    {
+      "joint": "root/pelvis/tail_1/tail_2/tail_3",
+      "delta": 0.046916812658309937
+    },
+    {
+      "joint": "root/pelvis/tail_1/tail_2/tail_3/tail_4",
+      "delta": 0.03989776037633419
+    }
+  ],
+  "binding_compatible": true,
+  "runtime_playback_verified": false
+}

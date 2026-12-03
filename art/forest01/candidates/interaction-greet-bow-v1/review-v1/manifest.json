@@ -1,0 +1,135 @@
+{
+  "source": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v1.blend",
+  "profile": "art/forest01/motion-profile-v1.json",
+  "recipe": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-recipe-v1.json",
+  "images": [
+    {
+      "clip": "GreetBow",
+      "view": "side",
+      "frame": 1,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/side/GreetBow/frame-001.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "side",
+      "frame": 10,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/side/GreetBow/frame-010.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "side",
+      "frame": 23,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/side/GreetBow/frame-023.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "side",
+      "frame": 35,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/side/GreetBow/frame-035.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "side",
+      "frame": 47,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/side/GreetBow/frame-047.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "side",
+      "frame": 60,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/side/GreetBow/frame-060.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "side",
+      "frame": 76,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/side/GreetBow/frame-076.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "front",
+      "frame": 1,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/front/GreetBow/frame-001.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "front",
+      "frame": 10,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/front/GreetBow/frame-010.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "front",
+      "frame": 23,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/front/GreetBow/frame-023.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "front",
+      "frame": 35,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/front/GreetBow/frame-035.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "front",
+      "frame": 47,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/front/GreetBow/frame-047.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "front",
+      "frame": 60,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/front/GreetBow/frame-060.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "front",
+      "frame": 76,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/front/GreetBow/frame-076.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "threequarter",
+      "frame": 1,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/threequarter/GreetBow/frame-001.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "threequarter",
+      "frame": 10,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/threequarter/GreetBow/frame-010.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "threequarter",
+      "frame": 23,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/threequarter/GreetBow/frame-023.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "threequarter",
+      "frame": 35,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/threequarter/GreetBow/frame-035.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "threequarter",
+      "frame": 47,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/threequarter/GreetBow/frame-047.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "threequarter",
+      "frame": 60,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/threequarter/GreetBow/frame-060.png"
+    },
+    {
+      "clip": "GreetBow",
+      "view": "threequarter",
+      "frame": 76,
+      "path": "art/forest01/candidates/interaction-greet-bow-v1/review-v1/threequarter/GreetBow/frame-076.png"
+    }
+  ],
+  "lighting": "standard",
+  "status": "visual_review_required"
+}

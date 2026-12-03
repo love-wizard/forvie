@@ -122,6 +122,7 @@ enum PetPreviewMotion: String, CaseIterable {
     case raisePawV3 = "RaisePawV3"
     case backPatV3 = "BackPatV3"
     case sleepy = "Sleepy"
+    case greetBow = "GreetBow"
 
     var title: String {
         switch self {
@@ -133,11 +134,13 @@ enum PetPreviewMotion: String, CaseIterable {
         case .raisePawV3: return "抬爪试稿"
         case .backPatV3: return "背部轻拍试稿"
         case .sleepy: return "困倦试稿"
+        case .greetBow: return "示好鞠躬试稿"
         }
     }
 
     var resourceName: String {
-        self == .sleepy ? "ForestSpiritSleepyPreview" : "ForestSpirit" + rawValue
+        (self == .sleepy || self == .greetBow)
+            ? "ForestSpirit" + rawValue + "Preview" : "ForestSpirit" + rawValue
     }
 }
 #endif
@@ -898,6 +901,8 @@ final class RealityPetController: NSObject {
     #if DEBUG
     private func loadPreviewMotions() {
         for motion in PetPreviewMotion.allCases {
+            if motion == .greetBow && !ProcessInfo.processInfo.arguments.contains(
+                "-forestSpiritGreetBowPreview") { continue }
             guard let url = Bundle.main.url(forResource: motion.resourceName,
                                             withExtension: "usdz") else {
                 print("Forest Spirit preview \(motion.rawValue) file is missing")
@@ -921,6 +926,10 @@ final class RealityPetController: NSObject {
                         "-forestSpiritPawTouchProbe") {
                         self.view?.accessibilityValue = "Paw touch preview ready"
                     }
+                    if motion == .greetBow && ProcessInfo.processInfo.arguments.contains(
+                        "-forestSpiritGreetBowPreview") {
+                        self.updateReadyStatus()
+                    }
                 })
             previewLoadRequests.append(request)
         }
@@ -942,6 +951,8 @@ final class RealityPetController: NSObject {
         let initialCuriousHead = motion == .curiousLook
             ? jointRotation(endingIn: "head") : nil
         let initialLookAroundHead = motion == .headShake
+            ? jointRotation(endingIn: "head") : nil
+        let initialGreetHead = motion == .greetBow
             ? jointRotation(endingIn: "head") : nil
         let initialSleepyHead = motion == .sleepy
             ? jointRotation(endingIn: "head") : nil
@@ -998,6 +1009,36 @@ final class RealityPetController: NSObject {
                     : "Previewed Sleepy, recovery unverified"
             }
         }
+        if motion == .greetBow {
+            var headMoved = false
+            for sampleTime in [0.65, 0.85, 1.05, 1.25, 1.45] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + sampleTime) { [weak self] in
+                    guard let self, self.reactionID == currentReaction,
+                          let initialGreetHead,
+                          let current = self.jointRotation(endingIn: "head") else { return }
+                    headMoved = headMoved ||
+                        self.jointChangeDegrees(from: initialGreetHead, to: current) > 15
+                    if headMoved && !self.isOpenFace {
+                        self.view?.accessibilityValue = "Previewing GreetBow, eyes closed, head moved"
+                    }
+                }
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { [weak self] in
+                guard let self, self.reactionID == currentReaction,
+                      let closed = self.closedFaceTexture else { return }
+                self.setFaceTexture(closed, isOpen: false)
+                self.view?.accessibilityValue = headMoved
+                    ? "Previewing GreetBow, eyes closed, head moved"
+                    : "Previewing GreetBow, eyes closed"
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { [weak self] in
+                guard let self, self.reactionID == currentReaction else { return }
+                self.restoreOpenFace()
+                self.view?.accessibilityValue = self.isOpenFace && headMoved
+                    ? "Previewed GreetBow, eyes recovered, head moved"
+                    : "Previewed GreetBow, visual recovery unverified"
+            }
+        }
         if motion == .curiousLook {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) { [weak self] in
                 guard let self, self.reactionID == currentReaction,
@@ -1037,7 +1078,9 @@ final class RealityPetController: NSObject {
             guard let self, self.reactionID == currentReaction else { return }
             self.stopReaction()
             self.playIdleIfAllowed()
-            if motion != .backPatV3 && motion != .sleepy { self.updateReadyStatus() }
+            if motion != .backPatV3 && motion != .sleepy && motion != .greetBow {
+                self.updateReadyStatus()
+            }
             self.scheduleAmbientMotion(after: AmbientPetMotion.betweenMotions)
         }
     }
@@ -1106,7 +1149,10 @@ final class RealityPetController: NSObject {
               reactionPlayback == nil else { return }
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
-        view?.accessibilityValue = arguments.contains("-forestSpiritFaceClosedPreview")
+        view?.accessibilityValue = arguments.contains("-forestSpiritGreetBowPreview") &&
+            previewAnimations[.greetBow] != nil
+            ? "Greet bow preview ready"
+            : arguments.contains("-forestSpiritFaceClosedPreview")
             ? "Animated, closed face reactions ready"
             : arguments.contains("-forestSpiritBlinkPreview")
                 ? (closedFaceTexture == nil ? "Animated, blink preview loading"

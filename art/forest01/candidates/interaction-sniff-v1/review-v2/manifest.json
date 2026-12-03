@@ -1,0 +1,153 @@
+{
+  "source": "art/forest01/candidates/interaction-sniff-v1/sniff-v2.blend",
+  "profile": "art/forest01/motion-profile-v1.json",
+  "recipe": "art/forest01/candidates/interaction-sniff-v1/sniff-recipe-v1.json",
+  "images": [
+    {
+      "clip": "Sniff",
+      "view": "front",
+      "frame": 1,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/front/Sniff/frame-001.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "front",
+      "frame": 12,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/front/Sniff/frame-012.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "front",
+      "frame": 24,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/front/Sniff/frame-024.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "front",
+      "frame": 34,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/front/Sniff/frame-034.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "front",
+      "frame": 43,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/front/Sniff/frame-043.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "front",
+      "frame": 55,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/front/Sniff/frame-055.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "front",
+      "frame": 67,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/front/Sniff/frame-067.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "front",
+      "frame": 82,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/front/Sniff/frame-082.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "side",
+      "frame": 1,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/side/Sniff/frame-001.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "side",
+      "frame": 12,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/side/Sniff/frame-012.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "side",
+      "frame": 24,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/side/Sniff/frame-024.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "side",
+      "frame": 34,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/side/Sniff/frame-034.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "side",
+      "frame": 43,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/side/Sniff/frame-043.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "side",
+      "frame": 55,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/side/Sniff/frame-055.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "side",
+      "frame": 67,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/side/Sniff/frame-067.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "side",
+      "frame": 82,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/side/Sniff/frame-082.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "threequarter",
+      "frame": 1,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/threequarter/Sniff/frame-001.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "threequarter",
+      "frame": 12,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/threequarter/Sniff/frame-012.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "threequarter",
+      "frame": 24,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/threequarter/Sniff/frame-024.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "threequarter",
+      "frame": 34,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/threequarter/Sniff/frame-034.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "threequarter",
+      "frame": 43,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/threequarter/Sniff/frame-043.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "threequarter",
+      "frame": 55,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/threequarter/Sniff/frame-055.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "threequarter",
+      "frame": 67,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/threequarter/Sniff/frame-067.png"
+    },
+    {
+      "clip": "Sniff",
+      "view": "threequarter",
+      "frame": 82,
+      "path": "art/forest01/candidates/interaction-sniff-v1/review-v2/threequarter/Sniff/frame-082.png"
+    }
+  ],
+  "lighting": "standard",
+  "status": "visual_review_required"
+}

@@ -1,0 +1,56 @@
+# Forest Spirit GreetBow review candidate
+
+`greet-bow-recipe-v1.json` authors a 76-frame grounded greeting on the current
+v10 chest-safe mother rig. The pet first raises its attention, bows once,
+holds while the tail sways gently, and returns to neutral. The editable
+`greet-bow-v1.blend` and structural report retain 31 bones, 14,958 triangles,
+planted paws and a zero-error return. The [front](review-v1/front/GreetBow/frame-023.png),
+[side](review-v1/side/GreetBow/frame-023.png) and
+[three-quarter](review-v1/threequarter/GreetBow/frame-023.png) peak renders
+show a readable head bow without an obvious chest or face tear. The subtle
+tail sway does not read clearly in those stills.
+
+The [30 fps three-quarter sequence](greet-bow-v1-threequarter.mp4),
+[normal-speed simulator clip](greet-bow-phone-simulator-v1.mp4) and
+[source-frame contact sheet](greet-bow-phone-sheet-v1.png) are review evidence.
+The front phone view shows a continuous bow, eye closure and recovery. The
+[frame audit](greet-bow-phone-audit-v1.json) records a 0.246 P90 silhouette
+change but cannot approve surface quality. At the apex, thin dark marks appear
+in the chest feather layers, visible in the [held phone frame](simulator-v1/held.png).
+A second recipe with less neck bend (14° to 6°)
+and more head bend (24° to 32°) kept the bow readable but did not remove the
+marks in the [v2 phone peak](simulator-v2-peak.png). Its
+[recipe](greet-bow-recipe-v2.json) is retained as a failed surface
+probe; the Debug app preview uses v1. The chest geometry, layer spacing or
+weights need repair before production acceptance.
+
+The [USDZ](greet-bow-v1.usdz) is kept for RealityKit review. It passes
+`usdchecker --arkit`; the production main and clip have the same 31 ordered
+joints and identical bind matrices. The six reported rest-transform
+differences are recorded separately in `greet-bow-v1-bind.json`.
+
+The App bundles the identical clip as `ForestSpiritGreetBowPreview.usdz` only
+in Debug. The preview pairs the bow with a temporary closed-eye face state and
+restores the approved open-eye neutral. The candidate still needs a clean
+chest at peak, a side phone review, interruption check and physical-device
+acceptance. It is **not** a shipped `GreetBow` interaction or a completed D06
+expression.
+
+Rebuild from the repository root:
+
+```sh
+script/build-pet-motions.sh \
+  art/forest01/candidates/locomotion-v1/forest-spirit-v10-chestfix.blend \
+  art/forest01/motion-profile-v1.json \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-recipe-v1.json \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v1.blend \
+  art/forest01/candidates/interaction-greet-bow-v1/review-v1
+blender --python-exit-code 1 -b --python script/export-pet-action-only.py -- \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v1.blend \
+  WB_FS_v1.0_GreetBow \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v1-raw.usdc
+python3 script/repackage-pet-action-usdz.py \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v1-raw.usdc \
+  art/forest01/candidates/expression-curious-v1/curious-look-v0-shell.usdz \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v1.usdz
+```
