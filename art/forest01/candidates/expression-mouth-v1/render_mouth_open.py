@@ -10,6 +10,17 @@ from mathutils import Vector
 source, output = map(Path, sys.argv[sys.argv.index("--") + 1:][:2])
 output.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
+for flag, object_name in (
+    ("--face-texture", "WB_FS_continuous_face_panel"),
+    ("--mouth-texture", "WB_FS_mouth_surface_panel_candidate"),
+):
+    if flag in sys.argv:
+        image_path = Path(sys.argv[sys.argv.index(flag) + 1]).resolve()
+        material = bpy.data.objects[object_name].data.materials[0]
+        image_nodes = [node for node in material.node_tree.nodes
+                       if node.type == "TEX_IMAGE" and node.image]
+        assert len(image_nodes) == 1, (object_name, len(image_nodes))
+        image_nodes[0].image = bpy.data.images.load(str(image_path), check_existing=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 scene.cycles.samples = 16
@@ -33,9 +44,10 @@ scene.camera = camera
 camera_data.type = "ORTHO"
 camera_data.ortho_scale = 1.8 if phone_frame else 0.27
 center = Vector((0, 0, 0)) if phone_frame else Vector((0.32, -0.066, 0.16))
-body = bpy.data.objects["WB_FS_v1.0_continuous_mobile_probe"]
 key_name = sys.argv[sys.argv.index("--key") + 1] if "--key" in sys.argv else "MouthOpen"
-key = body.data.shape_keys.key_blocks.get(key_name)
+keys = [obj.data.shape_keys.key_blocks[key_name]
+        for obj in bpy.data.objects if obj.type == "MESH" and obj.data.shape_keys
+        and key_name in obj.data.shape_keys.key_blocks and not obj.hide_render]
 neutral_only = "--neutral-only" in sys.argv
 prefix = "mouth" if key_name == "MouthOpen" else key_name.lower()
 views = (("front", (1.4, -0.85, 0.15)), ("side", (0.15, -1.6, 0.15))) if phone_frame else (
@@ -46,7 +58,7 @@ for view, offset in views:
     camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
     states = (("neutral", 0),) if neutral_only else (("neutral", 0), ("half", 0.5), ("open", 1))
     for name, weight in states:
-        if key is not None:
+        for key in keys:
             key.value = weight
         scene.render.filepath = str((output / f"{prefix}-{view}-{name}.png").resolve())
         bpy.ops.render.render(write_still=True)

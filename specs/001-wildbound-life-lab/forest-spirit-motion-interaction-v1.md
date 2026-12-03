@@ -211,6 +211,8 @@ v3 视频抽取的 6×4 接触表显示躯干几乎水平、腾空腿部仍显�
 
 无切口的 `smile-v1.blend` 试验保留原 14,958 三角面和中性脸，增加 `Smile` Shape Key，仅移动 37 个口颊顶点、最大位移约 10.1 mm；`review-smile-v1/` 的正侧中性/半值/全值近景无破面。不过现用母版本身已有上扬嘴角，全值与中性差异很弱，手机尺寸难以读成“开心”。**不计入 D06**；可把它当作未来笑嘴的颊部辅助层，不能单独交付为表情。
 
+2026-12-04 在现用分离脸板与独立嘴板上新增 [`HappyCheek` 可编辑试稿](../../art/forest01/candidates/expression-mouth-v1/review-happy-cheek-v1/README.md)：同一形态键同步驱动身体、脸板和嘴板，共 60 个顶点，最大口颊位移约 9.1 mm；接缝匹配、中立形态和 14,958 面预算均通过。正面近景能看出口角上提，但手机全身画幅仍偏弱；叠加现有闭眼贴图后，正面可读成高兴，侧面口角几乎不可见，且与现有“舒服”闭眼状态差别不足。**D06 开心仍未通过视觉闸门**，此稿不接入 RealityKit 或正式交互。下一轮优先做眼角和可从侧面识别的口角拓扑，再复核组合状态与中断恢复。
+
 表情诊断代码与测试：`tests/test_pet_motion_pipeline.py` 覆盖口型定位/正面射线 UV 及微笑形变与六张复核图；`conda run -n xvideo pytest tests -q` 为 179/179 通过，`tests/integrations -v` 为 47/47 通过。`build-wildbound-pet` 新增 `references/facial-expressions.md`，skill validator 通过。结构测试通过不改变上述视觉拒绝结论。
 
 后续射线审计 `art/forest01/candidates/expression-mouth-v1/audit_face_layers.py` 确认口周同一射线上有多层表面。改按可见最外层删除 46 个面，得到 `mouth-open-v5.blend` 和 `review-v5/`；它仍有中性下巴折线和全开时白色面穿插，15,336 三角面。**v5 同样不通过**。这排除了单纯漏删朝后面的解释；当前脸部需要先做完整的局部层次与拓扑重建。
