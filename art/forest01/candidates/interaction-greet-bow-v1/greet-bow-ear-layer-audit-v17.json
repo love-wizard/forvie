@@ -1,0 +1,646 @@
+{
+  "source": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v17-chest.blend",
+  "view": "front",
+  "frame": 23,
+  "resolution": 900,
+  "camera_scale": 0.5454545,
+  "samples": [
+    {
+      "pixel": [
+        325,
+        170
+      ],
+      "hit": true,
+      "object": "WB_FS_v1.0_continuous_mobile_probe",
+      "face": 491,
+      "vertices": [
+        540,
+        496,
+        493
+      ],
+      "material": "WB mobile nearest-surface material",
+      "uv": [
+        0.531891,
+        0.692522
+      ],
+      "world": [
+        0.325727,
+        -0.154821,
+        0.352969
+      ],
+      "depth_m": 1.654599,
+      "normal_facing_camera": -0.71906,
+      "layers": [
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 491,
+          "vertices": [
+            540,
+            496,
+            493
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.531891,
+            0.692522
+          ],
+          "world": [
+            0.325727,
+            -0.154821,
+            0.352969
+          ],
+          "depth_m": 1.654599,
+          "normal_facing_camera": -0.71906
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7581,
+          "vertices": [
+            537,
+            494,
+            502
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.17509,
+            0.652227
+          ],
+          "world": [
+            0.32154,
+            -0.154444,
+            0.351818
+          ],
+          "depth_m": 1.658958,
+          "normal_facing_camera": 0.76564
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7685,
+          "vertices": [
+            612,
+            575,
+            610
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.595832,
+            0.57628
+          ],
+          "world": [
+            0.219191,
+            -0.145233,
+            0.323672
+          ],
+          "depth_m": 1.765506,
+          "normal_facing_camera": 0.551522
+        }
+      ]
+    },
+    {
+      "pixel": [
+        345,
+        190
+      ],
+      "hit": true,
+      "object": "WB_FS_v1.0_continuous_mobile_probe",
+      "face": 7621,
+      "vertices": [
+        509,
+        540,
+        594
+      ],
+      "material": "WB mobile nearest-surface material",
+      "uv": [
+        0.528459,
+        0.700743
+      ],
+      "world": [
+        0.325953,
+        -0.13476,
+        0.331802
+      ],
+      "depth_m": 1.661708,
+      "normal_facing_camera": -0.740116,
+      "layers": [
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7621,
+          "vertices": [
+            509,
+            540,
+            594
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.528459,
+            0.700743
+          ],
+          "world": [
+            0.325953,
+            -0.13476,
+            0.331802
+          ],
+          "depth_m": 1.661708,
+          "normal_facing_camera": -0.740116
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7622,
+          "vertices": [
+            510,
+            494,
+            537
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.179434,
+            0.6608
+          ],
+          "world": [
+            0.321329,
+            -0.134344,
+            0.33053
+          ],
+          "depth_m": 1.666522,
+          "normal_facing_camera": 0.750935
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 1393,
+          "vertices": [
+            1402,
+            615,
+            1398
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.590996,
+            0.592724
+          ],
+          "world": [
+            0.214465,
+            -0.124726,
+            0.301142
+          ],
+          "depth_m": 1.77777,
+          "normal_facing_camera": 0.611188
+        }
+      ]
+    },
+    {
+      "pixel": [
+        365,
+        190
+      ],
+      "hit": true,
+      "object": "WB_FS_v1.0_continuous_mobile_probe",
+      "face": 7632,
+      "vertices": [
+        513,
+        509,
+        589
+      ],
+      "material": "WB mobile nearest-surface material",
+      "uv": [
+        0.535106,
+        0.708292
+      ],
+      "world": [
+        0.303554,
+        -0.112664,
+        0.325149
+      ],
+      "depth_m": 1.686892,
+      "normal_facing_camera": -0.414583,
+      "layers": [
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7632,
+          "vertices": [
+            513,
+            509,
+            589
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.535106,
+            0.708292
+          ],
+          "world": [
+            0.303554,
+            -0.112664,
+            0.325149
+          ],
+          "depth_m": 1.686892,
+          "normal_facing_camera": -0.414583
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 532,
+          "vertices": [
+            495,
+            510,
+            514
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.172672,
+            0.666943
+          ],
+          "world": [
+            0.3018,
+            -0.112506,
+            0.324667
+          ],
+          "depth_m": 1.688718,
+          "normal_facing_camera": 0.493749
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 539,
+          "vertices": [
+            613,
+            1402,
+            1280
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.578065,
+            0.60166
+          ],
+          "world": [
+            0.238675,
+            -0.106824,
+            0.307307
+          ],
+          "depth_m": 1.754433,
+          "normal_facing_camera": 0.431161
+        }
+      ]
+    },
+    {
+      "pixel": [
+        345,
+        210
+      ],
+      "hit": true,
+      "object": "WB_FS_v1.0_continuous_mobile_probe",
+      "face": 7619,
+      "vertices": [
+        523,
+        542,
+        540
+      ],
+      "material": "WB mobile nearest-surface material",
+      "uv": [
+        0.539408,
+        0.702103
+      ],
+      "world": [
+        0.333787,
+        -0.135465,
+        0.313219
+      ],
+      "depth_m": 1.659031,
+      "normal_facing_camera": -0.861515,
+      "layers": [
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7619,
+          "vertices": [
+            523,
+            542,
+            540
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.539408,
+            0.702103
+          ],
+          "world": [
+            0.333787,
+            -0.135465,
+            0.313219
+          ],
+          "depth_m": 1.659031,
+          "normal_facing_camera": -0.861515
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7629,
+          "vertices": [
+            539,
+            537,
+            541
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.170674,
+            0.664547
+          ],
+          "world": [
+            0.330916,
+            -0.135207,
+            0.31243
+          ],
+          "depth_m": 1.662019,
+          "normal_facing_camera": 0.871054
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 1393,
+          "vertices": [
+            1402,
+            615,
+            1398
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.597683,
+            0.597266
+          ],
+          "world": [
+            0.199358,
+            -0.123367,
+            0.276251
+          ],
+          "depth_m": 1.798974,
+          "normal_facing_camera": 0.611188
+        }
+      ]
+    },
+    {
+      "pixel": [
+        365,
+        210
+      ],
+      "hit": true,
+      "object": "WB_FS_v1.0_continuous_mobile_probe",
+      "face": 7624,
+      "vertices": [
+        515,
+        540,
+        509
+      ],
+      "material": "WB mobile nearest-surface material",
+      "uv": [
+        0.5362,
+        0.707706
+      ],
+      "world": [
+        0.320664,
+        -0.114203,
+        0.309117
+      ],
+      "depth_m": 1.674558,
+      "normal_facing_camera": -0.737997,
+      "layers": [
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7624,
+          "vertices": [
+            515,
+            540,
+            509
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.5362,
+            0.707706
+          ],
+          "world": [
+            0.320664,
+            -0.114203,
+            0.309117
+          ],
+          "depth_m": 1.674558,
+          "normal_facing_camera": -0.737997
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7593,
+          "vertices": [
+            390,
+            516,
+            510
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.168825,
+            0.665833
+          ],
+          "world": [
+            0.318951,
+            -0.114049,
+            0.308646
+          ],
+          "depth_m": 1.676341,
+          "normal_facing_camera": 0.74311
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7603,
+          "vertices": [
+            613,
+            615,
+            1402
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.587148,
+            0.603813
+          ],
+          "world": [
+            0.216809,
+            -0.104857,
+            0.280557
+          ],
+          "depth_m": 1.782673,
+          "normal_facing_camera": 0.462023
+        }
+      ]
+    },
+    {
+      "pixel": [
+        365,
+        230
+      ],
+      "hit": true,
+      "object": "WB_FS_v1.0_continuous_mobile_probe",
+      "face": 7619,
+      "vertices": [
+        523,
+        542,
+        540
+      ],
+      "material": "WB mobile nearest-surface material",
+      "uv": [
+        0.541606,
+        0.711862
+      ],
+      "world": [
+        0.329619,
+        -0.115009,
+        0.290843
+      ],
+      "depth_m": 1.670714,
+      "normal_facing_camera": -0.861515,
+      "layers": [
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7619,
+          "vertices": [
+            523,
+            542,
+            540
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.541606,
+            0.711862
+          ],
+          "world": [
+            0.329619,
+            -0.115009,
+            0.290843
+          ],
+          "depth_m": 1.670714,
+          "normal_facing_camera": -0.861515
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7633,
+          "vertices": [
+            539,
+            390,
+            510
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.170559,
+            0.670659
+          ],
+          "world": [
+            0.327494,
+            -0.114818,
+            0.290259
+          ],
+          "depth_m": 1.672926,
+          "normal_facing_camera": 0.780561
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 1311,
+          "vertices": [
+            1402,
+            1397,
+            1425
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.597846,
+            0.61184
+          ],
+          "world": [
+            0.202467,
+            -0.103566,
+            0.255877
+          ],
+          "depth_m": 1.803081,
+          "normal_facing_camera": 0.717615
+        }
+      ]
+    },
+    {
+      "pixel": [
+        365,
+        250
+      ],
+      "hit": true,
+      "object": "WB_FS_v1.0_continuous_mobile_probe",
+      "face": 446,
+      "vertices": [
+        542,
+        385,
+        384
+      ],
+      "material": "WB mobile nearest-surface material",
+      "uv": [
+        0.089031,
+        0.779736
+      ],
+      "world": [
+        0.331228,
+        -0.115154,
+        0.270549
+      ],
+      "depth_m": 1.674517,
+      "normal_facing_camera": -0.864013,
+      "layers": [
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 446,
+          "vertices": [
+            542,
+            385,
+            384
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.089031,
+            0.779736
+          ],
+          "world": [
+            0.331228,
+            -0.115154,
+            0.270549
+          ],
+          "depth_m": 1.674517,
+          "normal_facing_camera": -0.864013
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 7494,
+          "vertices": [
+            390,
+            383,
+            408
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.756234,
+            0.62773
+          ],
+          "world": [
+            0.328858,
+            -0.114941,
+            0.269898
+          ],
+          "depth_m": 1.676984,
+          "normal_facing_camera": 0.88221
+        },
+        {
+          "object": "WB_FS_v1.0_continuous_mobile_probe",
+          "face": 8481,
+          "vertices": [
+            1425,
+            1397,
+            1465
+          ],
+          "material": "WB mobile nearest-surface material",
+          "uv": [
+            0.608158,
+            0.620744
+          ],
+          "world": [
+            0.196291,
+            -0.10301,
+            0.233442
+          ],
+          "depth_m": 1.814989,
+          "normal_facing_camera": 0.892061
+        }
+      ]
+    }
+  ]
+}

@@ -119,6 +119,24 @@ excludes the main and action preview packages. Interruption and physical-device
 review remain untested. This is an editable base for sculpting controlled
 feather relief, not a production interaction.
 
+### Ear underside at the held bow
+
+The fixed 900 px front render has a black wedge inside the near ear at frame
+23. [Seven pixel rays](greet-bow-ear-layer-audit-v17.json) show green/yellow
+atlas samples on the visible triangles, while most first hits face away from
+the camera and sit about 1.8–4.8 mm in front of a front-facing ear layer.
+The texture alone does not explain the black wedge. A 4 px grid over the dark
+region identified [eight frequently dark first-hit faces](greet-bow-ear-dark-face-set-v17.json).
+
+Three isolated changes were visually rejected: [deleting six faces](review-v17/ear-six-face-delete-rejected.png)
+exposed black strips, [recessing their vertices 12 mm](review-v17/ear-12mm-recess-rejected.png)
+opened long dark gaps, and [flipping eight dark faces](review-v17/ear-eight-face-flip-rejected.png)
+left blocky dark islands. None changed the editable v17 candidate or the app.
+Repair the overlapping ear inner shell as a connected surface, preserving its
+approved cream/peach rim and outer silhouette; then repeat neutral and bow
+holds in front, side and phone views. This ear defect is an additional reason
+v17 has not passed art acceptance.
+
 Rebuild this Debug main from the v8 split-face mother:
 
 ```sh

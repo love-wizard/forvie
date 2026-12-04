@@ -1,0 +1,55 @@
+{
+  "dark_sample_count": 159,
+  "selected_faces": [
+    441,
+    442,
+    531,
+    561,
+    7612,
+    7613,
+    7624,
+    7632
+  ],
+  "face_counts": [
+    {
+      "face": 441,
+      "dark": 6,
+      "light": 0
+    },
+    {
+      "face": 442,
+      "dark": 6,
+      "light": 1
+    },
+    {
+      "face": 531,
+      "dark": 15,
+      "light": 0
+    },
+    {
+      "face": 561,
+      "dark": 18,
+      "light": 0
+    },
+    {
+      "face": 7612,
+      "dark": 3,
+      "light": 0
+    },
+    {
+      "face": 7613,
+      "dark": 6,
+      "light": 1
+    },
+    {
+      "face": 7624,
+      "dark": 22,
+      "light": 0
+    },
+    {
+      "face": 7632,
+      "dark": 7,
+      "light": 1
+    }
+  ]
+}
