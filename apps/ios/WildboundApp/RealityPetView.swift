@@ -320,7 +320,9 @@ final class RealityPetController: NSObject {
     private func loadPet() {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
-        let resource = arguments.contains("-forestSpiritMouthPanelPreview") ||
+        let resource = arguments.contains("-forestSpiritGreetBowPreview")
+            ? "ForestSpiritGreetBowMainPreview"
+            : arguments.contains("-forestSpiritMouthPanelPreview") ||
             arguments.contains("-forestSpiritMouthPanelReactionPreview")
             ? "ForestSpiritMouthPanelPreview"
             : arguments.contains("-forestSpiritMouthManualOpenPreview")

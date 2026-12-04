@@ -1,0 +1,27 @@
+{
+  "source": "art/forest01/candidates/expression-eye-v1/face-atlas-v4-v10-skin.blend",
+  "target": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v8-split-face.blend",
+  "body_triangles": 14722,
+  "face_triangles": 236,
+  "moved_original_vertices": {
+    "2567": 0.025,
+    "2613": 0.025,
+    "2631": 0.012
+  },
+  "moved_body_vertices": [
+    2478,
+    2524,
+    2542
+  ],
+  "recolored_source_faces": [
+    935,
+    936,
+    2622,
+    2623,
+    9979,
+    9988,
+    10493
+  ],
+  "face_material": "WB Forest Spirit face material",
+  "status": "debug_visual_review_required"
+}

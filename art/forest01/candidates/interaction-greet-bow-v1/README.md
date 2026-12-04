@@ -36,6 +36,33 @@ chest at peak, a side phone review, interruption check and physical-device
 acceptance. It is **not** a shipped `GreetBow` interaction or a completed D06
 expression.
 
+## Split-face surface diagnosis (v8)
+
+At frame 23, matching lit and unlit renders retained the chest marks. The
+reusable `script/audit-pet-pixel-uv.py` maps a pixel from the fixed review camera
+to the evaluated skinned triangle and UV. Pixels `(543,566)` and `(612,560)`
+hit source faces 935 and 9920; their atlas samples lie on tan/green rather than
+the cream chest. The diagnostic updates Blender's view layer after placing the
+camera; an unupdated camera matrix silently gives wrong ray directions.
+
+`apply_chest_repair_to_split_face.py` moves three existing feather vertices in
+both Basis and Breathe shape keys and maps seven chest faces to a cream atlas
+sample. It builds `greet-bow-v8-split-face.blend` from the production split-face
+mother, preserving the 236-triangle face panel and its separate material. The
+v8 Debug main USDZ passes ARKit validation and retains all 31 joint paths with
+unchanged bind matrices. A single-material intermediate had an open-eye bow
+throughout because the app's face-material switch could not locate its panel;
+it was rejected.
+
+The v8 simulator UI test passes for [neutral](simulator-v8/neutral.png),
+[held closed eyes](simulator-v8/held.png), and
+[recovery](simulator-v8/recovered.png). Visual comparison at phone size shows fewer chest marks but residual dark lines
+and a harder pale shoulder edge at the held pose. **The v8 surface still fails
+phone visual acceptance.** It is selected only by the Debug
+`-forestSpiritGreetBowPreview` flag; Release excludes its main USDZ. The
+production pet and normal interactions are unchanged. A further local surface
+and UV rebuild is needed before side/three-quarter phone and device review.
+
 Rebuild from the repository root:
 
 ```sh

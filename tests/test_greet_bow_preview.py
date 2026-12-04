@@ -27,6 +27,19 @@ def test_greet_bow_preview_is_exact_candidate_and_excluded_from_release():
     candidate = CASE / "greet-bow-v1.usdz"
     preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowPreview.usdz"
     assert candidate.read_bytes() == preview.read_bytes()
+    repaired_main = CASE / "greet-bow-v8-main.usdz"
+    main_preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowMainPreview.usdz"
+    assert repaired_main.read_bytes() == main_preview.read_bytes()
+    repaired_binding = json.loads((CASE / "greet-bow-v8-bind.json").read_text())
+    repaired_source = json.loads((CASE / "greet-bow-v8-split-face.json").read_text())
+    assert repaired_binding["binding_compatible"]
+    assert repaired_binding["changed_bind_joints"] == []
+    assert repaired_source["body_triangles"] + repaired_source["face_triangles"] == 14958
+    assert repaired_source["face_triangles"] == 236
+    assert len(repaired_source["recolored_source_faces"]) == 7
+    assert len(repaired_source["moved_body_vertices"]) == 3
+    assert repaired_source["status"] == "debug_visual_review_required"
     project = (ROOT / "apps/ios/project.yml").read_text()
     release = project.split("Release:", 1)[1].split("dependencies:", 1)[0]
     assert "ForestSpiritGreetBowPreview.usdz" in release
+    assert "ForestSpiritGreetBowMainPreview.usdz" in release
