@@ -1,7 +1,11 @@
 """GreetBow remains a grounded, isolated Debug candidate until visual approval."""
 
 import json
+import shutil
+import subprocess
 from pathlib import Path
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +31,7 @@ def test_greet_bow_preview_is_exact_candidate_and_excluded_from_release():
     candidate = CASE / "greet-bow-v1.usdz"
     preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowPreview.usdz"
     assert candidate.read_bytes() == preview.read_bytes()
-    repaired_main = CASE / "greet-bow-v21-main.usdz"
+    repaired_main = CASE / "greet-bow-v22-main.usdz"
     main_preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowMainPreview.usdz"
     assert repaired_main.read_bytes() == main_preview.read_bytes()
     repaired_binding = json.loads((CASE / "greet-bow-v8-bind.json").read_text())
@@ -48,16 +52,43 @@ def test_greet_bow_preview_is_exact_candidate_and_excluded_from_release():
     assert surface["status"] == "debug_visual_review_required"
     assert surface_binding["binding_compatible"]
     assert surface_binding["changed_bind_joints"] == []
-    ear_surface = json.loads((CASE / "greet-bow-v21-ear.json").read_text())
-    ear_binding = json.loads((CASE / "greet-bow-v21-bind.json").read_text())
+    ear_surface = json.loads((CASE / "greet-bow-v22-ear.json").read_text())
+    ear_binding = json.loads((CASE / "greet-bow-v22-bind.json").read_text())
+    surface_parity = json.loads((CASE / "greet-bow-v22-parity.json").read_text())
+    animation_parity = json.loads((CASE / "greet-bow-v22-animation-parity.json").read_text())
     assert ear_surface["removed_body_faces"] == 29
     assert ear_surface["replacement_triangles"] == 15
     assert ear_surface["body_triangles"] + ear_surface["face_triangles"] == 14803
     assert ear_surface["boundary_edges_after"] == ear_surface["boundary_edges_before"]
+    assert ear_surface["removed_orphan_edges"] == 31
+    assert ear_surface["nonmanifold_edges_after"] == ear_surface["nonmanifold_edges_before"]
     assert ear_surface["status"] == "debug_visual_review_required"
     assert ear_binding["binding_compatible"]
     assert ear_binding["changed_bind_joints"] == []
+    assert surface_parity["surface_equal"]
+    assert surface_parity["source_summary"]["edges"] - surface_parity["target_summary"]["edges"] == 31
+    assert animation_parity["animation_identical"]
+    assert animation_parity["max_numeric_delta"] == 0
     project = (ROOT / "apps/ios/project.yml").read_text()
     release = project.split("Release:", 1)[1].split("dependencies:", 1)[0]
     assert "ForestSpiritGreetBowPreview.usdz" in release
     assert "ForestSpiritGreetBowMainPreview.usdz" in release
+
+
+def test_greet_bow_orphan_edge_repair_keeps_visible_mesh_data():
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender is required for surface parity audit")
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python",
+         str(ROOT / "script/audit-pet-surface-parity.py"), "--",
+         str(CASE / "greet-bow-v21-ear.blend"),
+         str(CASE / "greet-bow-v22-ear.blend"),
+         "WB_FS_v1.0_continuous_mobile_probe"],
+        check=True, capture_output=True, text=True,
+    )
+    line = next(line for line in result.stdout.splitlines()
+                if line.startswith("PET_SURFACE_PARITY "))
+    report = json.loads(line.removeprefix("PET_SURFACE_PARITY "))
+    assert report["surface_equal"]
+    assert report["source_summary"]["edges"] - report["target_summary"]["edges"] == 31

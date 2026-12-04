@@ -1,0 +1,10 @@
+{
+  "shipped": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v21-main.usdz",
+  "rebuilt": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-main.usdz",
+  "joint_count": 31,
+  "missing_fields": [],
+  "structural_differences": [],
+  "max_numeric_delta": 0.0,
+  "worst_path": null,
+  "animation_identical": true
+}

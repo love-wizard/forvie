@@ -1,0 +1,22 @@
+{
+  "source": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-ear.blend",
+  "meshes": [
+    "WB_FS_v1.0_continuous_mobile_probe",
+    "WB_FS_continuous_face_panel"
+  ],
+  "face_texture": null,
+  "triangles": 14803,
+  "bones": 31,
+  "mouth_motion": false,
+  "mouth_open_static": false,
+  "mouth_open_baked": false,
+  "textures": [
+    "art/forest01/candidates/interaction-greet-bow-v1/textures/WB-mobile-nearest-color.png",
+    "art/forest01/candidates/interaction-greet-bow-v1/textures/WB-forest-spirit-face-atlas.png"
+  ],
+  "usd_export": [
+    "FINISHED"
+  ],
+  "bytes": 4438766,
+  "status": "realitykit_neutral_review_pending"
+}

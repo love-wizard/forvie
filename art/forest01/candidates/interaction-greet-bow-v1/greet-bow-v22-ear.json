@@ -1,0 +1,20 @@
+{
+  "source": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v17-chest.blend",
+  "target": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-ear.blend",
+  "removed_body_faces": 29,
+  "boundary_edges": 17,
+  "replacement_triangles": 15,
+  "removed_orphan_edges": 31,
+  "body_triangles": 14567,
+  "face_triangles": 236,
+  "bones": 31,
+  "shape_keys": [
+    "Basis",
+    "Breathe"
+  ],
+  "boundary_edges_before": 93,
+  "boundary_edges_after": 93,
+  "nonmanifold_edges_before": 298,
+  "nonmanifold_edges_after": 298,
+  "status": "debug_visual_review_required"
+}

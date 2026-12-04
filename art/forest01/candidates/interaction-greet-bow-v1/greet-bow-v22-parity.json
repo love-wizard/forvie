@@ -1,0 +1,18 @@
+{
+  "source": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v21-ear.blend",
+  "target": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-ear.blend",
+  "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+  "source_summary": {
+    "vertices": 7234,
+    "edges": 22133,
+    "faces": 14567,
+    "surface_sha256": "4d757fea8499a3402639bd1dcab762573396a90de54cbbd2eeee473ccc5a2b33"
+  },
+  "target_summary": {
+    "vertices": 7234,
+    "edges": 22102,
+    "faces": 14567,
+    "surface_sha256": "4d757fea8499a3402639bd1dcab762573396a90de54cbbd2eeee473ccc5a2b33"
+  },
+  "surface_equal": true
+}

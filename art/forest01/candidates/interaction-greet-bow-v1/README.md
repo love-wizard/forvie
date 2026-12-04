@@ -168,17 +168,41 @@ only; interruption, physical-device performance and final art acceptance are
 still open. In particular, a passing `usdchecker` and bind audit do not clear
 the increased nonmanifold count or the remaining ear shading.
 
+### Orphan-edge cleanup (v22)
+
+The 31 extra nonmanifold edges in v21 were unused wire edges left behind by
+`FACES_ONLY` deletion, not newly opened ear seams. `build_ear_surface_v22.py`
+removes exactly those new wire edges after the hole fill while keeping the
+pre-existing 205 wire edges. Its [report](greet-bow-v22-ear.json) records 93
+boundary and 298 nonmanifold edges both before and after, with 7,234 vertices,
+14,803 total triangles and 31 bones. The reusable
+`script/audit-pet-surface-parity.py` confirms the v21/v22 body faces, UVs,
+materials, shape-key positions and vertex weights have the same SHA-256
+fingerprint; only the edge count changes, 22,133 to 22,102. The
+[animation parity report](greet-bow-v22-animation-parity.json) also shows
+identical 31-joint samples with zero numeric delta. The v22 USDZ
+passes `usdchecker --arkit` and the action binding audit. The Debug preview
+now uses v22. The actual simulator [neutral](review-v22/phone-front-neutral.png),
+[front hold](review-v22/phone-front-held.png),
+[recovery](review-v22/phone-front-recovered.png),
+[three-quarter hold](review-v22/phone-quarter-held.png) and
+[side hold](review-v22/phone-side-held.png) were visually checked; body color,
+eye closure and recovery remain correct. Ear-root shading, flat chest detail,
+interruption and device acceptance still need work. The inherited 298
+nonmanifold edges also require a separate source-mesh cleanup before art
+acceptance.
+
 Rebuild the current Debug main from v17:
 
 ```sh
 blender --python-exit-code 1 -b --python \
-  art/forest01/candidates/interaction-greet-bow-v1/build_ear_surface_v21.py -- \
+  art/forest01/candidates/interaction-greet-bow-v1/build_ear_surface_v22.py -- \
   art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v17-chest.blend \
-  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v21-ear.blend
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-ear.blend
 blender --python-exit-code 1 -b --python \
   art/forest01/candidates/expression-eye-v1/export_split_face_usdz.py -- \
-  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v21-ear.blend \
-  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v21-main.usdz \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-ear.blend \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-main.usdz \
   --expected-triangles=14803
 ```
 
