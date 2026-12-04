@@ -401,9 +401,11 @@ final class RealityPetController: NSObject {
         yaw = -.pi / 2 + 0.30
         frontYaw = yaw
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepySidePreview") {
+        if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepySidePreview") ||
+            ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowSidePreview") {
             yaw += 1.05
-        } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepyQuarterPreview") {
+        } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepyQuarterPreview") ||
+                    ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowQuarterPreview") {
             yaw += 0.40
         } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritPawTouchQuarterPreview") {
             yaw += 0.40

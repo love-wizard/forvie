@@ -272,6 +272,42 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
     }
 
+    func testGreetBowQuarterPhoneReview() {
+        reviewGreetBowAtAngle("-forestSpiritGreetBowQuarterPreview", label: "quarter")
+    }
+
+    func testGreetBowSidePhoneReview() {
+        reviewGreetBowAtAngle("-forestSpiritGreetBowSidePreview", label: "side")
+    }
+
+    private func reviewGreetBowAtAngle(_ angle: String, label: String) {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritGreetBowPreview", angle, "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Greet bow preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let neutral = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        neutral.name = "Greet bow \(label) neutral"
+        neutral.lifetime = .keepAlways
+        add(neutral)
+        let button = app.buttons["previewForestSpiritGreetBow"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        button.tap()
+        expectation(for: NSPredicate(format: "value == %@", "Previewing GreetBow, eyes closed, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Greet bow \(label) held"
+        held.lifetime = .keepAlways
+        add(held)
+        expectation(for: NSPredicate(format: "value == %@", "Previewed GreetBow, eyes recovered, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+    }
+
     func testShippedSplitFaceCanBeComparedWithOriginalV10() {
         let baseline = XCUIApplication()
         baseline.launchArguments.append("-forestSpiritV10ReferencePreview")

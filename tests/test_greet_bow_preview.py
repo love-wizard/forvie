@@ -27,7 +27,7 @@ def test_greet_bow_preview_is_exact_candidate_and_excluded_from_release():
     candidate = CASE / "greet-bow-v1.usdz"
     preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowPreview.usdz"
     assert candidate.read_bytes() == preview.read_bytes()
-    repaired_main = CASE / "greet-bow-v8-main.usdz"
+    repaired_main = CASE / "greet-bow-v17-main.usdz"
     main_preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowMainPreview.usdz"
     assert repaired_main.read_bytes() == main_preview.read_bytes()
     repaired_binding = json.loads((CASE / "greet-bow-v8-bind.json").read_text())
@@ -39,6 +39,15 @@ def test_greet_bow_preview_is_exact_candidate_and_excluded_from_release():
     assert len(repaired_source["recolored_source_faces"]) == 7
     assert len(repaired_source["moved_body_vertices"]) == 3
     assert repaired_source["status"] == "debug_visual_review_required"
+    surface = json.loads((CASE / "greet-bow-v17-chest.json").read_text())
+    surface_binding = json.loads((CASE / "greet-bow-v17-bind.json").read_text())
+    assert surface["removed_body_faces"] == 159
+    assert surface["replacement_triangles"] == 18
+    assert surface["body_triangles"] + surface["face_triangles"] == 14817
+    assert surface["shape_keys"] == ["Basis", "Breathe"]
+    assert surface["status"] == "debug_visual_review_required"
+    assert surface_binding["binding_compatible"]
+    assert surface_binding["changed_bind_joints"] == []
     project = (ROOT / "apps/ios/project.yml").read_text()
     release = project.split("Release:", 1)[1].split("dependencies:", 1)[0]
     assert "ForestSpiritGreetBowPreview.usdz" in release

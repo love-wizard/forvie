@@ -97,7 +97,43 @@ triangle budget and split-face material, then recheck neutral, bow hold, side,
 three-quarter, phone playback and interruption. None of the three probes
 changed the Debug app package or production pet.
 
-Rebuild from the repository root:
+## Connected chest surface review (v17, 2026-12-04)
+
+`build_chest_surface_v17.py` replaces 159 crossing right-chest faces with 18
+triangles over two connected holes. The editable `greet-bow-v17-chest.blend`
+retains the separate 236-triangle face, Basis and Breathe shape keys, 31 bones,
+and HeroIdle. The exported main has 14,817 total triangles. `usdchecker
+--arkit` succeeds; `greet-bow-v17-bind.json` confirms identical 31-joint order
+and bind matrices to the GreetBow action package.
+
+The actual iPhone simulator Debug preview was reviewed at [front neutral](review-v17/phone-front-neutral.png),
+[front hold](review-v17/phone-front-held.png),
+[three-quarter hold](review-v17/phone-quarter-held.png), and
+[side hold](review-v17/phone-side-held.png). The bow reads, eyes close and
+recover, paws stay visually grounded, and the former dark chest crossings are
+substantially reduced. The right chest is now flatter than the approved
+left-side feather cluster in neutral, so **surface detail has not passed final
+art acceptance**. The side ear texture also has pre-existing blotchy areas.
+Keep this surface and its fixed-angle launch flags in Debug only; Release
+excludes the main and action preview packages. Interruption and physical-device
+review remain untested. This is an editable base for sculpting controlled
+feather relief, not a production interaction.
+
+Rebuild this Debug main from the v8 split-face mother:
+
+```sh
+blender --python-exit-code 1 -b --python \
+  art/forest01/candidates/interaction-greet-bow-v1/build_chest_surface_v17.py -- \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v8-split-face.blend \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v17-chest.blend
+blender --python-exit-code 1 -b --python \
+  art/forest01/candidates/expression-eye-v1/export_split_face_usdz.py -- \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v17-chest.blend \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v17-main.usdz \
+  --expected-triangles=14817
+```
+
+Original v1 rebuild from the repository root:
 
 ```sh
 script/build-pet-motions.sh \

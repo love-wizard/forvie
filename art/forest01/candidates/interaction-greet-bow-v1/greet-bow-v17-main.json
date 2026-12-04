@@ -1,0 +1,22 @@
+{
+  "source": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v17-chest.blend",
+  "meshes": [
+    "WB_FS_v1.0_continuous_mobile_probe",
+    "WB_FS_continuous_face_panel"
+  ],
+  "face_texture": null,
+  "triangles": 14817,
+  "bones": 31,
+  "mouth_motion": false,
+  "mouth_open_static": false,
+  "mouth_open_baked": false,
+  "textures": [
+    "art/forest01/candidates/interaction-greet-bow-v1/textures/WB-mobile-nearest-color.png",
+    "art/forest01/candidates/interaction-greet-bow-v1/textures/WB-forest-spirit-face-atlas.png"
+  ],
+  "usd_export": [
+    "FINISHED"
+  ],
+  "bytes": 4439471,
+  "status": "realitykit_neutral_review_pending"
+}

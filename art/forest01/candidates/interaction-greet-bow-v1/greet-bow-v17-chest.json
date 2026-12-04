@@ -1,0 +1,15 @@
+{
+  "source": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v8-split-face.blend",
+  "target": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v17-chest.blend",
+  "removed_body_faces": 159,
+  "boundary_edges": 55,
+  "replacement_triangles": 18,
+  "body_triangles": 14581,
+  "face_triangles": 236,
+  "bones": 31,
+  "shape_keys": [
+    "Basis",
+    "Breathe"
+  ],
+  "status": "debug_visual_review_required"
+}
