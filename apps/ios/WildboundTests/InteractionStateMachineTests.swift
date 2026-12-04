@@ -2,6 +2,34 @@ import XCTest
 @testable import WildboundApp
 
 final class InteractionStateMachineTests: XCTestCase {
+    func testFaceMaterialSlotUsesNameAcrossUSDMeshOrders() {
+        let face = "WB_Forest_Spirit_face_material"
+        let body = "WB_mobile_nearest_surface_material"
+        XCTAssertEqual(PetFaceMaterialSlot.index(names: [face, body],
+                                                 resource: "ForestSpirit"), 0)
+        XCTAssertEqual(PetFaceMaterialSlot.index(names: [body, face],
+                                                 resource: "ForestSpiritGreetBowMainPreview"), 1)
+        XCTAssertEqual(PetFaceMaterialSlot.index(names: [body, face, "Mouth material"],
+                                                 resource: "ForestSpiritMouthPanelPreview"), 1)
+    }
+
+    func testFaceMaterialSlotFailsClosedForUnknownUnnamedImport() {
+        XCTAssertEqual(PetFaceMaterialSlot.index(names: [nil, nil],
+                                                 resource: "ForestSpirit"), 0)
+        XCTAssertEqual(PetFaceMaterialSlot.index(names: [nil, nil],
+                                                 resource: "ForestSpiritGreetBowMainPreview"), 1)
+        XCTAssertEqual(PetFaceMaterialSlot.index(names: [nil, nil],
+                                                 resource: "ForestSpiritFaceClosedPreview"), 1)
+        XCTAssertEqual(PetFaceMaterialSlot.index(names: [nil, nil, nil],
+                                                 resource: "ForestSpiritMouthMotionPreview"), 2)
+        XCTAssertNil(PetFaceMaterialSlot.index(names: [nil, nil],
+                                               resource: "UnexpectedPreview"))
+        XCTAssertNil(PetFaceMaterialSlot.index(names: ["face A", "face B"],
+                                               resource: "UnexpectedPreview"))
+        XCTAssertNil(PetFaceMaterialSlot.index(names: ["face A", "face B"],
+                                               resource: "ForestSpirit"))
+    }
+
     func testPetAndReleaseReturnsToIdle() {
         var machine = InteractionStateMachine()
         XCTAssertEqual(machine.send(.look), .attentive)

@@ -16,6 +16,31 @@ enum PetGestureIntent: Equatable {
     }
 }
 
+enum PetFaceMaterialSlot {
+    static func index(names: [String?], resource: String) -> Int? {
+        let matches = names.enumerated().compactMap { index, name -> Int? in
+            let words = (name ?? "").lowercased().split { !$0.isLetter && !$0.isNumber }
+            return words.contains("face") ? index : nil
+        }
+        if matches.count == 1 { return matches[0] }
+        if matches.count > 1 { return nil }
+        // Some RealityKit imports drop USD material names. Keep only the
+        // reviewed, resource-specific fallback; an unknown import must not
+        // receive the closed-eye atlas on its body material.
+        switch (resource, names.count) {
+        case ("ForestSpirit", 2), ("ForestSpiritFaceAtlasPreview", 2): return 0
+        case ("ForestSpiritGreetBowMainPreview", 2),
+             ("ForestSpiritFaceClosedPreview", 2): return 1
+        case ("ForestSpiritMouthPanelPreview", 3): return 1
+        case ("ForestSpiritMouthMotionPreview", 3): return 2
+        case ("ForestSpiritMouthOpenStaticPreview", 3),
+             ("ForestSpiritMouthOpenBakedPreview", 3): return 0
+        default: break
+        }
+        return nil
+    }
+}
+
 enum PetJointMotionSampling {
     static func offsets(clipDuration: TimeInterval) -> [TimeInterval] {
         Array(stride(from: 0.12, through: max(0.3, clipDuration) - 0.04, by: 0.08))
@@ -238,6 +263,7 @@ final class RealityPetController: NSObject {
     private var liftLoadRequests: [AnyCancellable] = []
     private var ambientLoadRequests: [AnyCancellable] = []
     private var faceModel: ModelEntity?
+    private var loadedResourceName = "ForestSpirit"
     private var openFaceTexture: PhysicallyBasedMaterial.Texture?
     private var closedFaceTexture: PhysicallyBasedMaterial.Texture?
     private var sleepyHalfFaceTexture: PhysicallyBasedMaterial.Texture?
@@ -361,11 +387,12 @@ final class RealityPetController: NSObject {
                     print("Forest Spirit USDZ load failed: \(error)")
                 }
             }, receiveValue: { [weak self] loaded in
-                self?.install(loaded)
+                self?.install(loaded, resourceName: resource)
             })
     }
 
-    private func install(_ loaded: Entity) {
+    private func install(_ loaded: Entity, resourceName: String) {
+        loadedResourceName = resourceName
         blinkWork?.cancel()
         blinkPreviewID = UUID()
         let bounds = loaded.visualBounds(relativeTo: loaded)
@@ -441,8 +468,11 @@ final class RealityPetController: NSObject {
         loadAmbientMotions()
         loadLookBackMotions()
         faceModel = findFaceModel(in: loaded)
-        openFaceTexture = (faceModel?.model?.materials[faceMaterialIndex] as? PhysicallyBasedMaterial)?
-            .baseColor.texture
+        if let faceMaterialIndex,
+           let materials = faceModel?.model?.materials {
+            openFaceTexture = (materials[faceMaterialIndex] as? PhysicallyBasedMaterial)?
+                .baseColor.texture
+        }
         faceIsOpen = openFaceTexture != nil
         loadClosedFaceMaterial()
         #if DEBUG
@@ -824,6 +854,7 @@ final class RealityPetController: NSObject {
                                 isOpen: Bool) {
         guard let faceModel, var component = faceModel.model,
               component.materials.count == 2 || component.materials.count == 3,
+              let faceMaterialIndex,
               var face = component.materials[faceMaterialIndex] as? PhysicallyBasedMaterial else { return }
         face.baseColor.texture = texture
         component.materials[faceMaterialIndex] = face
@@ -831,10 +862,14 @@ final class RealityPetController: NSObject {
         faceIsOpen = isOpen
     }
 
-    private var faceMaterialIndex: Int {
-        // RealityKit follows the USD mesh order: the three-material mouth
-        // candidate exports body, face, mouth; the shipped model exports face, body.
-        faceModel?.model?.materials.count == 3 ? 1 : 0
+    private var faceMaterialIndex: Int? {
+        guard let materials = faceModel?.model?.materials else { return nil }
+        if #available(iOS 18.0, *) {
+            return PetFaceMaterialSlot.index(names: materials.map(\.name),
+                                             resource: loadedResourceName)
+        }
+        return PetFaceMaterialSlot.index(names: Array(repeating: nil, count: materials.count),
+                                         resource: loadedResourceName)
     }
 
     private var isOpenFace: Bool {

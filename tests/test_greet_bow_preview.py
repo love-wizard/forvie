@@ -27,7 +27,7 @@ def test_greet_bow_preview_is_exact_candidate_and_excluded_from_release():
     candidate = CASE / "greet-bow-v1.usdz"
     preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowPreview.usdz"
     assert candidate.read_bytes() == preview.read_bytes()
-    repaired_main = CASE / "greet-bow-v17-main.usdz"
+    repaired_main = CASE / "greet-bow-v21-main.usdz"
     main_preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowMainPreview.usdz"
     assert repaired_main.read_bytes() == main_preview.read_bytes()
     repaired_binding = json.loads((CASE / "greet-bow-v8-bind.json").read_text())
@@ -48,6 +48,15 @@ def test_greet_bow_preview_is_exact_candidate_and_excluded_from_release():
     assert surface["status"] == "debug_visual_review_required"
     assert surface_binding["binding_compatible"]
     assert surface_binding["changed_bind_joints"] == []
+    ear_surface = json.loads((CASE / "greet-bow-v21-ear.json").read_text())
+    ear_binding = json.loads((CASE / "greet-bow-v21-bind.json").read_text())
+    assert ear_surface["removed_body_faces"] == 29
+    assert ear_surface["replacement_triangles"] == 15
+    assert ear_surface["body_triangles"] + ear_surface["face_triangles"] == 14803
+    assert ear_surface["boundary_edges_after"] == ear_surface["boundary_edges_before"]
+    assert ear_surface["status"] == "debug_visual_review_required"
+    assert ear_binding["binding_compatible"]
+    assert ear_binding["changed_bind_joints"] == []
     project = (ROOT / "apps/ios/project.yml").read_text()
     release = project.split("Release:", 1)[1].split("dependencies:", 1)[0]
     assert "ForestSpiritGreetBowPreview.usdz" in release

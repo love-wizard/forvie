@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 
 final class LifeLabUITests: XCTestCase {
     func testMouthPanelSmileClearsWhenHeadStrokeIsInterrupted() {
@@ -263,6 +264,8 @@ final class LifeLabUITests: XCTestCase {
         held.name = "Forest Spirit greeting bow held"
         held.lifetime = .keepAlways
         add(held)
+        XCTAssertGreaterThan(greetBowChestBrightFraction(), 0.25,
+                             "The closed-eye atlas must not replace the body material")
         expectation(for: NSPredicate(format: "value == %@", "Previewed GreetBow, eyes recovered, head moved"),
                     evaluatedWith: pet)
         waitForExpectations(timeout: 5)
@@ -270,6 +273,34 @@ final class LifeLabUITests: XCTestCase {
         recovered.name = "Forest Spirit greeting bow recovered"
         recovered.lifetime = .keepAlways
         add(recovered)
+    }
+
+    private func greetBowChestBrightFraction() -> Double {
+        guard let image = XCUIScreen.main.screenshot().image.cgImage else { return 0 }
+        let rect = CGRect(x: CGFloat(image.width) * 0.46,
+                          y: CGFloat(image.height) * 0.52,
+                          width: CGFloat(image.width) * 0.12,
+                          height: CGFloat(image.height) * 0.10)
+        guard let crop = image.cropping(to: rect) else { return 0 }
+        let side = 32
+        var pixels = [UInt8](repeating: 0, count: side * side * 4)
+        return pixels.withUnsafeMutableBytes { bytes in
+            guard let context = CGContext(data: bytes.baseAddress,
+                                          width: side, height: side,
+                                          bitsPerComponent: 8, bytesPerRow: side * 4,
+                                          space: CGColorSpaceCreateDeviceRGB(),
+                                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+            else { return 0 }
+            context.draw(crop, in: CGRect(x: 0, y: 0, width: side, height: side))
+            let channels = bytes.bindMemory(to: UInt8.self)
+            var bright = 0
+            for offset in stride(from: 0, to: side * side * 4, by: 4) {
+                if min(channels[offset], channels[offset + 1], channels[offset + 2]) > 100 {
+                    bright += 1
+                }
+            }
+            return Double(bright) / Double(side * side)
+        }
     }
 
     func testGreetBowQuarterPhoneReview() {

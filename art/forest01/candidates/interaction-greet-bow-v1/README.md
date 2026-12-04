@@ -137,6 +137,51 @@ approved cream/peach rim and outer silhouette; then repeat neutral and bow
 holds in front, side and phone views. This ear defect is an additional reason
 v17 has not passed art acceptance.
 
+## Bounded ear shell replacement (v21, 2026-12-04)
+
+`build_ear_surface_v21.py` identifies one overlapping inner-ear UV island by
+rest-space bounds and UV coordinates. It replaces 29 faces with a connected
+15-triangle fill across a 17-edge boundary. The neutral front and held
+front/three-quarter/side offline views keep the approved outer ear and cream
+rim while reducing the black wedge. The candidate remains at 14,803 triangles,
+31 bones and two materials; ARKit and GreetBow bind checks pass. The total
+boundary-edge count is unchanged at 93, but existing nonmanifold edges rise
+from 298 to 329, so **the ear topology is not production accepted**.
+
+The first [phone hold](review-v21/phone-material-slot-broken.png) was a valuable
+failure: the body became black and eyes stayed open while the UI status claimed
+closed eyes. This new USDZ imported body before face; the app's old rule assumed
+every two-material asset had face at index 0 and wrote the closed-eye texture
+onto the body. The runtime now selects the face by its imported material name
+on iOS 18+, with an explicit resource-specific fallback on older systems.
+The GreetBow UI test also samples the rendered chest region so this error
+cannot pass on status text alone.
+
+After the fix, the actual simulator shows [front neutral](review-v21/phone-front-neutral.png),
+[front closed-eye hold](review-v21/phone-front-held.png),
+[recovery](review-v21/phone-front-recovered.png),
+[three-quarter hold](review-v21/phone-quarter-held.png), and
+[side hold](review-v21/phone-side-held.png) without body-wide black regions.
+The near-ear dark wedge is smaller, though thin dark folds remain at the base.
+The right chest remains flatter than the approved left side. Keep v21 Debug
+only; interruption, physical-device performance and final art acceptance are
+still open. In particular, a passing `usdchecker` and bind audit do not clear
+the increased nonmanifold count or the remaining ear shading.
+
+Rebuild the current Debug main from v17:
+
+```sh
+blender --python-exit-code 1 -b --python \
+  art/forest01/candidates/interaction-greet-bow-v1/build_ear_surface_v21.py -- \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v17-chest.blend \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v21-ear.blend
+blender --python-exit-code 1 -b --python \
+  art/forest01/candidates/expression-eye-v1/export_split_face_usdz.py -- \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v21-ear.blend \
+  art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v21-main.usdz \
+  --expected-triangles=14803
+```
+
 Rebuild this Debug main from the v8 split-face mother:
 
 ```sh

@@ -23,6 +23,17 @@ For a split face atlas, transfer skin weights by matching rest-pose triangles an
 
 RealityKit may merge the face and body USD meshes into one skinned `ModelEntity` with two materials. Do not assume a separate face `ModelEntity` or that two USDZ exports have the same material array order. Forest Spirit's first live material swap put body camouflage on the face for 0.14 seconds despite a passing load test. Prefer one shipped split-face USDZ plus a separately bundled closed-eye PNG; change only the face material's base-color texture. Save the original `MaterialParameters.Texture` before mutation and explicitly set it again on recovery. Restoring a copied `PhysicallyBasedMaterial` array left the eyes closed because the underlying material resource was shared. Verify the full open → closed → open transition in a normal-speed simulator recording, and repeat on a physical device before final acceptance. Schedule automatic blinks only while the app is active, motion is enabled, and touch and reaction states are idle. On interaction or reduced-motion changes, cancel the blink and restore the open face. The Forest Spirit production asset now uses this single-model texture path for idle blinks and petting comfort; other D06 expressions and the physical-device gate remain open.
 
+After **every** geometry export, inspect the imported material names and order
+again, even if the package still has two materials. Forest Spirit's v21 ear
+rebuild kept the face and body materials but RealityKit imported body first;
+the former count-based face index applied the closed-eye atlas to the body.
+The UI status still claimed closed eyes while the phone image showed black
+body fur and open eyes. Locate the material with a distinct `face` name token
+on iOS 18+, keep an explicit resource-specific fallback for older systems,
+and fail closed for unknown imports. Add a rendered chest-color assertion to
+the phone UI test as well as state checks; the v21 before/after captures in
+`interaction-greet-bow-v1/review-v21/` demonstrate why this gate matters.
+
 For a held emotion, measure the actual visible dwell in a screen recording. Forest Spirit's original petting close lasted only about 0.6 seconds and read as a blink; extending it to about 1.5 seconds made closed eyes legible at phone size without changing the approved neutral face. Capture an in-between screenshot as well as recovery, and inspect face crops for iris leakage or a bad seam. This improves the closed-eye primitive but does not complete the `Content` expression if the required head lean and mouth relaxation remain unreadable.
 
 For `Sleepy`, a reusable planted head/neck recipe can be compiled independently of the eye texture and then combined with a timed closed-eye state in the target renderer. Forest Spirit's v4 recipe preserves its eleven older clips frame for frame; the 91-frame candidate passes paw, loop, floor, bind and Debug simulator checks. Its phone hold looks too similar to the existing comfort close to count as a distinct finished emotion. A stronger head/ear version exposes dark ear and neck triangles despite passing structure. Compare `Sleepy` against `Content` at the same phone framing, and inspect front and side skin before raising bone angles. Keep the recipe candidate until a distinct eye/ear language and device playback pass; see `art/forest01/candidates/expression-sleepy-v1/README.md`.
