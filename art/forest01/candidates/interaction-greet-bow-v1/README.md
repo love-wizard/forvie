@@ -63,6 +63,40 @@ phone visual acceptance.** It is selected only by the Debug
 production pet and normal interactions are unchanged. A further local surface
 and UV rebuild is needed before side/three-quarter phone and device review.
 
+### Layer-depth review after v8
+
+The [lit](review-surface-v8/lit-front.png) and
+[unlit](review-surface-v8/unlit-front.png) 900 px frame-23 renders isolate two
+contributors: atlas color on a few faces and close feather shells that shade
+each other. `script/audit-pet-pixel-uv.py --action-source ... --layers 4`
+produces [the surface report](surface-layer-audit-v8.json). At pixel `(486,509)`
+the visible back-facing face 2527 lies just 0.608 mm ahead of front-facing face
+2531, with another face 0.688 mm behind that. Other upper-chest rays also hit
+several shells within millimeters. A single UV sample cannot repair their
+crossings and self-shadow.
+
+Three isolated probes were reviewed at the same frame and rejected:
+
+- [Three more cream UV faces](review-surface-v8/uv-only-rejected.png) changed
+  just 71 front-view pixels above a 5/255 channel difference and left the
+  overlapping feather silhouettes intact.
+- [Flipping two visible back-facing faces](review-surface-v8/normal-flip-rejected.png)
+  opened a black wedge below the chin. The first back-facing hit is part of a
+  thin layered shell, not an isolated mistaken normal.
+- [Recessing that triangle's three vertices by 3 mm](review-surface-v8/recess-rejected.png)
+  softened a small upper crease but retained the jagged chest cluster and did
+  not pass visual review.
+
+The earlier 72k-triangle skinned [hero source at the same bow frame](review-surface-v8/highres-source-rejected.png)
+shows denser, darker chest fragments. It cannot be copied directly as a clean
+replacement patch; the new local topology must be intentionally modeled.
+
+The next asset change must replace the local intersecting feather cluster with
+intentional connected topology and continuous cream UVs, retain the 14,958
+triangle budget and split-face material, then recheck neutral, bow hold, side,
+three-quarter, phone playback and interruption. None of the three probes
+changed the Debug app package or production pet.
+
 Rebuild from the repository root:
 
 ```sh
