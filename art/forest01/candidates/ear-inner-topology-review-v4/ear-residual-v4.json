@@ -1,0 +1,652 @@
+{
+  "source": "art/forest01/candidates/ear-inner-topology-review-v4/ear-inner-v4.blend",
+  "render": "art/forest01/candidates/ear-inner-topology-review-v4/review/front.png",
+  "region": [
+    430,
+    455,
+    565,
+    655
+  ],
+  "sample_step": 2,
+  "bright_body_samples": 859,
+  "affected_body_faces": 49,
+  "faces": [
+    {
+      "face": 726,
+      "bright_samples": 133,
+      "all_samples": 141,
+      "example_pixel": [
+        494,
+        633
+      ],
+      "uv_center": [
+        0.695835292339325,
+        0.24836445848147073
+      ]
+    },
+    {
+      "face": 657,
+      "bright_samples": 71,
+      "all_samples": 125,
+      "example_pixel": [
+        524,
+        617
+      ],
+      "uv_center": [
+        0.6940584182739258,
+        0.24149881303310394
+      ]
+    },
+    {
+      "face": 133,
+      "bright_samples": 66,
+      "all_samples": 66,
+      "example_pixel": [
+        496,
+        471
+      ],
+      "uv_center": [
+        0.5332886576652527,
+        0.342621515194575
+      ]
+    },
+    {
+      "face": 7759,
+      "bright_samples": 57,
+      "all_samples": 97,
+      "example_pixel": [
+        554,
+        605
+      ],
+      "uv_center": [
+        0.6910849014918009,
+        0.23806914687156677
+      ]
+    },
+    {
+      "face": 658,
+      "bright_samples": 51,
+      "all_samples": 86,
+      "example_pixel": [
+        498,
+        633
+      ],
+      "uv_center": [
+        0.6930838425954183,
+        0.2458880047003428
+      ]
+    },
+    {
+      "face": 131,
+      "bright_samples": 50,
+      "all_samples": 50,
+      "example_pixel": [
+        524,
+        471
+      ],
+      "uv_center": [
+        0.5301268895467123,
+        0.3428720533847809
+      ]
+    },
+    {
+      "face": 7226,
+      "bright_samples": 49,
+      "all_samples": 74,
+      "example_pixel": [
+        540,
+        521
+      ],
+      "uv_center": [
+        0.4618337154388428,
+        0.8594966530799866
+      ]
+    },
+    {
+      "face": 7199,
+      "bright_samples": 43,
+      "all_samples": 168,
+      "example_pixel": [
+        508,
+        457
+      ],
+      "uv_center": [
+        0.5302612582842509,
+        0.34122732281684875
+      ]
+    },
+    {
+      "face": 7296,
+      "bright_samples": 31,
+      "all_samples": 61,
+      "example_pixel": [
+        502,
+        519
+      ],
+      "uv_center": [
+        0.5306872526804606,
+        0.34468165040016174
+      ]
+    },
+    {
+      "face": 7253,
+      "bright_samples": 30,
+      "all_samples": 36,
+      "example_pixel": [
+        542,
+        577
+      ],
+      "uv_center": [
+        0.9161415298779806,
+        0.7765989899635315
+      ]
+    },
+    {
+      "face": 7390,
+      "bright_samples": 24,
+      "all_samples": 97,
+      "example_pixel": [
+        474,
+        491
+      ],
+      "uv_center": [
+        0.5391902923583984,
+        0.3442976176738739
+      ]
+    },
+    {
+      "face": 233,
+      "bright_samples": 22,
+      "all_samples": 54,
+      "example_pixel": [
+        516,
+        507
+      ],
+      "uv_center": [
+        0.8950844208399454,
+        0.5809223651885986
+      ]
+    },
+    {
+      "face": 237,
+      "bright_samples": 20,
+      "all_samples": 23,
+      "example_pixel": [
+        502,
+        517
+      ],
+      "uv_center": [
+        0.9277858932813009,
+        0.047742498417695366
+      ]
+    },
+    {
+      "face": 7220,
+      "bright_samples": 17,
+      "all_samples": 42,
+      "example_pixel": [
+        490,
+        475
+      ],
+      "uv_center": [
+        0.5380421876907349,
+        0.3429825206597646
+      ]
+    },
+    {
+      "face": 7195,
+      "bright_samples": 16,
+      "all_samples": 17,
+      "example_pixel": [
+        530,
+        467
+      ],
+      "uv_center": [
+        0.921958863735199,
+        0.007945969235152006
+      ]
+    },
+    {
+      "face": 235,
+      "bright_samples": 16,
+      "all_samples": 27,
+      "example_pixel": [
+        524,
+        517
+      ],
+      "uv_center": [
+        0.9287092089653015,
+        0.05119635413090388
+      ]
+    },
+    {
+      "face": 154,
+      "bright_samples": 15,
+      "all_samples": 51,
+      "example_pixel": [
+        530,
+        469
+      ],
+      "uv_center": [
+        0.5252057512601217,
+        0.3422754208246867
+      ]
+    },
+    {
+      "face": 7297,
+      "bright_samples": 12,
+      "all_samples": 98,
+      "example_pixel": [
+        520,
+        525
+      ],
+      "uv_center": [
+        0.530623197555542,
+        0.3452298939228058
+      ]
+    },
+    {
+      "face": 7262,
+      "bright_samples": 12,
+      "all_samples": 218,
+      "example_pixel": [
+        466,
+        551
+      ],
+      "uv_center": [
+        0.5401365558306376,
+        0.346680611371994
+      ]
+    },
+    {
+      "face": 7247,
+      "bright_samples": 12,
+      "all_samples": 21,
+      "example_pixel": [
+        560,
+        591
+      ],
+      "uv_center": [
+        0.5389918088912964,
+        0.9249566793441772
+      ]
+    },
+    {
+      "face": 238,
+      "bright_samples": 10,
+      "all_samples": 12,
+      "example_pixel": [
+        522,
+        523
+      ],
+      "uv_center": [
+        0.46351946393648785,
+        0.8640094598134359
+      ]
+    },
+    {
+      "face": 200,
+      "bright_samples": 9,
+      "all_samples": 24,
+      "example_pixel": [
+        538,
+        571
+      ],
+      "uv_center": [
+        0.5758864283561707,
+        0.9085899591445923
+      ]
+    },
+    {
+      "face": 7268,
+      "bright_samples": 9,
+      "all_samples": 9,
+      "example_pixel": [
+        526,
+        587
+      ],
+      "uv_center": [
+        0.9152846535046896,
+        0.7802942991256714
+      ]
+    },
+    {
+      "face": 7701,
+      "bright_samples": 8,
+      "all_samples": 38,
+      "example_pixel": [
+        456,
+        607
+      ],
+      "uv_center": [
+        0.5427479147911072,
+        0.34922229250272113
+      ]
+    },
+    {
+      "face": 207,
+      "bright_samples": 7,
+      "all_samples": 53,
+      "example_pixel": [
+        482,
+        595
+      ],
+      "uv_center": [
+        0.5347050031026205,
+        0.3478531042734782
+      ]
+    },
+    {
+      "face": 7201,
+      "bright_samples": 6,
+      "all_samples": 21,
+      "example_pixel": [
+        480,
+        491
+      ],
+      "uv_center": [
+        0.5328265825907389,
+        0.3439219295978546
+      ]
+    },
+    {
+      "face": 7264,
+      "bright_samples": 5,
+      "all_samples": 87,
+      "example_pixel": [
+        498,
+        591
+      ],
+      "uv_center": [
+        0.5315863291422526,
+        0.347304234902064
+      ]
+    },
+    {
+      "face": 7716,
+      "bright_samples": 5,
+      "all_samples": 50,
+      "example_pixel": [
+        552,
+        605
+      ],
+      "uv_center": [
+        0.5238627592722574,
+        0.3477234145005544
+      ]
+    },
+    {
+      "face": 7761,
+      "bright_samples": 5,
+      "all_samples": 33,
+      "example_pixel": [
+        494,
+        625
+      ],
+      "uv_center": [
+        0.5352727572123209,
+        0.3491351405779521
+      ]
+    },
+    {
+      "face": 7281,
+      "bright_samples": 4,
+      "all_samples": 5,
+      "example_pixel": [
+        538,
+        527
+      ],
+      "uv_center": [
+        0.832128127415975,
+        0.8709364533424377
+      ]
+    },
+    {
+      "face": 206,
+      "bright_samples": 4,
+      "all_samples": 100,
+      "example_pixel": [
+        478,
+        543
+      ],
+      "uv_center": [
+        0.537047266960144,
+        0.3457521398862203
+      ]
+    },
+    {
+      "face": 7294,
+      "bright_samples": 4,
+      "all_samples": 37,
+      "example_pixel": [
+        524,
+        587
+      ],
+      "uv_center": [
+        0.5276166598002116,
+        0.34712429841359455
+      ]
+    },
+    {
+      "face": 164,
+      "bright_samples": 3,
+      "all_samples": 31,
+      "example_pixel": [
+        474,
+        489
+      ],
+      "uv_center": [
+        0.5414530237515768,
+        0.34349822004636127
+      ]
+    },
+    {
+      "face": 169,
+      "bright_samples": 3,
+      "all_samples": 3,
+      "example_pixel": [
+        540,
+        527
+      ],
+      "uv_center": [
+        0.8343473076820374,
+        0.8667663137118021
+      ]
+    },
+    {
+      "face": 168,
+      "bright_samples": 3,
+      "all_samples": 44,
+      "example_pixel": [
+        514,
+        569
+      ],
+      "uv_center": [
+        0.45967234174410504,
+        0.8589089314142863
+      ]
+    },
+    {
+      "face": 7282,
+      "bright_samples": 3,
+      "all_samples": 46,
+      "example_pixel": [
+        534,
+        581
+      ],
+      "uv_center": [
+        0.5253368020057678,
+        0.34647523363431293
+      ]
+    },
+    {
+      "face": 199,
+      "bright_samples": 3,
+      "all_samples": 21,
+      "example_pixel": [
+        550,
+        589
+      ],
+      "uv_center": [
+        0.9832021196683248,
+        0.9777047236760458
+      ]
+    },
+    {
+      "face": 193,
+      "bright_samples": 3,
+      "all_samples": 31,
+      "example_pixel": [
+        558,
+        593
+      ],
+      "uv_center": [
+        0.5209676822026571,
+        0.3469117780526479
+      ]
+    },
+    {
+      "face": 7758,
+      "bright_samples": 3,
+      "all_samples": 87,
+      "example_pixel": [
+        554,
+        607
+      ],
+      "uv_center": [
+        0.6879627108573914,
+        0.2370739976565043
+      ]
+    },
+    {
+      "face": 7291,
+      "bright_samples": 2,
+      "all_samples": 16,
+      "example_pixel": [
+        504,
+        513
+      ],
+      "uv_center": [
+        0.5307694872220358,
+        0.3442532420158386
+      ]
+    },
+    {
+      "face": 719,
+      "bright_samples": 2,
+      "all_samples": 21,
+      "example_pixel": [
+        558,
+        603
+      ],
+      "uv_center": [
+        0.6859886447588602,
+        0.23163226743539175
+      ]
+    },
+    {
+      "face": 655,
+      "bright_samples": 2,
+      "all_samples": 96,
+      "example_pixel": [
+        454,
+        607
+      ],
+      "uv_center": [
+        0.5428674817085266,
+        0.3485785325368245
+      ]
+    },
+    {
+      "face": 661,
+      "bright_samples": 2,
+      "all_samples": 23,
+      "example_pixel": [
+        522,
+        617
+      ],
+      "uv_center": [
+        0.5272499720255533,
+        0.3482293983300527
+      ]
+    },
+    {
+      "face": 723,
+      "bright_samples": 2,
+      "all_samples": 56,
+      "example_pixel": [
+        442,
+        647
+      ],
+      "uv_center": [
+        0.5402450760205587,
+        0.3495367964108785
+      ]
+    },
+    {
+      "face": 153,
+      "bright_samples": 1,
+      "all_samples": 47,
+      "example_pixel": [
+        546,
+        475
+      ],
+      "uv_center": [
+        0.8944305976231893,
+        0.5714050730069479
+      ]
+    },
+    {
+      "face": 303,
+      "bright_samples": 1,
+      "all_samples": 23,
+      "example_pixel": [
+        472,
+        491
+      ],
+      "uv_center": [
+        0.5424556732177734,
+        0.34382784366607666
+      ]
+    },
+    {
+      "face": 339,
+      "bright_samples": 1,
+      "all_samples": 40,
+      "example_pixel": [
+        452,
+        521
+      ],
+      "uv_center": [
+        0.5419275164604187,
+        0.3447808821996053
+      ]
+    },
+    {
+      "face": 340,
+      "bright_samples": 1,
+      "all_samples": 86,
+      "example_pixel": [
+        450,
+        523
+      ],
+      "uv_center": [
+        0.5419056415557861,
+        0.34535584847132367
+      ]
+    },
+    {
+      "face": 7292,
+      "bright_samples": 1,
+      "all_samples": 1,
+      "example_pixel": [
+        536,
+        527
+      ],
+      "uv_center": [
+        0.8296282291412354,
+        0.8681504130363464
+      ]
+    }
+  ]
+}

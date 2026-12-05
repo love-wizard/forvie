@@ -41,3 +41,23 @@ def test_ear_inner_v4_is_not_the_app_preview():
     preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowMainPreview.usdz"
     v22 = ROOT / "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-main.usdz"
     assert preview.read_bytes() == v22.read_bytes()
+
+
+def test_ear_residual_audit_identifies_unrepaired_uv_islands(tmp_path):
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender is required for the ear render ray audit")
+    report_path = tmp_path / "residual.json"
+    subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python",
+         str(CASE / "audit_residual_ear.py"), "--",
+         str(CASE / "ear-inner-v4.blend"), str(CASE / "review/front.png"),
+         str(report_path)],
+        check=True, capture_output=True, text=True,
+    )
+    report = json.loads(report_path.read_text())
+    faces = {face["face"]: face for face in report["faces"]}
+    assert report["bright_body_samples"] > 0
+    assert {233, 7253}.issubset(faces)
+    assert faces[233]["uv_center"][0] > 0.8
+    assert faces[7253]["uv_center"][1] > 0.7
