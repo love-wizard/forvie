@@ -89,12 +89,22 @@ dynamics = profile.get("run_dynamics", {})
 compression = float(dynamics.get("compression_m", 0))
 flight_rise = float(dynamics.get("flight_rise_m", 0))
 flight_tuck = float(dynamics.get("flight_tuck_m", 0))
+flight_fore_retract = float(dynamics.get("flight_fore_retract_m", 0))
+flight_hind_protract = float(dynamics.get("flight_hind_protract_m", 0))
+flight_fore_extend = float(dynamics.get("flight_fore_extend_m", 0))
+flight_hind_extend = float(dynamics.get("flight_hind_extend_m", 0))
+has_extended_flight = ("flight_fore_extend_m" in dynamics or
+                       "flight_hind_extend_m" in dynamics)
 flight_stride_reduction = float(dynamics.get("flight_stride_reduction", 0))
 flight_pitch_degrees = float(dynamics.get("flight_pitch_degrees", 0))
 flight_windows = dynamics.get("flight_windows", [[0.25, 0.39], [0.75, 0.89]])
 preload_windows = dynamics.get("preload_windows", [[0.13, 0.25], [0.63, 0.75]])
 assert 0 <= compression <= 0.04 and 0 <= flight_rise <= 0.04
 assert 0 <= flight_tuck <= 0.10
+assert 0 <= flight_fore_retract <= 0.10
+assert 0 <= flight_hind_protract <= 0.10
+assert 0 <= flight_fore_extend <= 0.12
+assert 0 <= flight_hind_extend <= 0.12
 assert 0 <= flight_stride_reduction <= 0.6
 assert 0 <= flight_pitch_degrees <= 12
 assert len(flight_windows) == len(preload_windows) == 2
@@ -134,8 +144,15 @@ for frame in range(1, frames + 1):
             progress = (phase - swing) / (1 - swing)
             x = stride * (0.5 - progress)
             z = 0
+        is_front = name.startswith("front_")
+        flight_fold_x = (
+            (-flight_fore_retract if is_front else flight_hind_protract)
+            * (first_flight if has_extended_flight else flight)
+            + ((flight_fore_extend if is_front else -flight_hind_extend)
+               * second_flight if has_extended_flight else 0)
+        )
         target.location = rest[name] + Vector((
-            x * (1 - flight_stride_reduction * flight), 0,
+            x * (1 - flight_stride_reduction * flight) + flight_fold_x, 0,
             z + flight_tuck * flight,
         ))
         target.keyframe_insert(data_path="location", frame=frame)
@@ -192,6 +209,16 @@ for frame in range(1, frames + 1):
 seam = max((last[name] - first[name]).length for name in targets)
 mesh_seam = max((end - start).length for start, end
                 in zip(first_vertices, last_vertices))
+apex_offsets = []
+for start, end in flight_windows:
+    apex_frame = 1 + round((start + end) * (frames - 1) / 2)
+    scene.frame_set(apex_frame)
+    bpy.context.view_layer.update()
+    apex_offsets.append({
+        "frame": apex_frame,
+        "paw_x_from_rest_m": {name: round(target.location.x - rest[name].x, 6)
+                              for name, target in targets.items()},
+    })
 report = {"source": str(source), "profile": str(profile_path),
           "action": action.name, "bones": len(arm.data.bones),
           "frames": [1, frames], "root_advance_m": 0.0,
@@ -201,6 +228,7 @@ report = {"source": str(source), "profile": str(profile_path),
           "worst_ankle": worst_ankle,
           "max_lift_m": {name: round(value, 6) for name, value in max_lifts.items()},
           "airborne_frames": airborne_frames,
+          "flight_apex_paw_offsets": apex_offsets,
           "run_dynamics": dynamics,
           "lowest_mesh_z_m": round(lowest_z, 6),
           "status": f"editable_{profile.get('gait', 'walk')}_loop_visual_review_required"}

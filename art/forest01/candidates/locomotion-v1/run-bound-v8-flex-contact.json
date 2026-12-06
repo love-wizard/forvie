@@ -1,0 +1,43 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/run-bound-v8-flex.blend",
+  "profile": "art/forest01/run-gait-profile-v8.json",
+  "action": "WB_FS_v1.0_RunBound_v8_double_flight_candidate",
+  "fps": 30,
+  "frames": 25,
+  "contact_height_m": 0.005,
+  "solved_root_speed_mps": 0.416666,
+  "root_advance_per_cycle_m": 0.333333,
+  "stationary": {
+    "rms_stance_speed_mps": 0.416666,
+    "max_stance_speed_mps": 0.416672,
+    "stance_travel_m": {
+      "front_l": 0.111111,
+      "front_r": 0.111111,
+      "hind_l": 0.111111,
+      "hind_r": 0.111111
+    },
+    "stance_intervals": {
+      "front_l": 8,
+      "front_r": 8,
+      "hind_l": 8,
+      "hind_r": 8
+    }
+  },
+  "with_travel": {
+    "rms_stance_speed_mps": 3e-06,
+    "max_stance_speed_mps": 1.2e-05,
+    "stance_travel_m": {
+      "front_l": 1e-06,
+      "front_r": 1e-06,
+      "hind_l": 0.0,
+      "hind_r": 0.0
+    },
+    "stance_intervals": {
+      "front_l": 8,
+      "front_r": 8,
+      "hind_l": 8,
+      "hind_r": 8
+    }
+  },
+  "status": "contact_audit_visual_review_required"
+}

@@ -384,6 +384,29 @@ def test_bound_run_dynamics_keep_loop_and_ik_valid_without_approving_visuals(tmp
     assert report["status"] == "editable_run_loop_visual_review_required"
 
 
+def test_double_flight_run_has_distinct_gather_and_extension_poses(tmp_path):
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender CLI is unavailable")
+    output = tmp_path / "double-flight.blend"
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python",
+         str(ROOT / "script/build-looping-gait.py"), "--",
+         str(ROOT / "art/forest01/candidates/locomotion-v1/forest-spirit-v13-flex-four-rig.blend"),
+         str(ROOT / "art/forest01/run-gait-profile-v8.json"), str(output)],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    report = json.loads(output.with_suffix(".json").read_text())
+    gather, extension = report["flight_apex_paw_offsets"]
+    assert gather["frame"] == 9 and extension["frame"] == 21
+    assert extension["paw_x_from_rest_m"]["front_l"] - gather["paw_x_from_rest_m"]["front_l"] > 0.20
+    assert gather["paw_x_from_rest_m"]["hind_l"] - extension["paw_x_from_rest_m"]["hind_l"] > 0.15
+    assert report["airborne_frames"] == [8, 9, 10, 20, 21, 22]
+    assert report["max_ankle_error_m"] < 0.002
+    assert report["loop_seam_m"] == report["mesh_loop_seam_m"] == 0
+
+
 def test_run_travel_review_keeps_whole_character_in_fixed_camera(tmp_path):
     blender = shutil.which("blender")
     if not blender:

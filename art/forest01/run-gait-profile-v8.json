@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "gait": "run",
+  "armature": "WB_FS_TRELLIS_deformation_probe",
+  "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+  "action": "WB_FS_v1.0_RunBound_v8_double_flight_candidate",
+  "fps": 30,
+  "frames": 25,
+  "swing_fraction": 0.64,
+  "stride_m": 0.12,
+  "lift_m": 0.09,
+  "body_bob_m": 0.002,
+  "body_sway_m": 0.003,
+  "spine_pitch_degrees": 5.0,
+  "spine_yaw_degrees": 0.0,
+  "head_counter_degrees": 3.0,
+  "tail_sway_degrees": 6.0,
+  "run_dynamics": {
+    "compression_m": 0.015,
+    "flight_rise_m": 0.03,
+    "flight_tuck_m": 0.095,
+    "flight_stride_reduction": 0.5,
+    "flight_pitch_degrees": 6.0,
+    "flight_windows": [
+      [
+        0.25,
+        0.39
+      ],
+      [
+        0.75,
+        0.89
+      ]
+    ],
+    "preload_windows": [
+      [
+        0.13,
+        0.25
+      ],
+      [
+        0.63,
+        0.75
+      ]
+    ],
+    "flight_fore_retract_m": 0.09,
+    "flight_hind_protract_m": 0.06,
+    "flight_fore_extend_m": 0.1,
+    "flight_hind_extend_m": 0.08
+  },
+  "floor_z_m": -0.5,
+  "chest_region": {
+    "bone": "chest",
+    "x_min": 0.06,
+    "x_max": 0.26,
+    "y_abs_max": 0.085,
+    "z_min": -0.12,
+    "z_max": 0.18,
+    "min_vertices": 50
+  },
+  "limbs": [
+    {
+      "name": "front_l",
+      "phase": 0.25
+    },
+    {
+      "name": "front_r",
+      "phase": 0.25
+    },
+    {
+      "name": "hind_l",
+      "phase": 0.75
+    },
+    {
+      "name": "hind_r",
+      "phase": 0.75
+    }
+  ]
+}
