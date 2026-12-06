@@ -1,0 +1,59 @@
+{
+  "video": "art/forest01/candidates/ear-inner-topology-review-v5/review/interrupt/continuous/before.mp4",
+  "crop_xyxy": [
+    350,
+    900,
+    950,
+    1950
+  ],
+  "window_frames": [
+    0,
+    51
+  ],
+  "sample_every_frames": 3,
+  "foreground_rgb_min": [
+    65,
+    65,
+    25
+  ],
+  "missing_pet_frames": [],
+  "sample_frame_indices": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45
+  ],
+  "adjacent_silhouette_changes": [
+    0.08343,
+    0.02462,
+    0.03756,
+    0.00242,
+    0.00131,
+    0.03752,
+    0.00206,
+    0.00174,
+    0.17426,
+    0.17633,
+    0.15967,
+    0.03567,
+    0.00023,
+    0.01887,
+    0.00295
+  ],
+  "silhouette_change_p90": 0.16842,
+  "max_centroid_travel_pixels": 12.98,
+  "contact_sheet": "art/forest01/candidates/ear-inner-topology-review-v5/review/interrupt/continuous/before-contact.png",
+  "decision": "human_visual_review_required"
+}

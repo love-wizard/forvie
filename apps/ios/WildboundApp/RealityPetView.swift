@@ -273,6 +273,7 @@ final class RealityPetController: NSObject {
     #if DEBUG
     private var previewAnimations: [PetPreviewMotion: AnimationResource] = [:]
     private var previewLoadRequests: [AnyCancellable] = []
+    private var activePreviewMotion: PetPreviewMotion?
     private var mouthPanelModel: ModelEntity?
     private var mouthPanelNeutralTexture: PhysicallyBasedMaterial.Texture?
     private var mouthPanelSmileTexture: PhysicallyBasedMaterial.Texture?
@@ -982,6 +983,7 @@ final class RealityPetController: NSObject {
         }
         ambientWork?.cancel()
         stopReaction()
+        activePreviewMotion = motion
         idlePlayback?.stop()
         idlePlayback = nil
         isAmbientReaction = true
@@ -1350,10 +1352,11 @@ final class RealityPetController: NSObject {
         return 2 * acos(alignment) * 180 / Float.pi
     }
 
-    private func stopReaction() {
+    private func stopReaction(restoreFace: Bool = true) {
         reactionID = UUID()
-        restoreOpenFace()
+        if restoreFace { restoreOpenFace() }
         #if DEBUG
+        activePreviewMotion = nil
         if ProcessInfo.processInfo.arguments.contains("-forestSpiritMouthPanelReactionPreview") {
             setMouthPanelSmile(false)
         }
@@ -1836,18 +1839,35 @@ final class RealityPetController: NSObject {
         guard touchZone == .earTip || touchZone == .tailTip ||
                 touchZone == .pawTip || touchZone == .back ||
                 view?.entity(at: point) != nil else { return }
+        #if DEBUG
+        let softenBowInterruption = activePreviewMotion == .greetBow &&
+            !isOpenFace && sleepyHalfFaceTexture != nil
+        #else
+        let softenBowInterruption = false
+        #endif
         blinkWork?.cancel()
-        restoreOpenFace()
+        if !softenBowInterruption { restoreOpenFace() }
         let keepHeldGaze = touchZone == .tailTip &&
             heldLookBackMotion.flatMap { tailTouchHeldAnimations[$0] } != nil
         if isAmbientReaction && !keepHeldGaze {
-            stopReaction()
+            stopReaction(restoreFace: !softenBowInterruption)
             playIdleIfAllowed()
             scheduleAmbientMotion(after: AmbientPetMotion.betweenMotions)
         } else if !keepHeldGaze && reactionPlayback != nil && interaction.state == .idle {
-            stopReaction()
+            stopReaction(restoreFace: !softenBowInterruption)
             playIdleIfAllowed()
         }
+        #if DEBUG
+        if softenBowInterruption, let half = sleepyHalfFaceTexture {
+            blinkPreviewID = UUID()
+            let transition = blinkPreviewID
+            setFaceTexture(half, isOpen: false)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
+                guard let self, self.blinkPreviewID == transition else { return }
+                self.restoreOpenFace()
+            }
+        }
+        #endif
         touchStart = point
         previousTouch = point
         moved = false

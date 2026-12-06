@@ -8,6 +8,8 @@
 
 补充鞠躬触摸打断：同一次模拟器测试的闭眼保持→身体触摸后睁眼→站立恢复三帧已逐张目视检查，旧鞠躬完成状态不会覆盖新触摸反应；新增 UI 测试通过，iOS 全套 `Test-Wildbound-2026.12.06_08-36-07-+0800.xcresult` **191/191**。[对照图](../../art/forest01/candidates/ear-inner-topology-review-v5/review/interrupt/held-before-touch.png)与完整证据见 v5 README。该项只验证模拟器触摸及静帧恢复；中断过程的连续节奏和真机仍未验收。
 
+连续录像补查发现上述静帧遗漏了闭眼贴图瞬间切到睁眼的跳变。Debug 鞠躬打断现在经已有半眼贴图过渡 0.12 秒；[修前](../../art/forest01/candidates/ear-inner-topology-review-v5/review/interrupt/continuous/before.mp4)与[修后](../../art/forest01/candidates/ear-inner-topology-review-v5/review/interrupt/continuous/after.mp4)正常速度短片及逐帧表已目视复核：闭→半→开可见，头部连续回正。修后定向 UI 测试 1/1、iOS 全套 `Test-Wildbound-2026.12.06_09-09-10-+0800.xcresult` **191/191**、Release 模拟器构建通过。仅通过**正面模拟器连续过渡视觉闸门**，侧面和真机仍待验收。
+
 ## 2026-12-05 D06/D07 耳内碎纹 v4 离线候选
 
 在 v22 鞠躬 Debug 母版上，按正面可见面反查连续压缩 64 个耳内面的 UV，并增加 96 面、81 顶点的三片蒙皮白叶。合并后 **14,899 面、31 骨**；USDZ 通过 ARKit 与 31 骨绑定审计。给原高模法线传递加只含旧身体顶点的组，避免新叶并入后被照黑。自行复核正、斜侧、侧、背离线图：原白色碎纹减少，侧面仍露窄白片；桃色衬底叠片方案形成硬边，否决。第一次 iOS 定向测试等待预览就绪超时，第二次 Xcode 写结果包报 `mkstemp: No such file or directory`，均不能证明手机视觉通过。App 已恢复 v22 Debug 包，正式模型未动。可复现脚本、源资产、对照图及故障记录在 [`ear-inner-topology-review-v4`](../../art/forest01/candidates/ear-inner-topology-review-v4/README.md)。**v4 仅离线候选，不计为 D06/D07/D08 完成。**
