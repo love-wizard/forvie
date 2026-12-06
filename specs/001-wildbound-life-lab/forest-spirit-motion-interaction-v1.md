@@ -4,7 +4,9 @@
 
 在 v4 可编辑母版上，把 7 个确认属于错误亮纹的身体面 UV 定点采到桃色，并仅翻转 96 个新增白叶面的面向。离线 Cycles 图先前误将背面正常显示，首次 RealityKit 手机截图中三片叶几乎消失；法线审计发现其中 84/96 面背向正面镜头。翻面后，定向模拟器测试 **3/3** 通过，亲自复核正面中性、闭眼保持、斜侧和侧面截图；正常速度鞠躬视频与逐帧接触表可见起势、低头闭眼、回正，白叶未消失、身体未闪黑。**14,899 三角面、31 骨、ARKit 检查与 v22 绑定矩阵一致。** 当前 Debug 鞠躬主预览已换成 v5，Release 与正式 `ForestSpirit.usdz` 未更改。证据、可重建脚本和否决方案见 [`ear-inner-topology-review-v5`](../../art/forest01/candidates/ear-inner-topology-review-v5/README.md)。侧面窄白边、胸羽平整、动作打断和真机仍待修，**不计为正式 D06/D07/D08 验收完成**。
 
-最终回归：Python **327/327**、集成 **84/84**、iOS `Test-Wildbound-2026.12.06_08-18-35-+0800.xcresult` **190/190**；制作 skill 校验通过。
+耳内 v5 首轮回归：Python **327/327**、集成 **84/84**、iOS `Test-Wildbound-2026.12.06_08-18-35-+0800.xcresult` **190/190**；制作 skill 校验通过。
+
+补充鞠躬触摸打断：同一次模拟器测试的闭眼保持→身体触摸后睁眼→站立恢复三帧已逐张目视检查，旧鞠躬完成状态不会覆盖新触摸反应；新增 UI 测试通过，iOS 全套 `Test-Wildbound-2026.12.06_08-36-07-+0800.xcresult` **191/191**。[对照图](../../art/forest01/candidates/ear-inner-topology-review-v5/review/interrupt/held-before-touch.png)与完整证据见 v5 README。该项只验证模拟器触摸及静帧恢复；中断过程的连续节奏和真机仍未验收。
 
 ## 2026-12-05 D06/D07 耳内碎纹 v4 离线候选
 

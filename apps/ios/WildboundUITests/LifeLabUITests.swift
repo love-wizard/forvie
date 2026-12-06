@@ -275,6 +275,50 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
     }
 
+    func testGreetBowTouchInterruptsClosedEyeHold() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritGreetBowPreview", "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Greet bow preview ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 25)
+        let button = app.buttons["previewForestSpiritGreetBow"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        button.tap()
+        expectation(for: NSPredicate(format: "value == %@", "Previewing GreetBow, eyes closed, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Forest Spirit bow before touch interruption"
+        held.lifetime = .keepAlways
+        add(held)
+
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
+            .press(forDuration: 0.1)
+        let touchReaction = NSPredicate(format: "value CONTAINS %@ OR value == %@",
+                                        "Tail responded", "Tail wagging")
+        expectation(for: touchReaction, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let interrupted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        interrupted.name = "Forest Spirit bow interrupted by body touch"
+        interrupted.lifetime = .keepAlways
+        add(interrupted)
+
+        expectation(for: NSPredicate(format: "value == %@", "Animated, tail motion complete"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 8)
+        Thread.sleep(forTimeInterval: 1.2)
+        XCTAssertNotEqual(pet.value as? String,
+                          "Previewed GreetBow, eyes recovered, head moved",
+                          "An interrupted bow must not report its stale completion")
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Forest Spirit after bow touch interruption"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     private func greetBowChestBrightFraction() -> Double {
         guard let image = XCUIScreen.main.screenshot().image.cgImage else { return 0 }
         let rect = CGRect(x: CGFloat(image.width) * 0.46,
