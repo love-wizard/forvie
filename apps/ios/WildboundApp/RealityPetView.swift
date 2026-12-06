@@ -1668,7 +1668,9 @@ final class RealityPetController: NSObject {
                   let initialHead, let head = self.jointRotation(endingIn: "head") else { return }
             headResponded = self.jointChangeDegrees(from: initialHead, to: head) > 10
             if headResponded {
-                self.view?.accessibilityValue = "Back touched, relaxed head bowed"
+                self.view?.accessibilityValue = self.isOpenFace
+                    ? "Back touched, head bowed but eyes unverified"
+                    : "Back touched, eyes closed and relaxed head bowed"
             }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.78) { [weak self] in

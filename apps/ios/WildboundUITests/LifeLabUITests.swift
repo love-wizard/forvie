@@ -1447,7 +1447,8 @@ final class LifeLabUITests: XCTestCase {
         add(before)
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.37, dy: 0.46))
             .press(forDuration: 0.1)
-        let bow = NSPredicate(format: "value == %@", "Back touched, relaxed head bowed")
+        let bow = NSPredicate(format: "value == %@",
+                              "Back touched, eyes closed and relaxed head bowed")
         expectation(for: bow, evaluatedWith: pet)
         waitForExpectations(timeout: 3)
         let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
@@ -1459,6 +1460,50 @@ final class LifeLabUITests: XCTestCase {
         waitForExpectations(timeout: 4)
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         recovered.name = "Forest Spirit back pat recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testBackPatClosedEyeHoldIsInterruptedByBodyTap() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-disableAmbientPetMotion", "-soundEnabled", "YES"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.48))
+            .press(forDuration: 0.1,
+                   thenDragTo: pet.coordinate(withNormalizedOffset: CGVector(dx: 0.77, dy: 0.48)))
+        expectation(for: NSPredicate(format: "value == %@", "Looking back, gaze held"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.37, dy: 0.46))
+            .press(forDuration: 0.1)
+        expectation(for: NSPredicate(format: "value == %@",
+                                    "Back touched, eyes closed and relaxed head bowed"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
+            .press(forDuration: 0.1)
+        expectation(for: NSPredicate(format: "value CONTAINS %@ OR value == %@",
+                                    "Tail responded", "Tail wagging"), evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let interrupted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        interrupted.name = "Forest Spirit back pat interrupted by body touch"
+        interrupted.lifetime = .keepAlways
+        add(interrupted)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, tail motion complete"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 8)
+        Thread.sleep(forTimeInterval: 1.2)
+        XCTAssertNotEqual(pet.value as? String, "Animated, back pat complete",
+                          "The interrupted back pat must not report stale completion")
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Forest Spirit after back pat interruption"
         recovered.lifetime = .keepAlways
         add(recovered)
     }

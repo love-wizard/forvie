@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "E5F95EFD-4B48-45CA-AEB0-209BABA71038.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Forest Spirit after back pat interruption_0_8D67DA6B-5146-4991-A464-B57060202053.png",
+        "timestamp" : 1796550910.15
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "201BDFA7-25E3-4A28-BD58-40F60FE9C7F0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Forest Spirit back pat interrupted by body touch_0_AF293FD5-4480-4566-ADCD-4613710E360E.png",
+        "timestamp" : 1796550907.737
+      }
+    ],
+    "testIdentifier" : "LifeLabUITests/testBackPatClosedEyeHoldIsInterruptedByBodyTap()",
+    "testIdentifierURL" : "test://com.apple.xcode/Wildbound/WildboundUITests/LifeLabUITests/testBackPatClosedEyeHoldIsInterruptedByBodyTap"
+  }
+]
