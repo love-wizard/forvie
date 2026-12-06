@@ -14,6 +14,7 @@ REPAIR = ROOT / "script/repair-pet-hind-sole-weights.py"
 GRADIENT = ROOT / "script/repair-pet-hind-sole-gradient.py"
 SEAM_AUDIT = ROOT / "script/audit-pet-hind-sole-seam.py"
 RENDER = ROOT / "script/render-pet-hind-sole-bend.py"
+GEODESIC = ROOT / "art/forest01/candidates/locomotion-v1/repair_hind_geodesic_probe.py"
 
 
 def run_repair(blender, source, target):
@@ -88,3 +89,28 @@ def test_gradient_removes_hard_transfer_boundary_without_approving_foot(tmp_path
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert image.stat().st_size > 100_000
+
+
+def test_geodesic_probe_is_repeatable_evidence_not_a_visual_approval(tmp_path):
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender CLI is unavailable")
+    candidate = tmp_path / "geodesic.blend"
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python", str(GEODESIC),
+         "--", str(SOURCE), str(candidate)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    report = json.loads(candidate.with_suffix(".json").read_text())
+    assert report["status"] == "geodesic_candidate_visual_rejected"
+    assert report["vertices_changed"] == 459
+    assert report["neutral_max_position_error_m"] < 1e-6
+    seam = tmp_path / "seam.json"
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python", str(SEAM_AUDIT),
+         "--", str(SOURCE), str(candidate), str(seam)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert 1 < json.loads(seam.read_text())["max_fixed_to_source_ratio"] < 1.2

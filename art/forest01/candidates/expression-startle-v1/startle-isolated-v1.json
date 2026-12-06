@@ -1,0 +1,123 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/forest-spirit-v10-chestfix.blend",
+  "profile": "art/forest01/motion-profile-v1.json",
+  "recipe": "art/forest01/candidates/expression-startle-v1/startle-only-v1.json",
+  "bones": 31,
+  "triangles": 14958,
+  "clips": {
+    "Startle": {
+      "action": "WB_FS_v1.0_Startle",
+      "role": "planted_loop",
+      "frames": [
+        1,
+        37
+      ],
+      "keyframes": 6,
+      "review_frames": [
+        1,
+        5,
+        9,
+        17,
+        25,
+        37
+      ],
+      "touched_bones": [
+        "ear_l_base",
+        "ear_l_tip",
+        "ear_r_base",
+        "ear_r_tip",
+        "head",
+        "neck",
+        "tail_1",
+        "tail_2",
+        "tail_3",
+        "tail_4"
+      ],
+      "loop_error_degrees": 0.0,
+      "max_paw_drift_m": 0.0,
+      "max_vertex_displacement_m": 0.170202,
+      "protected_region_displacement_m": {},
+      "max_rotation_degrees": {
+        "ear_l_base": 6.999789,
+        "tail_3": 2.4794,
+        "head": 17.116365,
+        "tail_1": 3.999956,
+        "ear_r_base": 4.200059,
+        "tail_2": 3.279926,
+        "ear_l_tip": 4.200059,
+        "neck": 7.999956,
+        "tail_4": 1.720056,
+        "ear_r_tip": 6.299784
+      },
+      "samples": {
+        "1": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.0,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "3": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.041479,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "5": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.113313,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "7": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.15681,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "9": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.170202,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "13": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.134751,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "17": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.066995,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "21": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.008842,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "25": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.020184,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "31": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.010084,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        },
+        "37": {
+          "paw_drift_m": 0.0,
+          "max_vertex_displacement_m": 0.0,
+          "minimum_world_z_m": -0.500368,
+          "vertices_below_ground_allowance": 0
+        }
+      }
+    }
+  },
+  "status": "structural_pass_visual_review_required"
+}

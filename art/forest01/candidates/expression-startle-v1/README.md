@@ -1,0 +1,5 @@
+# Startle v1: visual rejection
+
+`startle-only-v1.json` is an isolated 37-frame hand-authored study on the current v10 rig. Compile it with `script/compile-pet-motions.py` and render with `script/render-pet-motion-review.py`. It combines a quick head/neck lift, both ear flicks and a small tail counter-move, then recovers to the neutral pose. The structural report has 31 bones, 14,958 triangles, zero paw drift, zero loop seam, about 17.1° peak head rotation, and no new floor penetration. `review-v1/` holds fixed front, side and three-quarter onset, peak and recovery frames.
+
+I inspected the [neutral](review-v1/threequarter/Startle/frame-001.png), [peak](review-v1/threequarter/Startle/frame-009.png), [recovery](review-v1/threequarter/Startle/frame-037.png), and [front peak](review-v1/front/Startle/frame-009.png) at full-character size. The pet simply looks upward; its eyes, trunk and stance do not convey surprise. **Visual reject.** Do not export, bind to an encounter, or mark `startle` ready. A future startle needs a readable whole-body recoil and widened-eye or mouth signal on a repaired rig. This study is independent of UniMate.
