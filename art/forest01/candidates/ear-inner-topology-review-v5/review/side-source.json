@@ -1,0 +1,57 @@
+{
+  "source": "art/forest01/candidates/ear-inner-topology-review-v5/ear-inner-v5.blend",
+  "source_sha256": "695b5d8eecb40405adbb8a8143cb45d3154df2024456b06372cee40171fbdb64",
+  "original_body_face_count": 14567,
+  "appended_leaf_faces": 96,
+  "side_ear_root_samples": [
+    {
+      "pixel": [
+        275,
+        610
+      ],
+      "face": 573,
+      "uv": [
+        0.172746,
+        0.707356
+      ],
+      "source": "inherited_body"
+    },
+    {
+      "pixel": [
+        275,
+        635
+      ],
+      "face": 8424,
+      "uv": [
+        0.172804,
+        0.715743
+      ],
+      "source": "inherited_body"
+    },
+    {
+      "pixel": [
+        300,
+        635
+      ],
+      "face": 8376,
+      "uv": [
+        0.167205,
+        0.716042
+      ],
+      "source": "inherited_body"
+    },
+    {
+      "pixel": [
+        300,
+        660
+      ],
+      "face": 8422,
+      "uv": [
+        0.168651,
+        0.719468
+      ],
+      "source": "inherited_body"
+    }
+  ],
+  "decision": "side_root_is_inherited_body_geometry_not_appended_leaves"
+}
