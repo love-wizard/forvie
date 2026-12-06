@@ -1,0 +1,23 @@
+{
+  "base": "art/forest01/candidates/expression-eye-v1/half-eye-3d-v3.png",
+  "edit": "art/forest01/candidates/expression-eye-v1/review-half-lid-ai-20261206/rejected-atlas.png",
+  "base_size": [
+    1024,
+    1024
+  ],
+  "edit_size": [
+    1254,
+    1254
+  ],
+  "allowed_rectangles": [
+    [
+      100,
+      100,
+      900,
+      900
+    ]
+  ],
+  "size_matches": false,
+  "status": "rejected",
+  "reason": "atlas_dimensions_changed"
+}
