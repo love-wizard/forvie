@@ -1,0 +1,17 @@
+{
+  "source": "art/forest01/candidates/interaction-body-v1/body-tap-ack-v1.blend",
+  "target_rig": "art/forest01/candidates/locomotion-v1/bind-migration-v1/v13-recipe-v1.blend",
+  "bones": 31,
+  "vertices": 7323,
+  "clips": {
+    "BodyTapAck": {
+      "frame_range": [
+        1.0,
+        61.0
+      ],
+      "max_evaluated_vertex_delta_m": 1.7520749593235324e-07,
+      "worst_frame": 42
+    }
+  },
+  "status": "retarget_visual_candidate_only"
+}

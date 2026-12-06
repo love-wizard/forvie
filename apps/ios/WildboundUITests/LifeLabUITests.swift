@@ -307,8 +307,8 @@ final class LifeLabUITests: XCTestCase {
 
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
             .press(forDuration: 0.1)
-        let touchReaction = NSPredicate(format: "value CONTAINS %@ OR value == %@",
-                                        "Tail responded", "Tail wagging")
+        let touchReaction = NSPredicate(format: "value BEGINSWITH %@ OR value == %@",
+                                        "Body touched", "Animated, tail motion complete")
         expectation(for: touchReaction, evaluatedWith: pet)
         waitForExpectations(timeout: 5)
         let interrupted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
@@ -830,7 +830,8 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
             .press(forDuration: 0.1)
-        expectation(for: NSPredicate(format: "value CONTAINS %@", "Tail responded"),
+        expectation(for: NSPredicate(format: "value BEGINSWITH %@ OR value == %@",
+                                    "Body touched", "Animated, tail motion complete"),
                     evaluatedWith: pet)
         waitForExpectations(timeout: 6)
     }
@@ -912,6 +913,57 @@ final class LifeLabUITests: XCTestCase {
         waitForExpectations(timeout: 8)
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         recovered.name = "Back pat recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testBodyTapAckPreviewFrontPhoneReview() {
+        reviewBodyTapAckAtAngle(nil, label: "front")
+    }
+
+    func testBodyTapAckPreviewSidePhoneReview() {
+        reviewBodyTapAckAtAngle("-forestSpiritBodyTapAckSidePreview", label: "side")
+    }
+
+    func testBodyTapAckPreviewQuarterPhoneReview() {
+        reviewBodyTapAckAtAngle("-forestSpiritBodyTapAckQuarterPreview", label: "quarter")
+    }
+
+    private func reviewBodyTapAckAtAngle(_ angle: String?, label: String) {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritBodyTapAckPreview", "-disableAmbientPetMotion"]
+        if let angle { app.launchArguments.append(angle) }
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let preview = app.buttons["previewForestSpiritBodyTapAck"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Body tap acknowledgement \(label) before"
+        before.lifetime = .keepAlways
+        add(before)
+        // Optional Debug resources can finish loading after the base pet.
+        for _ in 0..<5 {
+            preview.tap()
+            if (pet.value as? String ?? "").hasPrefix("Previewing BodyTapAck") { break }
+            Thread.sleep(forTimeInterval: 0.4)
+        }
+        expectation(for: NSPredicate(format: "value == %@",
+                                    "Previewing BodyTapAck, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Body tap acknowledgement \(label) gaze held"
+        held.lifetime = .keepAlways
+        add(held)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Body tap acknowledgement \(label) recovered"
         recovered.lifetime = .keepAlways
         add(recovered)
     }
@@ -1386,6 +1438,38 @@ final class LifeLabUITests: XCTestCase {
         XCTAssertEqual(pet.value as? String, "Animated, tail motion complete")
     }
 
+    func testBodyTapTurnsHeadAndReturnsToIdle() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-disableAmbientPetMotion")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Body tap before"
+        before.lifetime = .keepAlways
+        add(before)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
+            .press(forDuration: 0.1)
+        expectation(for: NSPredicate(format: "value == %@", "Body touched, head responded"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let responding = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        responding.name = "Body tap head response"
+        responding.lifetime = .keepAlways
+        add(responding)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, tail motion complete"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Body tap recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     func testTurnedTailTipTapWagsTailAndReturnsToIdle() {
         let app = XCUIApplication()
         app.launch()
@@ -1489,8 +1573,9 @@ final class LifeLabUITests: XCTestCase {
 
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
             .press(forDuration: 0.1)
-        expectation(for: NSPredicate(format: "value CONTAINS %@ OR value == %@",
-                                    "Tail responded", "Tail wagging"), evaluatedWith: pet)
+        expectation(for: NSPredicate(format: "value BEGINSWITH %@ OR value == %@",
+                                    "Body touched", "Animated, tail motion complete"),
+                    evaluatedWith: pet)
         waitForExpectations(timeout: 5)
         let interrupted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         interrupted.name = "Forest Spirit back pat interrupted by body touch"

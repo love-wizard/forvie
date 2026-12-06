@@ -148,6 +148,7 @@ enum PetPreviewMotion: String, CaseIterable {
     case backPatV3 = "BackPatV3"
     case sleepy = "Sleepy"
     case greetBow = "GreetBow"
+    case bodyTapAck = "BodyTapAck"
 
     var title: String {
         switch self {
@@ -160,11 +161,12 @@ enum PetPreviewMotion: String, CaseIterable {
         case .backPatV3: return "背部轻拍试稿"
         case .sleepy: return "困倦试稿"
         case .greetBow: return "示好鞠躬试稿"
+        case .bodyTapAck: return "身体回应试稿"
         }
     }
 
     var resourceName: String {
-        (self == .sleepy || self == .greetBow)
+        (self == .sleepy || self == .greetBow || self == .bodyTapAck)
             ? "ForestSpirit" + rawValue + "Preview" : "ForestSpirit" + rawValue
     }
 }
@@ -231,6 +233,7 @@ final class RealityPetController: NSObject {
     private var liftInAnimation: AnimationResource?
     private var liftOutAnimation: AnimationResource?
     private var tailWagAnimation: AnimationResource?
+    private var bodyTapAckAnimation: AnimationResource?
     private var tailTouchAnimation: AnimationResource?
     private var tailTouchHeldAnimations: [PetLookBackMotion: AnimationResource] = [:]
     private var earTouchAnimation: AnimationResource?
@@ -256,6 +259,7 @@ final class RealityPetController: NSObject {
     private var loadRequest: AnyCancellable?
     private var reactionLoadRequest: AnyCancellable?
     private var tailLoadRequest: AnyCancellable?
+    private var bodyTapAckLoadRequest: AnyCancellable?
     private var tailTouchLoadRequest: AnyCancellable?
     private var earLoadRequest: AnyCancellable?
     private var curiousLoadRequest: AnyCancellable?
@@ -430,10 +434,12 @@ final class RealityPetController: NSObject {
         frontYaw = yaw
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepySidePreview") ||
-            ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowSidePreview") {
+            ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowSidePreview") ||
+            ProcessInfo.processInfo.arguments.contains("-forestSpiritBodyTapAckSidePreview") {
             yaw += 1.05
         } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepyQuarterPreview") ||
-                    ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowQuarterPreview") {
+                    ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowQuarterPreview") ||
+                    ProcessInfo.processInfo.arguments.contains("-forestSpiritBodyTapAckQuarterPreview") {
             yaw += 0.40
         } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritPawTouchQuarterPreview") {
             yaw += 0.40
@@ -462,6 +468,7 @@ final class RealityPetController: NSObject {
         loadPetLean()
         loadLiftMotions()
         loadTailWag()
+        loadBodyTapAck()
         loadTailTouch()
         loadEarTouch()
         loadCuriousLook()
@@ -583,6 +590,28 @@ final class RealityPetController: NSObject {
                     return
                 }
                 self.tailWagAnimation = clip
+                self.updateReadyStatus()
+            })
+    }
+
+    private func loadBodyTapAck() {
+        guard let url = Bundle.main.url(forResource: "ForestSpiritBodyTapAck", withExtension: "usdz") else {
+            print("Forest Spirit BodyTapAck motion file is missing")
+            return
+        }
+        bodyTapAckLoadRequest = Entity.loadAsync(contentsOf: url)
+            .receive(on: DispatchQueue.main)
+            .sink(receiveCompletion: { completion in
+                if case let .failure(error) = completion {
+                    print("Forest Spirit BodyTapAck USDZ load failed: \(error)")
+                }
+            }, receiveValue: { [weak self] loaded in
+                guard let self,
+                      let clip = self.findAnimation(named: "BodyTapAck", in: loaded)?.animation else {
+                    print("Forest Spirit BodyTapAck animation is unavailable")
+                    return
+                }
+                self.bodyTapAckAnimation = clip
                 self.updateReadyStatus()
             })
     }
@@ -943,6 +972,8 @@ final class RealityPetController: NSObject {
         for motion in PetPreviewMotion.allCases {
             if motion == .greetBow && !ProcessInfo.processInfo.arguments.contains(
                 "-forestSpiritGreetBowPreview") { continue }
+            if motion == .bodyTapAck && !ProcessInfo.processInfo.arguments.contains(
+                "-forestSpiritBodyTapAckPreview") { continue }
             guard let url = Bundle.main.url(forResource: motion.resourceName,
                                             withExtension: "usdz") else {
                 print("Forest Spirit preview \(motion.rawValue) file is missing")
@@ -996,6 +1027,8 @@ final class RealityPetController: NSObject {
         let initialGreetHead = motion == .greetBow
             ? jointRotation(endingIn: "head") : nil
         let initialSleepyHead = motion == .sleepy
+            ? jointRotation(endingIn: "head") : nil
+        let initialBodyAckHead = motion == .bodyTapAck
             ? jointRotation(endingIn: "head") : nil
         let previewClip = motion == .walkLoop ? clip.repeat() : clip
         reactionPlayback = animationOwner.playAnimation(
@@ -1090,6 +1123,18 @@ final class RealityPetController: NSObject {
                 }
             }
         }
+        if motion == .bodyTapAck {
+            for sampleTime in [0.55, 0.75, 0.95] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + sampleTime) { [weak self] in
+                    guard let self, self.reactionID == currentReaction,
+                          let initialBodyAckHead,
+                          let current = self.jointRotation(endingIn: "head") else { return }
+                    if self.jointChangeDegrees(from: initialBodyAckHead, to: current) > 10 {
+                        self.view?.accessibilityValue = "Previewing BodyTapAck, head moved"
+                    }
+                }
+            }
+        }
         if motion == .headShake {
             for sampleTime in [0.65, 0.85, 1.05] {
                 DispatchQueue.main.asyncAfter(deadline: .now() + sampleTime) { [weak self] in
@@ -1181,7 +1226,8 @@ final class RealityPetController: NSObject {
     }
 
     private func updateReadyStatus() {
-        guard petLeanAnimation != nil, tailWagAnimation != nil, tailTouchAnimation != nil,
+        guard petLeanAnimation != nil, tailWagAnimation != nil, bodyTapAckAnimation != nil,
+              tailTouchAnimation != nil,
               tailTouchHeldAnimations.count == 2,
               earTouchAnimation != nil, curiousLookAnimation != nil,
               backPatAnimation != nil,
@@ -1504,14 +1550,16 @@ final class RealityPetController: NSObject {
         }
     }
 
-    private func playTailWag(tailTouched: Bool) {
+    private func playTailWag(tailTouched: Bool, bodyAcknowledgement: Bool = false) {
         let heldMotion = tailTouched ? heldLookBackMotion : nil
         let heldClip = heldMotion.flatMap { tailTouchHeldAnimations[$0] }
         guard !reduceMotion, (reactionPlayback == nil || heldClip != nil),
               let animationOwner,
-              let clip = heldClip ?? (tailTouched ? tailTouchAnimation : tailWagAnimation) else { return }
+              let clip = heldClip ?? (tailTouched ? tailTouchAnimation :
+                  bodyAcknowledgement ? bodyTapAckAnimation : tailWagAnimation) else { return }
         let initialTail = jointRotation(endingIn: "tail_1")
-        let initialHead = heldClip == nil ? nil : jointRotation(endingIn: "head")
+        let initialHead = (heldClip != nil || bodyAcknowledgement)
+            ? jointRotation(endingIn: "head") : nil
         let previousPlayback = heldClip == nil ? nil : reactionPlayback
         if previousPlayback != nil {
             reactionID = UUID()
@@ -1529,7 +1577,8 @@ final class RealityPetController: NSObject {
                 previousPlayback.stop()
             }
         }
-        view?.accessibilityValue = tailTouched ? "Tail tip touched, tail wagging" : "Tail wagging"
+        view?.accessibilityValue = tailTouched ? "Tail tip touched, tail wagging" :
+            bodyAcknowledgement ? "Body touched, looking over" : "Tail wagging"
         let currentReaction = UUID()
         reactionID = currentReaction
         var tailResponded = false
@@ -1541,12 +1590,13 @@ final class RealityPetController: NSObject {
                       let initialTail, let current = self.jointRotation(endingIn: "tail_1") else { return }
                 if self.jointChangeDegrees(from: initialTail, to: current) > 5 {
                     tailResponded = true
-                    if let initialHead, let head = self.jointRotation(endingIn: "head"),
-                       self.jointChangeDegrees(from: initialHead, to: head) < 8 {
-                        self.view?.accessibilityValue = "Tail responded, gaze held"
-                    } else {
-                        self.view?.accessibilityValue = "Tail responded"
-                    }
+                    if let initialHead, let head = self.jointRotation(endingIn: "head") {
+                        let headChange = self.jointChangeDegrees(from: initialHead, to: head)
+                        self.view?.accessibilityValue = bodyAcknowledgement && headChange > 10
+                            ? "Body touched, head responded"
+                            : heldClip != nil && headChange < 8
+                                ? "Tail responded, gaze held" : "Tail responded"
+                    } else { self.view?.accessibilityValue = "Tail responded" }
                 }
             }
         }
@@ -1940,7 +1990,8 @@ final class RealityPetController: NSObject {
             else if touchZone == .head { playCuriousLook() }
             else if touchZone == .back { playBackPat() }
             else if touchZone == .pawTip { playRaisePawTouch() }
-            else { playTailWag(tailTouched: touchZone == .tailTip) }
+            else { playTailWag(tailTouched: touchZone == .tailTip,
+                               bodyAcknowledgement: touchZone == .body) }
             onPoke?(touchZone)
         }
         touchStart = nil

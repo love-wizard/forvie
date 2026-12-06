@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "8DEF9A86-92B0-46CE-8788-50DB61B26E63.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Body tap acknowledgement front recovered_0_37F4573F-28C2-4A94-978B-E5CF40BB21B0.png",
+        "timestamp" : 1796552953.595
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "6DC4E764-736B-42DA-80AE-B767C744EE57.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Body tap acknowledgement front gaze held_0_38FC3267-1CA2-47AB-817F-36C296D682AF.png",
+        "timestamp" : 1796552952.378
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "9F2485D8-FF12-41DA-8AE7-67EA506C2505.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Body tap acknowledgement front before_0_ECE6A3AD-19BE-432E-8ABA-7A3F6872AAF1.png",
+        "timestamp" : 1796552950.819
+      }
+    ],
+    "testIdentifier" : "LifeLabUITests/testBodyTapAckPreviewFrontPhoneReview()",
+    "testIdentifierURL" : "test://com.apple.xcode/Wildbound/WildboundUITests/LifeLabUITests/testBodyTapAckPreviewFrontPhoneReview"
+  }
+]

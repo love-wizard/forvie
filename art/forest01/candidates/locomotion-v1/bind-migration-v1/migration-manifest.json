@@ -1,0 +1,240 @@
+{
+  "v13_main": "art/forest01/candidates/locomotion-v1/bind-migration-v1/forest-spirit-v13-main.usdz",
+  "existing_clip_count": 19,
+  "candidate_count": 19,
+  "pending_current_sources": [
+    "apps/ios/WildboundApp/Assets/ForestSpiritEarTouch.usdz"
+  ],
+  "max_frame_mesh_delta_m": 2.1033874472220397e-07,
+  "clips": [
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritBackPatV3.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritBackPatV3.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.84354827279726e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        68
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritBodyTapAck.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritBodyTapAck.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.7520749593235324e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritCuriousLook.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-base/CuriousLook.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 7.300048299977713e-08,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritEarFlick.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-base/EarFlick.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 7.300048299977713e-08,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritEarTouch.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritEarTouch.usdz",
+      "action_source_matches_shipped": false,
+      "max_frame_mesh_delta_m": 1.5575099706923122e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        31
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritHeadShake.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-base/HeadShake.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.8189185285171422e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        91
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritLiftIn.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-base/LiftIn.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.8671101460071903e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        31
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritLiftOut.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-base/LiftOut.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.7854209194066762e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        31
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritListen.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritListen.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.55572690202453e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritLookBackLeft.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritLookBackLeft.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.60663266873716e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        73
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritLookBackRight.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritLookBackRight.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.8871638233551387e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        73
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritNod.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-base/Nod.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.84354827279726e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritPetLean.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-base/PetLean.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 2.1033874472220397e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        91
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritRaisePawV3.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritRaisePawV3.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.9371509552001953e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritTailTouch.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritTailTouch.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.525110474663825e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritTailTouchHeldLeft.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritTailTouchHeldLeft.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.525110474663825e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritTailTouchHeldRight.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritTailTouchHeldRight.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.525110474663825e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritTailWag.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-base/TailWag.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.2753339684474237e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        61
+      ]
+    },
+    {
+      "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritWalkLoop_v6_baked.usdz",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-extra/ForestSpiritWalkLoop_v6_baked.usdz",
+      "action_source_matches_shipped": true,
+      "max_frame_mesh_delta_m": 1.8013810630075512e-07,
+      "binding_compatible_with_v13_main": true,
+      "arkit_pass": true,
+      "frame_range": [
+        1,
+        49
+      ]
+    }
+  ],
+  "status": "offline_migration_candidates_runtime_visual_review_pending"
+}

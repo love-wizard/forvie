@@ -1,0 +1,117 @@
+{
+  "source": "art/forest01/candidates/interaction-body-v1/body-tap-ack-v1.blend",
+  "profile": "art/forest01/motion-profile-v1.json",
+  "recipe": "art/forest01/candidates/interaction-body-v1/body-tap-ack-recipe-v1.json",
+  "images": [
+    {
+      "clip": "BodyTapAck",
+      "view": "side",
+      "frame": 1,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/side/BodyTapAck/frame-001.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "side",
+      "frame": 12,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/side/BodyTapAck/frame-012.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "side",
+      "frame": 22,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/side/BodyTapAck/frame-022.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "side",
+      "frame": 31,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/side/BodyTapAck/frame-031.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "side",
+      "frame": 43,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/side/BodyTapAck/frame-043.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "side",
+      "frame": 61,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/side/BodyTapAck/frame-061.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "front",
+      "frame": 1,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/front/BodyTapAck/frame-001.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "front",
+      "frame": 12,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/front/BodyTapAck/frame-012.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "front",
+      "frame": 22,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/front/BodyTapAck/frame-022.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "front",
+      "frame": 31,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/front/BodyTapAck/frame-031.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "front",
+      "frame": 43,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/front/BodyTapAck/frame-043.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "front",
+      "frame": 61,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/front/BodyTapAck/frame-061.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "threequarter",
+      "frame": 1,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/threequarter/BodyTapAck/frame-001.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "threequarter",
+      "frame": 12,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/threequarter/BodyTapAck/frame-012.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "threequarter",
+      "frame": 22,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/threequarter/BodyTapAck/frame-022.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "threequarter",
+      "frame": 31,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/threequarter/BodyTapAck/frame-031.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "threequarter",
+      "frame": 43,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/threequarter/BodyTapAck/frame-043.png"
+    },
+    {
+      "clip": "BodyTapAck",
+      "view": "threequarter",
+      "frame": 61,
+      "path": "art/forest01/candidates/interaction-body-v1/review-v1/threequarter/BodyTapAck/frame-061.png"
+    }
+  ],
+  "lighting": "standard",
+  "status": "visual_review_required"
+}
