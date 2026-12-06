@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "17FC09A8-00CD-4363-925A-304ADBF30C3C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Forest Spirit side after bow touch interruption_0_59702B58-FAA0-4DB4-AF03-8C80EA8C0BBA.png",
+        "timestamp" : 1796543360.662
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "66C42F01-2D49-457A-B909-688FF23991FC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Forest Spirit bow side interrupted by body touch_0_B082045E-E835-4C20-A09E-B21027A66E5D.png",
+        "timestamp" : 1796543358.215
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "2A04ECFB-D4FF-4FB5-A24A-2D76BBF590F7",
+        "deviceName" : "Wildbound Test iPhone",
+        "exportedFileName" : "E3FCD52E-057B-4CE3-BB8E-DCC8490EED4F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Forest Spirit bow side before touch interruption_0_1817AA55-8D26-4502-8A9D-5359AF06E0E1.png",
+        "timestamp" : 1796543356.612
+      }
+    ],
+    "testIdentifier" : "LifeLabUITests/testGreetBowSideTouchInterruptsClosedEyeHold()",
+    "testIdentifierURL" : "test://com.apple.xcode/Wildbound/WildboundUITests/LifeLabUITests/testGreetBowSideTouchInterruptsClosedEyeHold"
+  }
+]

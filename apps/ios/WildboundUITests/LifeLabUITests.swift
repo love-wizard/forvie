@@ -276,8 +276,18 @@ final class LifeLabUITests: XCTestCase {
     }
 
     func testGreetBowTouchInterruptsClosedEyeHold() {
+        reviewGreetBowTouchInterruption(angle: nil, label: "front")
+    }
+
+    func testGreetBowSideTouchInterruptsClosedEyeHold() {
+        reviewGreetBowTouchInterruption(
+            angle: "-forestSpiritGreetBowSidePreview", label: "side")
+    }
+
+    private func reviewGreetBowTouchInterruption(angle: String?, label: String) {
         let app = XCUIApplication()
         app.launchArguments += ["-forestSpiritGreetBowPreview", "-disableAmbientPetMotion"]
+        if let angle { app.launchArguments.append(angle) }
         app.launch()
         let pet = app.otherElements["realForestSpirit"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
@@ -291,7 +301,7 @@ final class LifeLabUITests: XCTestCase {
                     evaluatedWith: pet)
         waitForExpectations(timeout: 5)
         let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        held.name = "Forest Spirit bow before touch interruption"
+        held.name = "Forest Spirit bow \(label) before touch interruption"
         held.lifetime = .keepAlways
         add(held)
 
@@ -302,7 +312,7 @@ final class LifeLabUITests: XCTestCase {
         expectation(for: touchReaction, evaluatedWith: pet)
         waitForExpectations(timeout: 5)
         let interrupted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        interrupted.name = "Forest Spirit bow interrupted by body touch"
+        interrupted.name = "Forest Spirit bow \(label) interrupted by body touch"
         interrupted.lifetime = .keepAlways
         add(interrupted)
 
@@ -314,7 +324,7 @@ final class LifeLabUITests: XCTestCase {
                           "Previewed GreetBow, eyes recovered, head moved",
                           "An interrupted bow must not report its stale completion")
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        recovered.name = "Forest Spirit after bow touch interruption"
+        recovered.name = "Forest Spirit \(label) after bow touch interruption"
         recovered.lifetime = .keepAlways
         add(recovered)
     }
