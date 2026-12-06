@@ -783,7 +783,12 @@ def test_uniform_blink_overlay_reports_single_cheek_sample_per_eye(tmp_path):
     assert report["status"] == "visual_probe_only"
 
 
-def test_listening_expression_recipe_moves_ears_without_lifting_paws(tmp_path):
+@pytest.mark.parametrize("flag,clip_name,required_field", [
+    ("--forward-ears", "ListenExpressiveV2", "ear_forward"),
+    ("--targeted-ears", "ListenExpressiveV3", "ear_target"),
+])
+def test_listening_expression_recipe_moves_ears_without_lifting_paws(
+        tmp_path, flag, clip_name, required_field):
     blender = shutil.which("blender")
     if not blender:
         pytest.skip("Blender CLI is unavailable")
@@ -792,13 +797,18 @@ def test_listening_expression_recipe_moves_ears_without_lifting_paws(tmp_path):
         [sys.executable,
          str(ROOT / "art/forest01/candidates/expression-listen-v1/build_listen_recipe.py"),
          str(ROOT / "art/shared/quadruped-companion-motions-v3.json"),
-         str(recipe), "--forward-ears"],
+         str(recipe), flag],
         capture_output=True, text=True, timeout=10,
     )
     assert authored.returncode == 0, authored.stdout + authored.stderr
     data = json.loads(recipe.read_text())
-    assert [clip["name"] for clip in data["clips"]] == ["ListenExpressiveV2"]
-    assert "ear_forward" in data["clips"][0]["fields"]
+    assert [clip["name"] for clip in data["clips"]] == [clip_name]
+    assert required_field in data["clips"][0]["fields"]
+    if flag == "--targeted-ears":
+        peak = data["clips"][0]["keys"][2]
+        fields = data["clips"][0]["fields"]
+        assert peak[fields.index("head_roll") + 1] <= 1
+        assert peak[fields.index("ear_target") + 1] >= 15
     output = tmp_path / "listen.blend"
     result = run_blender(
         blender, COMPILER,
@@ -808,7 +818,7 @@ def test_listening_expression_recipe_moves_ears_without_lifting_paws(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
     assert output.is_file() and output.stat().st_size > 0
     report = json.loads(output.with_suffix(".json").read_text())
-    clip = report["clips"]["ListenExpressiveV2"]
+    clip = report["clips"][clip_name]
     assert set(clip["touched_bones"]) >= {
         "ear_l_base", "ear_l_tip", "ear_r_base", "ear_r_tip", "head", "neck"
     }

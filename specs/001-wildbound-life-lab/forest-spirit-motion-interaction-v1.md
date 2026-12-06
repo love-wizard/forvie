@@ -206,6 +206,8 @@ v3 视频抽取的 6×4 接触表显示躯干几乎水平、腾空腿部仍显�
 
 ## D06 表情系统
 
+2026-12-06「聆听」v3 离线复核：在同一 31 骨母版上减小此前像“好奇”的歪头，双耳朝前并朝同一声音方向转动。编译报告为 14,958 三角面、四爪漂移 0、循环接缝 0°，双耳根各约 31°。自行检查正、侧、三分之四中性与峰值画面后，耳廓朝向的剪影差异依然很弱，眼神仍是中性；**视觉否决，不算 D06「聆听」，不进入 App**。可复现脚本、母版和 12 张固定机位图见 [`expression-listen-v1/README.md`](../../art/forest01/candidates/expression-listen-v1/README.md)。下一步须让耳廓面向与注视方向共同指向声源，不能继续只增大耳根角度。
+
 单 UV 脸板眼圈试验：`expression-eye-v1/audit_atlas_eye_cut.py` 在两只眼上分别找到 33/31 个连通三角面及 13/11 条闭合边界；`connected-eye-ring-v1.blend` 将原眼纹后移、在切口边缘接内圈并加入 `Blink`。结构保持 31 根骨骼，但达到 15,006 三角面，超出 15k 上限。自主查看同镜头 `open/half/closed` 三帧：中性脸已有锯齿接缝与黑色眼角，半闭时虹膜拉成长条，全闭仍有黑色破洞。**视觉与预算均不通过**，不导出、不接入 App。闭合拓扑只是必要条件，不能保证原始多层眼纹在眼圈后正确遮挡。下一次眼部试验先保持原脸板连续且中性贴图像素一致，再用可切换的眼区材质或局部重新绘制处理虹膜；不要沿此眼圈继续扩大或收缩。
 
 本轮回归：新增眼区切口及眼圈复现测试 2/2；`conda run -n xvideo pytest tests/integrations -v` 49/49，`conda run -n xvideo pytest tests -q` 193/193，skill validator 通过。`./script/test.sh` 在两台现有 iOS 模拟器上均反复打印 `DebuggerLLDB.DebuggerVersionStore.StoreError` 且没有形成可读取的测试结果包；超时停止，**本轮 iOS 关卡未通过也未能判定代码结果**。眼部候选未接入 App。
