@@ -11,6 +11,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "art/forest01/candidates/expression-eye-v1/face-atlas-v4-v10-skin.blend"
 REPAIR = ROOT / "script/repair-pet-hind-sole-weights.py"
+GRADIENT = ROOT / "script/repair-pet-hind-sole-gradient.py"
+SEAM_AUDIT = ROOT / "script/audit-pet-hind-sole-seam.py"
+RENDER = ROOT / "script/render-pet-hind-sole-bend.py"
 
 
 def run_repair(blender, source, target):
@@ -43,3 +46,45 @@ def test_hind_sole_probe_preserves_neutral_and_unmodified_skin(tmp_path):
     repeated = run_repair(blender, repaired, tmp_path / "repeat.blend")
     assert repeated["vertices_changed"] == 0
     assert repeated["front_weight_transferred"] == 0
+
+
+def test_gradient_removes_hard_transfer_boundary_without_approving_foot(tmp_path):
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender CLI is unavailable")
+    hard = tmp_path / "hard.blend"
+    gradient = tmp_path / "gradient.blend"
+    run_repair(blender, SOURCE, hard)
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python", str(GRADIENT),
+         "--", str(SOURCE), str(gradient)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    gradient_report = json.loads(gradient.with_suffix(".json").read_text())
+    assert gradient_report["vertices_changed"] > 141
+    assert gradient_report["neutral_max_position_error_m"] < 1e-6
+    assert gradient_report["status"] == "gradient_candidate_deformation_review_required"
+
+    def seam_report(candidate, name):
+        report = tmp_path / f"{name}.json"
+        result = subprocess.run(
+            [blender, "--python-exit-code", "1", "-b", "--python",
+             str(SEAM_AUDIT), "--", str(SOURCE), str(candidate), str(report)],
+            capture_output=True, text=True, timeout=60,
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        return json.loads(report.read_text())
+
+    hard_seam = seam_report(hard, "hard-seam")
+    gradient_seam = seam_report(gradient, "gradient-seam")
+    assert hard_seam["max_fixed_to_source_ratio"] > 5
+    assert gradient_seam["max_fixed_to_source_ratio"] < 1.1
+    image = tmp_path / "gradient-bent.png"
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python", str(RENDER),
+         "--", str(gradient), str(image)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert image.stat().st_size > 100_000
