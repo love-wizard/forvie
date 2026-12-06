@@ -31,7 +31,7 @@ def test_greet_bow_preview_is_exact_candidate_and_excluded_from_release():
     candidate = CASE / "greet-bow-v1.usdz"
     preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowPreview.usdz"
     assert candidate.read_bytes() == preview.read_bytes()
-    repaired_main = CASE / "greet-bow-v22-main.usdz"
+    repaired_main = ROOT / "art/forest01/candidates/ear-inner-topology-review-v5/ear-inner-v5.usdz"
     main_preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowMainPreview.usdz"
     assert repaired_main.read_bytes() == main_preview.read_bytes()
     repaired_binding = json.loads((CASE / "greet-bow-v8-bind.json").read_text())

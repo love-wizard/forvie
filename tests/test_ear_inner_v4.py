@@ -39,8 +39,8 @@ def test_ear_inner_v4_rebuild_preserves_source_and_limits_normal_transfer(tmp_pa
 
 def test_ear_inner_v4_is_not_the_app_preview():
     preview = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritGreetBowMainPreview.usdz"
-    v22 = ROOT / "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-main.usdz"
-    assert preview.read_bytes() == v22.read_bytes()
+    v4 = CASE / "ear-inner-v4.usdz"
+    assert preview.read_bytes() != v4.read_bytes()
 
 
 def test_ear_residual_audit_identifies_unrepaired_uv_islands(tmp_path):

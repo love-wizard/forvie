@@ -1,0 +1,29 @@
+# Forest Spirit inner ear v5 — Debug review
+
+This is an editable, **Debug-only** visual candidate for the greet bow. The formal `ForestSpirit.usdz` is unchanged. Commercial use of the UniMate weights has not been licensed; this local ear repair does not change that review constraint.
+
+## Rebuild
+
+Start with the packed `../ear-inner-topology-review-v4/ear-inner-v4.blend`. From the repository root:
+
+```sh
+blender --python-exit-code 1 -b --python art/forest01/candidates/ear-inner-topology-review-v5/build_ear_inner_v5.py -- art/forest01/candidates/ear-inner-topology-review-v4/ear-inner-v4.blend art/forest01/candidates/ear-inner-topology-review-v5/ear-inner-v5.blend art/forest01/candidates/ear-inner-topology-review-v5/review/ear
+blender --python-exit-code 1 -b --python art/forest01/candidates/expression-eye-v1/export_split_face_usdz.py -- art/forest01/candidates/ear-inner-topology-review-v5/ear-inner-v5.blend art/forest01/candidates/ear-inner-topology-review-v5/ear-inner-v5.usdz --expected-triangles=14899
+usdchecker --arkit art/forest01/candidates/ear-inner-topology-review-v5/ear-inner-v5.usdz
+```
+
+The packed `.blend`, `ear-inner-v5.usdz`, export reports and fixed front/three-quarter/side/back renders are kept here. `ear-inner-v5.json` records **14,899 triangles and 31 bones**; `ear-inner-v5-bind.json` records identical joint order and bind/rest matrices against the v22 bow mother. `usdchecker --arkit` passes. The builder verifies original body face vertices and Shape Key coordinates are unchanged.
+
+Seven visible original-body face IDs (`233, 235, 237, 238, 7226, 7253, 7268`) still sampled stray bright ear-atlas islands after v4. Their loops now sample peach at UV `(0.525, 0.344)`. A wider peach overlay looked flat, and lowering the leaf offset exposed jagged fragments in front; both were rejected.
+
+The first v5 offline render looked clean, but [the first phone neutral frame](review/phone/before-flip-neutral.png) lost most of the three white leaves. Cycles displayed both sides of their triangles; RealityKit culled their back faces. **84 of 96** leaf faces pointed away from the front. The builder reverses only those 96 appended face windings; it keeps their positions, weights, UVs and Shape Keys. The existing original-body-only normal transfer group prevents the leaves from turning black.
+
+## Phone visual check
+
+The after-flip simulator UI review passed **3/3** targeted neutral, held, three-quarter and side checks. I inspected [neutral](review/phone/neutral.png), [held](review/phone/held.png), [three-quarter held](review/phone/quarter-held.png) and [side held](review/phone/side-held.png) at phone size. The three white leaves remain visible in front and three-quarter views, body colors stay intact, and the eyes close during the hold. The side still exposes a narrow white edge.
+
+The [normal-speed action video](review/phone/greet-bow-action.mp4) and [source-frame contact sheet](review/phone/greet-bow-action-contact.png) show neutral, lowering, closed-eye hold and recovery without a leaf disappearing or a black body flash. `review/phone/greet-bow-action-audit.json` is a machine motion diagnostic; the visual judgment comes from the frames. The clip is cropped in time from the simulator recording, with original frame timing preserved. The targeted recording UI test passed **1/1**.
+
+The app's `ForestSpiritGreetBowMainPreview.usdz` now matches this candidate and is excluded from Release in `apps/ios/project.yml`. **This is not production art approval**: the chest still reads flat, the side ear edge is rough, and interruption, physical iPhone visuals, performance and complete D06/D07/D08 acceptance are open. Passing status/UI assertions alone missed the pre-flip leaf failure, so every future ear/surface edit needs a real phone image and a normal-speed playback review.
+
+Final repository checks: Python `pytest tests -q` **327/327**, integrations `pytest tests/integrations -v` **84/84**, iOS `./script/test.sh` **190/190** (`Test-Wildbound-2026.12.06_08-18-35-+0800.xcresult`), skill validation passed.

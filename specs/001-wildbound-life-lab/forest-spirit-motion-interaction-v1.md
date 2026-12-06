@@ -1,5 +1,11 @@
 # 森灵动作、表情与触摸交互执行表
 
+## 2026-12-06 D06/D07 耳内 v5 Debug 手机复核
+
+在 v4 可编辑母版上，把 7 个确认属于错误亮纹的身体面 UV 定点采到桃色，并仅翻转 96 个新增白叶面的面向。离线 Cycles 图先前误将背面正常显示，首次 RealityKit 手机截图中三片叶几乎消失；法线审计发现其中 84/96 面背向正面镜头。翻面后，定向模拟器测试 **3/3** 通过，亲自复核正面中性、闭眼保持、斜侧和侧面截图；正常速度鞠躬视频与逐帧接触表可见起势、低头闭眼、回正，白叶未消失、身体未闪黑。**14,899 三角面、31 骨、ARKit 检查与 v22 绑定矩阵一致。** 当前 Debug 鞠躬主预览已换成 v5，Release 与正式 `ForestSpirit.usdz` 未更改。证据、可重建脚本和否决方案见 [`ear-inner-topology-review-v5`](../../art/forest01/candidates/ear-inner-topology-review-v5/README.md)。侧面窄白边、胸羽平整、动作打断和真机仍待修，**不计为正式 D06/D07/D08 验收完成**。
+
+最终回归：Python **327/327**、集成 **84/84**、iOS `Test-Wildbound-2026.12.06_08-18-35-+0800.xcresult` **190/190**；制作 skill 校验通过。
+
 ## 2026-12-05 D06/D07 耳内碎纹 v4 离线候选
 
 在 v22 鞠躬 Debug 母版上，按正面可见面反查连续压缩 64 个耳内面的 UV，并增加 96 面、81 顶点的三片蒙皮白叶。合并后 **14,899 面、31 骨**；USDZ 通过 ARKit 与 31 骨绑定审计。给原高模法线传递加只含旧身体顶点的组，避免新叶并入后被照黑。自行复核正、斜侧、侧、背离线图：原白色碎纹减少，侧面仍露窄白片；桃色衬底叠片方案形成硬边，否决。第一次 iOS 定向测试等待预览就绪超时，第二次 Xcode 写结果包报 `mkstemp: No such file or directory`，均不能证明手机视觉通过。App 已恢复 v22 Debug 包，正式模型未动。可复现脚本、源资产、对照图及故障记录在 [`ear-inner-topology-review-v4`](../../art/forest01/candidates/ear-inner-topology-review-v4/README.md)。**v4 仅离线候选，不计为 D06/D07/D08 完成。**
@@ -368,4 +374,3 @@ v23 的独立嘴型动作包 `review-split-v23-usd/mouth-motion-v23-review.usdz`
 v2 试探把左右摆幅与抬升都加倍；同一母版编译结构通过，左右动画专用 USDZ 均通过 `usdchecker --arkit`，隔离替换后的定向 iOS 测试通过。手机前后帧显示尾端确实更外露，但浅色尾叶背面形成突兀的平片，整体仍不像自然的触摸反应，**视觉否决，已恢复原 App 资源**。可复现配方、结构报告、三分之四视角峰值和手机证据位于 `art/forest01/candidates/interaction-tail-v1/` 的 `tail-touch-held-recipe-v2.json`、`tail-touch-held-v2.json`、`review-held-v2/`。下一步先调整尾叶造型及背面材质，再细调运动轨迹。
 
 再用正式 v10 母版做尾骨世界 X/Y/Z 轴正反各 25° 的独立诊断，六项结构均通过。[同机位六方向峰值](../../art/forest01/candidates/interaction-tail-v1/tail-axis-review-v1/axis-grid.jpg)说明 X−、Y+ 把尾端带出身体时会露出大片浅色底壳；X+、Y− 把动作藏进背叶，单独 Z 向仍不够明显。另试过收紧 169 个浅色底面顶点（最大位移 44.3 mm），峰值出现锯齿状绿色色块，**视觉否决**。Debug 的屏幕叶光圈也只读成小点击标记，已撤销。三项试验均未改正式 App。下一步应在原有 14,958 面预算内重做尾端体积与 UV 分界，再用同一组轴向、手机连续播放和双向触摸复验。
-

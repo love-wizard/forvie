@@ -1,0 +1,12 @@
+{
+  "main": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v22-main.usdz",
+  "action": "art/forest01/candidates/ear-inner-topology-review-v5/ear-inner-v5.usdz",
+  "joint_count": 31,
+  "same_joint_order": true,
+  "max_bind_element_delta": 0.0,
+  "max_rest_element_delta": 0.0,
+  "changed_bind_joints": [],
+  "changed_rest_joints": [],
+  "binding_compatible": true,
+  "runtime_playback_verified": false
+}

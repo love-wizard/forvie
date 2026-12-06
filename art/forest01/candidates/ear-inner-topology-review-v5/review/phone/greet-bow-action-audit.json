@@ -1,0 +1,53 @@
+{
+  "video": "art/forest01/candidates/ear-inner-topology-review-v5/review/phone/greet-bow-action.mp4",
+  "crop_xyxy": [
+    350,
+    900,
+    950,
+    1950
+  ],
+  "window_frames": [
+    0,
+    73
+  ],
+  "sample_every_frames": 6,
+  "foreground_rgb_min": [
+    65,
+    65,
+    25
+  ],
+  "missing_pet_frames": [],
+  "sample_frame_indices": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    36,
+    42,
+    48,
+    54,
+    60,
+    66,
+    72
+  ],
+  "adjacent_silhouette_changes": [
+    0.0066,
+    0.01463,
+    0.03189,
+    0.02246,
+    0.00858,
+    0.03183,
+    0.02978,
+    0.07089,
+    0.30131,
+    0.00256,
+    0.23005,
+    0.21189
+  ],
+  "silhouette_change_p90": 0.22824,
+  "max_centroid_travel_pixels": 16.09,
+  "contact_sheet": "art/forest01/candidates/ear-inner-topology-review-v5/review/phone/greet-bow-action-contact.png",
+  "decision": "human_visual_review_required"
+}
