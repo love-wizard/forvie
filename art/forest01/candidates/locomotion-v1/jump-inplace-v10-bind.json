@@ -1,0 +1,17 @@
+{
+  "main": "art/forest01/candidates/locomotion-v1/bind-migration-v2/forest-spirit-v13-split-face.usdz",
+  "action": "art/forest01/candidates/locomotion-v1/jump-inplace-v10.usdz",
+  "joint_count": 31,
+  "same_joint_order": true,
+  "max_bind_element_delta": 0.0,
+  "max_rest_element_delta": 0.026759028434753418,
+  "changed_bind_joints": [],
+  "changed_rest_joints": [
+    {
+      "joint": "root/pelvis/tail_1",
+      "delta": 0.026759028434753418
+    }
+  ],
+  "binding_compatible": true,
+  "runtime_playback_verified": false
+}
