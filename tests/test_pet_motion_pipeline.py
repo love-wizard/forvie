@@ -592,6 +592,49 @@ def test_usd_joint_pose_export_preserves_all_jump_frames_and_joint_order(tmp_pat
     assert poses["status"] == "diagnostic_only"
 
 
+def test_usd_joint_pose_export_uses_run_stage_frame_range_and_rate(tmp_path):
+    source = ROOT / "apps/ios/WildboundApp/Assets/ForestSpiritRunBoundPreview.usdz"
+    output = tmp_path / "run-poses.json"
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "script/export-usd-joint-poses.py"),
+         str(source), str(output), "WB_FS_v1_0_RunBound_v16_flight_paws_candidate_baked"],
+        capture_output=True, text=True, timeout=30,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    poses = json.loads(output.read_text())
+    assert poses["fps"] == 30
+    assert [frame["frame"] for frame in poses["frames"]] == list(range(1, 26))
+    assert len(poses["joints"]) == 31
+    front = next(index for index, name in enumerate(poses["joints"])
+                 if name.endswith("front_l_upper"))
+    start = poses["frames"][0]["rotationsWXYZ"][front]
+    gathered = poses["frames"][8]["rotationsWXYZ"][front]
+    assert max(abs(a - b) for a, b in zip(start, gathered)) > 0.1
+
+
+def test_static_mesh_sequence_bakes_distinct_run_frames(tmp_path):
+    blender = shutil.which("blender")
+    source = ROOT / "art/forest01/candidates/locomotion-v1/run-fold-v21-baked.blend"
+    if not blender or not source.exists():
+        pytest.skip("local Blender run candidate unavailable")
+    target = tmp_path / "two-frames.usdz"
+    result = subprocess.run(
+        [blender, "-b", "--python-exit-code", "1", "--python",
+         str(ROOT / "script/export-pet-mesh-sequence.py"), "--",
+         str(source), str(target), "1,13"],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    report = json.loads(target.with_suffix(".json").read_text())
+    assert report["mesh_names"] == ["PetFrame_001", "PetFrame_013"]
+    assert report["vertices_per_frame"] == [7323, 7323]
+    assert report["triangles_per_frame"] == [14958, 14958]
+    assert report["max_displacement_from_first_m"][1] > 0.03
+    checker = subprocess.run(["usdchecker", "--arkit", str(target)],
+                             capture_output=True, text=True, timeout=30)
+    assert checker.returncode == 0, checker.stdout + checker.stderr
+
+
 def test_four_influence_fit_reduces_jump_skin_error(tmp_path):
     blender = shutil.which("blender")
     if not blender:

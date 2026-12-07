@@ -16,6 +16,13 @@ source, target = map(Path, sys.argv[1:3])
 action_name = sys.argv[3]
 stage = subprocess.run(["usdcat", str(source)], check=True, text=True,
                        capture_output=True).stdout
+stage_start = re.search(r'(?m)^\s*startTimeCode = (\d+)\s*$', stage)
+stage_end = re.search(r'(?m)^\s*endTimeCode = (\d+)\s*$', stage)
+time_rate = re.search(r'(?m)^\s*timeCodesPerSecond = ([\d.]+)\s*$', stage)
+assert stage_start and stage_end and time_rate
+first_frame, last_frame = int(stage_start.group(1)), int(stage_end.group(1))
+fps = float(time_rate.group(1))
+assert fps > 0
 action = re.search(r'def SkelAnimation "' + re.escape(action_name) + r'"\s*\{', stage)
 assert action, action_name
 stage = stage[action.end():]
@@ -44,11 +51,11 @@ rotations = samples("rotations", 4)
 translations = samples("translations", 3)
 assert rotations.keys() == translations.keys()
 assert len(joints) == 31
-assert list(rotations) == list(range(1, 37))
+assert list(rotations) == list(range(first_frame, last_frame + 1))
 assert all(abs(sum(x*x for x in quat) - 1) < 0.001
            for frame in rotations.values() for quat in frame)
 output = {
-    "source": str(source), "action": action_name, "fps": 30,
+    "source": str(source), "action": action_name, "fps": fps,
     "joints": joints,
     "frames": [
         {"frame": frame, "rotationsWXYZ": rotations[frame],
