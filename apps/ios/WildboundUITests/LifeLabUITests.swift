@@ -227,7 +227,9 @@ final class LifeLabUITests: XCTestCase {
         button.tap()
         expectation(for: NSPredicate(format: "value == %@", "Previewing CuriousLook, head moved"),
                     evaluatedWith: pet)
+        // The source action reaches its clear head-turn peak before recovery.
         waitForExpectations(timeout: 5)
+        XCTAssertEqual(pet.value as? String, "Previewing CuriousLook, head moved")
         let peak = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         peak.name = "Forest Spirit Curious peak"
         peak.lifetime = .keepAlways
@@ -1491,6 +1493,7 @@ final class LifeLabUITests: XCTestCase {
         let completed = NSPredicate(format: "value == %@", "Animated, lift motion complete")
         expectation(for: completed, evaluatedWith: pet)
         waitForExpectations(timeout: 3)
+        // Completion requires measured fold and unfold, not just a timer.
         XCTAssertEqual(pet.value as? String, "Animated, lift motion complete")
     }
 

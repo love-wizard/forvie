@@ -1,0 +1,13 @@
+{
+  "action_library": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v1.blend",
+  "target_rig": "art/forest01/candidates/locomotion-v1/bind-migration-v3/v10-split-face-listen.blend",
+  "bones": 31,
+  "vertices": 7234,
+  "actions": {
+    "WB_FS_v1.0_GreetBow": [
+      1.0,
+      76.0
+    ]
+  },
+  "status": "editable_action_library_candidate"
+}

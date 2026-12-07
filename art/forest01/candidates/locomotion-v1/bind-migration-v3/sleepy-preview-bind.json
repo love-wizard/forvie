@@ -1,0 +1,37 @@
+{
+  "main": "art/forest01/candidates/locomotion-v1/bind-migration-v3/forest-spirit-v13-main-runtime-compatible.usdz",
+  "action": "art/forest01/candidates/locomotion-v1/bind-migration-v3/ForestSpiritSleepyPreview-v13.usdz",
+  "joint_count": 31,
+  "same_joint_order": true,
+  "max_bind_element_delta": 0.0,
+  "max_rest_element_delta": 0.046916812658309937,
+  "changed_bind_joints": [],
+  "changed_rest_joints": [
+    {
+      "joint": "root/pelvis/spine/chest/leaf_shoulder",
+      "delta": 0.0029784739017486572
+    },
+    {
+      "joint": "root/pelvis/spine/leaf_back",
+      "delta": 0.006287984549999237
+    },
+    {
+      "joint": "root/pelvis/tail_1",
+      "delta": 0.02675899863243103
+    },
+    {
+      "joint": "root/pelvis/tail_1/tail_2",
+      "delta": 0.04263994097709656
+    },
+    {
+      "joint": "root/pelvis/tail_1/tail_2/tail_3",
+      "delta": 0.046916812658309937
+    },
+    {
+      "joint": "root/pelvis/tail_1/tail_2/tail_3/tail_4",
+      "delta": 0.03989774361252785
+    }
+  ],
+  "binding_compatible": true,
+  "runtime_playback_verified": false
+}

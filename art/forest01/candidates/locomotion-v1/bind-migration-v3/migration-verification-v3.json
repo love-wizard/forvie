@@ -1,0 +1,122 @@
+{
+  "manifest": "art/forest01/candidates/locomotion-v1/bind-migration-v3/migration-manifest-v3.json",
+  "main": "art/forest01/candidates/locomotion-v1/bind-migration-v3/forest-spirit-v13-main-runtime-compatible.usdz",
+  "checked_clips": 19,
+  "bind_pass": 19,
+  "clips": [
+    {
+      "clip": "ForestSpiritBackPatV3.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritBodyTapAck.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "CuriousLook.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "EarFlick.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritEarTouch-v13.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "HeadShake.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "LiftIn.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "LiftOut.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritListen.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritLookBackLeft.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritLookBackRight.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "Nod.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "PetLean.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritRaisePawV3.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritTailTouch.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritTailTouchHeldLeft.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritTailTouchHeldRight.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "TailWag.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    },
+    {
+      "clip": "ForestSpiritWalkLoop_v6_baked.usdz",
+      "binding_compatible": true,
+      "same_joint_order": true,
+      "changed_bind_joints": []
+    }
+  ]
+}

@@ -21,7 +21,9 @@ assert clips and len(set(names)) == len(names)
 bpy.ops.wm.open_mainfile(filepath=str(target_rig.resolve()))
 arm = bpy.data.objects["WB_FS_TRELLIS_deformation_probe"]
 mesh = bpy.data.objects["WB_FS_v1.0_continuous_mobile_probe"]
-assert len(arm.data.bones) == 31 and len(mesh.data.vertices) == 7_323
+# The approved face-panel mother moves a small set of vertices into a second
+# skinned mesh; both the unsplit and split-face bodies are valid action hosts.
+assert len(arm.data.bones) == 31 and len(mesh.data.vertices) >= 7_000
 assert all(name not in bpy.data.actions for name in names), names
 with bpy.data.libraries.load(str(library.resolve())) as (source, destination):
     assert all(name in source.actions for name in names)

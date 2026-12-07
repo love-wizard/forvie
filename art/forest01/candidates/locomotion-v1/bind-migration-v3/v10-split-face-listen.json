@@ -1,0 +1,13 @@
+{
+  "action_library": "art/forest01/candidates/expression-listen-v1/listen-direction-v7.blend",
+  "target_rig": "art/forest01/candidates/expression-sleepy-v1/forest-spirit-sleepy-split-face-v1.blend",
+  "bones": 31,
+  "vertices": 7234,
+  "actions": {
+    "WB_FS_v1.0_ListenDirectionV7": [
+      1.0,
+      79.0
+    ]
+  },
+  "status": "editable_action_library_candidate"
+}

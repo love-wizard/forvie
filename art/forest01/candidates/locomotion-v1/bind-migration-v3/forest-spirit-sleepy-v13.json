@@ -1,0 +1,17 @@
+{
+  "source": "art/forest01/candidates/expression-sleepy-v1/forest-spirit-sleepy-split-face-v1.blend",
+  "target_rig": "art/forest01/candidates/locomotion-v1/bind-migration-v2/forest-spirit-v13-split-face.blend",
+  "bones": 31,
+  "vertices": 7234,
+  "clips": {
+    "Sleepy": {
+      "frame_range": [
+        1.0,
+        91.0
+      ],
+      "max_evaluated_vertex_delta_m": 1.8940454451570154e-07,
+      "worst_frame": 77
+    }
+  },
+  "status": "retarget_visual_candidate_only"
+}

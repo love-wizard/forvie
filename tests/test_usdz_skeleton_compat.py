@@ -115,3 +115,38 @@ def test_v13_migration_manifest_covers_every_shipped_motion(tmp_path):
         assert output.returncode == 0, output.stdout + output.stderr
         report = json.loads((tmp_path / f"bind-{index}.json").read_text())
         assert report["binding_compatible"] is True, row["shipped"]
+
+
+def test_v13_runtime_candidate_covers_current_actions_and_debug_previews(tmp_path):
+    if not shutil.which("usdcat"):
+        pytest.skip("OpenUSD usdcat is unavailable")
+    base = ROOT / "art/forest01/candidates/locomotion-v1"
+    v2 = base / "bind-migration-v2"
+    v3 = base / "bind-migration-v3"
+    manifest = json.loads((v3 / "migration-manifest-v3.json").read_text())
+    previews = json.loads((v3 / "debug-preview-migration-v3.json").read_text())
+    main = ROOT / manifest["v13_main"]
+    assert manifest["pending_current_sources"] == []
+    assert len(manifest["clips"]) == 19
+    assert {row["preview"] for row in previews["previews"]} == {
+        "SleepyPreview", "ListenDirectionPreview", "GreetBowPreview",
+        "BodyTapAckPreview",
+    }
+    original = subprocess.check_output(
+        ["usdcat", str(v2 / "forest-spirit-v13-split-face.usdz")], text=True,
+    )
+    repaired = subprocess.check_output(["usdcat", str(main)], text=True)
+    assert original.replace("WB_FS_TRELLIS_deformation_probe_001",
+                            "WB_FS_TRELLIS_deformation_probe") == repaired
+    candidates = [ROOT / row["candidate"] for row in manifest["clips"]]
+    candidates += [ROOT / row["candidate"] for row in previews["previews"]]
+    assert len(candidates) == 23
+    for index, action in enumerate(candidates):
+        report_path = tmp_path / f"bind-{index}.json"
+        subprocess.run(
+            [sys.executable, str(ROOT / "script/audit-usdz-skeleton-compat.py"),
+             str(main), str(action), str(report_path)],
+            check=True, capture_output=True, text=True, timeout=30,
+        )
+        report = json.loads(report_path.read_text())
+        assert report["binding_compatible"] is True, action

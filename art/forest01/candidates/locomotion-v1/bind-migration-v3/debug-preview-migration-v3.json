@@ -1,0 +1,52 @@
+{
+  "main": "art/forest01/candidates/locomotion-v1/bind-migration-v3/forest-spirit-v13-main-runtime-compatible.usdz",
+  "checked_previews": 4,
+  "arkit_pass": 4,
+  "bind_pass": 4,
+  "previews": [
+    {
+      "preview": "SleepyPreview",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v3/ForestSpiritSleepyPreview-v13.usdz",
+      "source_blend": "art/forest01/candidates/expression-sleepy-v1/forest-spirit-sleepy-split-face-v1.blend",
+      "action": "Sleepy",
+      "last_sample": 91,
+      "stage_end": 91,
+      "arkit_pass": true,
+      "binding_compatible": true,
+      "sha256": "30e9667d23bbb32e45c19bedfd5e2aec267eeeae114114e064914274b36c5afb"
+    },
+    {
+      "preview": "ListenDirectionPreview",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v3/ForestSpiritListenDirectionPreview-v13.usdz",
+      "source_blend": "art/forest01/candidates/expression-listen-v1/listen-direction-v7.blend",
+      "action": "ListenDirectionV7",
+      "last_sample": 79,
+      "stage_end": 79,
+      "arkit_pass": true,
+      "binding_compatible": true,
+      "sha256": "de1fdb9724ac66fa86444441411a281df6ed83ab64583f8bb0358c7f91d7c443"
+    },
+    {
+      "preview": "GreetBowPreview",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v3/ForestSpiritGreetBowPreview-v13.usdz",
+      "source_blend": "art/forest01/candidates/interaction-greet-bow-v1/greet-bow-v1.blend",
+      "action": "GreetBow",
+      "last_sample": 76,
+      "stage_end": 76,
+      "arkit_pass": true,
+      "binding_compatible": true,
+      "sha256": "df4e945e4cd2d12efc31d0d03205a59fe9e4c2ed2e967b8a43dda4300479a7be"
+    },
+    {
+      "preview": "BodyTapAckPreview",
+      "candidate": "art/forest01/candidates/locomotion-v1/bind-migration-v3/ForestSpiritBodyTapAckPreview-v13.usdz",
+      "source_blend": "art/forest01/candidates/interaction-body-v1/body-tap-ack-v1.blend",
+      "action": "BodyTapAck",
+      "last_sample": 61,
+      "stage_end": 61,
+      "arkit_pass": true,
+      "binding_compatible": true,
+      "sha256": "8fc0cc529ecc968674a7b9bc59b4f13a16b69d46bfcb91363ba2414bb15d3449"
+    }
+  ]
+}

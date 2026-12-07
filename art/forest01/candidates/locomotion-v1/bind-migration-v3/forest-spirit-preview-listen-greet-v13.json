@@ -1,0 +1,25 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/bind-migration-v3/v10-split-face-listen-greet.blend",
+  "target_rig": "art/forest01/candidates/locomotion-v1/bind-migration-v2/forest-spirit-v13-split-face.blend",
+  "bones": 31,
+  "vertices": 7234,
+  "clips": {
+    "ListenDirectionV7": {
+      "frame_range": [
+        1.0,
+        79.0
+      ],
+      "max_evaluated_vertex_delta_m": 1.6563932653826258e-07,
+      "worst_frame": 78
+    },
+    "GreetBow": {
+      "frame_range": [
+        1.0,
+        76.0
+      ],
+      "max_evaluated_vertex_delta_m": 2.2152168672261396e-07,
+      "worst_frame": 50
+    }
+  },
+  "status": "retarget_visual_candidate_only"
+}

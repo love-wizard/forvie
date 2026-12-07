@@ -23,9 +23,11 @@ armatures = [obj for obj in bpy.data.objects if obj.type == "ARMATURE"]
 if len(armatures) != 1:
     raise ValueError(f"Expected one armature, found {len(armatures)}")
 armature = armatures[0]
-action = armature.animation_data.action if armature.animation_data else None
-if action is None or action.name != action_name:
-    raise ValueError(f"Active action must be {action_name!r}, got {action.name if action else None!r}")
+action = bpy.data.actions.get(action_name)
+if action is None:
+    raise ValueError(f"Action is missing: {action_name!r}")
+armature.animation_data_create()
+armature.animation_data.action = action
 scene = bpy.context.scene
 scene.frame_start, scene.frame_end = map(int, action.frame_range)
 scene.frame_set(scene.frame_start)

@@ -787,6 +787,56 @@ def test_published_action_merge_and_rest_bone_retarget_preserve_mesh(tmp_path):
         assert clip["max_evaluated_vertex_delta_m"] < 1e-5
 
 
+def test_preview_action_can_merge_onto_split_face_before_retarget(tmp_path):
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender CLI is unavailable")
+    merged = tmp_path / "split-face-with-listen.blend"
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python",
+         str(ROOT / "script/merge-pet-actions-onto-rig.py"), "--",
+         str(ROOT / "art/forest01/candidates/expression-listen-v1/listen-direction-v7.blend"),
+         str(ROOT / "art/forest01/candidates/expression-sleepy-v1/forest-spirit-sleepy-split-face-v1.blend"),
+         str(merged), "ListenDirectionV7"],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    report = json.loads(merged.with_suffix(".json").read_text())
+    assert report["bones"] == 31
+    assert report["vertices"] == 7_234
+    assert report["actions"]["WB_FS_v1.0_ListenDirectionV7"] == [1.0, 79.0]
+    retargeted = tmp_path / "v13-listen.blend"
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python",
+         str(ROOT / "script/retarget-pet-actions-by-deform.py"), "--",
+         str(merged),
+         str(ROOT / "art/forest01/candidates/locomotion-v1/bind-migration-v2/forest-spirit-v13-split-face.blend"),
+         str(retargeted), "ListenDirectionV7"],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    parity = json.loads(retargeted.with_suffix(".json").read_text())
+    assert parity["clips"]["ListenDirectionV7"]["max_evaluated_vertex_delta_m"] < 1e-5
+
+
+def test_action_only_export_selects_named_action_from_multi_action_mother(tmp_path):
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender CLI is unavailable")
+    output = tmp_path / "curious.usdc"
+    result = subprocess.run(
+        [blender, "--python-exit-code", "1", "-b", "--python",
+         str(ROOT / "script/export-pet-action-only.py"), "--",
+         str(ROOT / "art/forest01/candidates/expression-sleepy-v1/forest-spirit-sleepy-split-face-v1.blend"),
+         "WB_FS_v1.0_CuriousLook", str(output)],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert output.is_file()
+    usd = subprocess.check_output(["usdcat", str(output)], text=True)
+    assert 'def SkelAnimation "WB_FS_v1_0_CuriousLook"' in usd
+
+
 def test_smile_probe_preserves_neutral_topology_and_renders(tmp_path):
     blender = shutil.which("blender")
     if not blender:

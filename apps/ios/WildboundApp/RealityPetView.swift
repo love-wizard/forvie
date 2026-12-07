@@ -1119,12 +1119,16 @@ final class RealityPetController: NSObject {
             }
         }
         if motion == .curiousLook {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) { [weak self] in
-                guard let self, self.reactionID == currentReaction,
-                      let initialCuriousHead,
-                      let current = self.jointRotation(endingIn: "head") else { return }
-                if self.jointChangeDegrees(from: initialCuriousHead, to: current) > 10 {
-                    self.view?.accessibilityValue = "Previewing CuriousLook, head moved"
+            // The head turn can peak before the old single 0.85 s sample,
+            // especially after retargeting to a compatible rest pose.
+            for sampleTime in [0.55, 0.75, 0.85] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + sampleTime) { [weak self] in
+                    guard let self, self.reactionID == currentReaction,
+                          let initialCuriousHead,
+                          let current = self.jointRotation(endingIn: "head") else { return }
+                    if self.jointChangeDegrees(from: initialCuriousHead, to: current) > 10 {
+                        self.view?.accessibilityValue = "Previewing CuriousLook, head moved"
+                    }
                 }
             }
         }
@@ -1819,15 +1823,17 @@ final class RealityPetController: NSObject {
         view?.accessibilityValue = "Landing"
         let currentReaction = UUID()
         reactionID = currentReaction
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in
-            guard let self, self.reactionID == currentReaction else { return }
-            guard let initialPaw, let current = self.jointRotation(endingIn: "front_l_lower") else {
-                return
-            }
-            let change = self.jointChangeDegrees(from: initialPaw, to: current)
-            if change > 8 {
-                self.liftOutPawsUnfolded = true
-                self.view?.accessibilityValue = "Landing, paws unfolding"
+        // The unfolding paw peaks after the old 0.45 s sample. Check through
+        // the landing beat so a valid action is not reported as unarticulated.
+        for sampleTime in [0.45, 0.60, 0.70] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + sampleTime) { [weak self] in
+                guard let self, self.reactionID == currentReaction,
+                      let initialPaw,
+                      let current = self.jointRotation(endingIn: "front_l_lower") else { return }
+                if self.jointChangeDegrees(from: initialPaw, to: current) > 8 {
+                    self.liftOutPawsUnfolded = true
+                    self.view?.accessibilityValue = "Landing, paws unfolding"
+                }
             }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + max(0.3, liftOutAnimation.definition.duration) - 0.02) { [weak self] in
