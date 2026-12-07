@@ -16,4 +16,8 @@ Run Blender with `--python-exit-code 1 -b --python` and pass these arguments aft
 - The exported USDZ passes `usdchecker --arkit`. Its two texture files are byte-identical to the production v10 main USDZ; face/body mesh order is identical.
 - Fixed-camera side and three-quarter neutral renders are pixel-identical to the v10 split-face source. See `review/neutral-*.png` and `review/v10-*.png`.
 - The skeleton bind matrices match all 19 migrated action-only packages in `../bind-migration-v1/migration-manifest.json`.
-- **Pending:** simulator blink material switching, normal-speed motion and interruption review, and real-device review. The ear-touch package also remains a non-identical source re-export. This candidate is not approved for App replacement.
+- **Pending:** normal-speed motion and interruption review, and real-device review. The ear-touch package also remains a non-identical source re-export. This candidate is not approved for App replacement.
+
+## Isolated App result
+
+The [2026-12-08 RealityKit review](runtime-review-20261208/README.md) used a copied iOS project containing this main and the 19 migrated clips. Nine targeted UI tests passed and the held closed-eye expression rendered correctly. The normal-speed run recording stayed near one raised-foreleg pose and **failed the visual gate**. Jump flight/landing and the other touch reactions still lack equivalent continuous review; do not replace the App main.

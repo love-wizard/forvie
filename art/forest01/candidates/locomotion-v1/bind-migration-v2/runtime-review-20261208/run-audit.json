@@ -1,0 +1,71 @@
+{
+  "video": "art/forest01/candidates/locomotion-v1/bind-migration-v2/runtime-review-20261208/run-phone.mp4",
+  "crop_xyxy": [
+    90,
+    820,
+    810,
+    1770
+  ],
+  "window_frames": [
+    150,
+    700
+  ],
+  "sample_every_frames": 25,
+  "foreground_rgb_min": [
+    65,
+    65,
+    25
+  ],
+  "missing_pet_frames": [],
+  "sample_frame_indices": [
+    150,
+    175,
+    200,
+    225,
+    250,
+    275,
+    300,
+    325,
+    350,
+    375,
+    400,
+    425,
+    450,
+    475,
+    500,
+    525,
+    550,
+    575,
+    600,
+    625,
+    650,
+    675
+  ],
+  "adjacent_silhouette_changes": [
+    0.00051,
+    0.00397,
+    0.00902,
+    8e-05,
+    0.00012,
+    9e-05,
+    0.00652,
+    0.00031,
+    0.15005,
+    0.00655,
+    7e-05,
+    0.00013,
+    0.00011,
+    0.00013,
+    0.00029,
+    0.00047,
+    0.00013,
+    5e-05,
+    0.00014,
+    7e-05,
+    0.00017
+  ],
+  "silhouette_change_p90": 0.00655,
+  "max_centroid_travel_pixels": 2.98,
+  "contact_sheet": "art/forest01/candidates/locomotion-v1/bind-migration-v2/runtime-review-20261208/run-sheet.jpg",
+  "decision": "human_visual_review_required"
+}
