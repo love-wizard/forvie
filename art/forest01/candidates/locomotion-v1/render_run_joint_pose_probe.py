@@ -14,6 +14,9 @@ shoulder_closeup = "--shoulder-closeup" in arguments[2:]
 tail_closeup = "--tail-closeup" in arguments[2:]
 assert not (shoulder_closeup and tail_closeup)
 all_frames = "--all-frames" in arguments[2:]
+frame_override = next((arg.split("=", 1)[1] for arg in arguments[2:]
+                       if arg.startswith("--frames=")), None)
+assert not (all_frames and frame_override)
 root = Path(__file__).resolve().parents[4]
 profile = json.loads((root / "art/forest01/motion-profile-v1.json").read_text())
 camera_config = profile["review_camera"]
@@ -50,7 +53,10 @@ for view in ("side", "threequarter"):
              else Vector(camera_config["side_offset"])
     camera.location = center + offset
     camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
-    frames = range(scene.frame_start, scene.frame_end + 1) if all_frames else (1, 9, 21)
+    frames = (range(scene.frame_start, scene.frame_end + 1) if all_frames else
+              [int(value) for value in frame_override.split(",")] if frame_override else
+              (1, 9, 21))
+    assert all(scene.frame_start <= frame <= scene.frame_end for frame in frames)
     for frame in frames:
         scene.frame_set(frame)
         scene.render.filepath = str((output / f"{view}-{frame:03d}.png").resolve())

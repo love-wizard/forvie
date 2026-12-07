@@ -1,0 +1,11 @@
+{
+  "reference": "art/forest01/candidates/locomotion-v1/run-tail-weight-v22.blend",
+  "edited": "art/forest01/candidates/locomotion-v1/run-knee-weight-v23-raw.blend",
+  "frame": 1,
+  "changed_vertices": 148,
+  "iterations": 11,
+  "neutral_max_error_before_m": 0.0077489,
+  "neutral_max_error_after_m": 1.8e-06,
+  "relative_shape_max_error_m": 0.0,
+  "status": "reference_pose_preserved_bent_review_required"
+}

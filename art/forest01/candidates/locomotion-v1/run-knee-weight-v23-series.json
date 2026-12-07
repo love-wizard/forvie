@@ -1,0 +1,212 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/run-knee-weight-v23.blend",
+  "first_frame": 1,
+  "last_frame": 25,
+  "vertex_count": 7323,
+  "measured_edges": 22292,
+  "worst_frame": 18,
+  "max_stretch_ratio": 3.52134,
+  "max_stretch_over_2": 24,
+  "frames": {
+    "1": {
+      "stretch_over_2": 0,
+      "max_stretch_ratio": 1.0,
+      "worst_edge": [
+        7322,
+        7280
+      ]
+    },
+    "2": {
+      "stretch_over_2": 0,
+      "max_stretch_ratio": 1.20918,
+      "worst_edge": [
+        3513,
+        3494
+      ]
+    },
+    "3": {
+      "stretch_over_2": 0,
+      "max_stretch_ratio": 1.35304,
+      "worst_edge": [
+        3513,
+        3494
+      ]
+    },
+    "4": {
+      "stretch_over_2": 0,
+      "max_stretch_ratio": 1.65205,
+      "worst_edge": [
+        3513,
+        3494
+      ]
+    },
+    "5": {
+      "stretch_over_2": 0,
+      "max_stretch_ratio": 1.73285,
+      "worst_edge": [
+        3513,
+        3494
+      ]
+    },
+    "6": {
+      "stretch_over_2": 0,
+      "max_stretch_ratio": 1.71184,
+      "worst_edge": [
+        7319,
+        7279
+      ]
+    },
+    "7": {
+      "stretch_over_2": 1,
+      "max_stretch_ratio": 2.08924,
+      "worst_edge": [
+        3513,
+        3494
+      ]
+    },
+    "8": {
+      "stretch_over_2": 12,
+      "max_stretch_ratio": 2.59475,
+      "worst_edge": [
+        3513,
+        3494
+      ]
+    },
+    "9": {
+      "stretch_over_2": 24,
+      "max_stretch_ratio": 2.79655,
+      "worst_edge": [
+        2922,
+        2919
+      ]
+    },
+    "10": {
+      "stretch_over_2": 16,
+      "max_stretch_ratio": 2.73282,
+      "worst_edge": [
+        3513,
+        3494
+      ]
+    },
+    "11": {
+      "stretch_over_2": 14,
+      "max_stretch_ratio": 2.67968,
+      "worst_edge": [
+        6116,
+        6117
+      ]
+    },
+    "12": {
+      "stretch_over_2": 24,
+      "max_stretch_ratio": 3.38058,
+      "worst_edge": [
+        6116,
+        6117
+      ]
+    },
+    "13": {
+      "stretch_over_2": 19,
+      "max_stretch_ratio": 3.37274,
+      "worst_edge": [
+        6116,
+        6117
+      ]
+    },
+    "14": {
+      "stretch_over_2": 20,
+      "max_stretch_ratio": 3.39666,
+      "worst_edge": [
+        6116,
+        6117
+      ]
+    },
+    "15": {
+      "stretch_over_2": 22,
+      "max_stretch_ratio": 3.45152,
+      "worst_edge": [
+        6116,
+        6117
+      ]
+    },
+    "16": {
+      "stretch_over_2": 12,
+      "max_stretch_ratio": 2.92825,
+      "worst_edge": [
+        6116,
+        6117
+      ]
+    },
+    "17": {
+      "stretch_over_2": 8,
+      "max_stretch_ratio": 2.86483,
+      "worst_edge": [
+        6116,
+        6117
+      ]
+    },
+    "18": {
+      "stretch_over_2": 22,
+      "max_stretch_ratio": 3.52134,
+      "worst_edge": [
+        6116,
+        6117
+      ]
+    },
+    "19": {
+      "stretch_over_2": 6,
+      "max_stretch_ratio": 2.78945,
+      "worst_edge": [
+        6116,
+        6117
+      ]
+    },
+    "20": {
+      "stretch_over_2": 1,
+      "max_stretch_ratio": 2.3769,
+      "worst_edge": [
+        980,
+        982
+      ]
+    },
+    "21": {
+      "stretch_over_2": 2,
+      "max_stretch_ratio": 2.55824,
+      "worst_edge": [
+        980,
+        982
+      ]
+    },
+    "22": {
+      "stretch_over_2": 1,
+      "max_stretch_ratio": 2.14635,
+      "worst_edge": [
+        980,
+        982
+      ]
+    },
+    "23": {
+      "stretch_over_2": 0,
+      "max_stretch_ratio": 1.62702,
+      "worst_edge": [
+        2991,
+        2996
+      ]
+    },
+    "24": {
+      "stretch_over_2": 0,
+      "max_stretch_ratio": 1.34911,
+      "worst_edge": [
+        2991,
+        2996
+      ]
+    },
+    "25": {
+      "stretch_over_2": 0,
+      "max_stretch_ratio": 1.0,
+      "worst_edge": [
+        7322,
+        7280
+      ]
+    }
+  }
+}

@@ -1,12 +1,32 @@
 # Forest Spirit locomotion experiment
 
+## Full-cycle skin audit and hind-knee repair — v23 offline probe (2026-12-08)
+
+Auditing only the gathered frame 9 hid the worst skin failure. `script/audit-pet-deformation-series.py` measured all 25 frames of v22 against frame 1 and found frame 18's hind-knee edge stretched **4.010×**, with up to **35** edges over 2× in a frame. The left and right knee worst edges had steep `hind_*_upper`/`hind_*_lower` weight changes. A stronger shoulder smoothing pass reduced frame-9 edge count but raised that frame's peak stretch; a 10% shoulder pass improved frame 9 slightly yet left the 25-frame worst case unchanged. Neither is promoted.
+
+`repair_hind_knee_weight_probe.py` uses the frame-18 audit to select local same-side knee patches, smooths only each side's upper/lower weights with a six-ring taper at 20% strength, then `script/preserve-pet-neutral-after-weights.py` restores the reference frame on 148 changed vertices while applying the same displacement to both Shape Keys. The saved [editable candidate](run-knee-weight-v23.blend) has **1.8 µm** maximum frame-1 difference and unchanged relative Shape Key deformation. Its [full-cycle report](run-knee-weight-v23-series.json) shows maximum stretch **4.010→3.521×** and maximum per-frame over-2× edge count **35→24**. Frame 9 is unchanged, which makes this a localized knee improvement, not a general gait repair.
+
+Matched [baseline side](review-run-knee-v23/baseline/side-018.png), [candidate side](review-run-knee-v23/candidate/side-018.png), [baseline three-quarter](review-run-knee-v23/baseline/threequarter-018.png) and [candidate three-quarter](review-run-knee-v23/candidate/threequarter-018.png) frame-18 renders show no new visible hole or silhouette break; frame-1 pairs are saved alongside them. I also compared paired [side](review-run-knee-v23/candidate-close/side-018.png) and [three-quarter](review-run-knee-v23/candidate-close/threequarter-018.png) closeups against `baseline-close/`. The contour difference is barely perceptible: the numeric gain does not make the bound look more like a run. **Status: offline deformation candidate only.** The normal-speed run, transitions, existing-action parity, actual phone presentation and physical-device gates remain open. No app package or approved mother was replaced. The script and `tests/test_pet_neutral_preservation.py` reproduce the edit and compare all 25 frames. The baseline [frame-18 audit](run-tail-weight-v22-frame18-deformation.json) fixes the vertex IDs and weights used by this test.
+
+```sh
+blender -b --python-exit-code 1 --python art/forest01/candidates/locomotion-v1/repair_hind_knee_weight_probe.py -- \
+  art/forest01/candidates/locomotion-v1/run-tail-weight-v22.blend \
+  art/forest01/candidates/locomotion-v1/run-tail-weight-v22-frame18-deformation.json \
+  /tmp/run-knee-raw.blend --strength=0.2
+blender -b --python-exit-code 1 --python script/preserve-pet-neutral-after-weights.py -- \
+  art/forest01/candidates/locomotion-v1/run-tail-weight-v22.blend \
+  /tmp/run-knee-raw.blend /tmp/run-knee-preserved.blend 1
+blender -b --python-exit-code 1 --python script/audit-pet-deformation-series.py -- \
+  /tmp/run-knee-preserved.blend /tmp/run-knee-series.json
+```
+
 ## Distal-tail weight repair with neutral preservation — v22 offline probe (2026-12-08)
 
 In v21's gathered frame 9, five distal tail edges stretched over 2×. Twenty-one tail-majority vertices also carried hind-leg weights. A direct 100% transfer of those weights to `tail_4` reduced some original tail edges but made a new edge reach 6.318×. A three-ring tapered 50% transfer reduced the tail count to zero but changed the neutral tail silhouette by up to 28 mm. Neither is acceptable as a mother-asset repair.
 
 `repair_tail_foreign_weights_probe.py` now confines the edit to this tail patch, tapers the transfer over adjacent mesh rings and can iteratively offset the Basis and Breathe key coordinates to preserve the source frame-1 skin. The selected **30% / three-ring / frame-1-preserved** [editable candidate](run-tail-weight-v22.blend) changes 50 vertices. Its [report](run-tail-weight-v22.json) records frame-1 maximum world-vertex difference of about 3 µm, tail edges over 2× **5→2**, tail peak stretch **2.548→2.314×**, full-mesh edges over 2× **27→24**, and unchanged full-mesh peak **2.797×**. The same 409 tail edges are measured before and after. The saved run action, 31-bone rig, and 14,958-triangle mesh remain on this isolated copy.
 
-I compared matched [baseline neutral](review-run-tail-v22/baseline-close/threequarter-001.png), [candidate neutral](review-run-tail-v22/candidate-close/threequarter-001.png), [baseline gathered tail](review-run-tail-v22/baseline-close/threequarter-009.png), [candidate gathered tail](review-run-tail-v22/candidate-close/threequarter-009.png), side closeups and full-body candidate frames 1/9/21. The cream tail tip remains continuous, with no new visible hole at those views. Its frame-9 contour is subtly fuller; the earlier 50% transfer without neutral correction visibly altered the approved neutral tip. **Status: isolated deformation candidate.** The shoulder still owns the global worst stretch, and v21's gait remains a bound rather than an accepted run. Existing action parity, normal-speed playback, iOS renderer and physical-device gates are open. Do not replace the first-pet mother or app package from this local metric alone.
+I compared matched [baseline neutral](review-run-tail-v22/baseline-close/threequarter-001.png), [candidate neutral](review-run-tail-v22/candidate-close/threequarter-001.png), [baseline gathered tail](review-run-tail-v22/baseline-close/threequarter-009.png), [candidate gathered tail](review-run-tail-v22/candidate-close/threequarter-009.png), side closeups and full-body candidate frames 1/9/21. The cream tail tip remains continuous, with no new visible hole at those views. Its frame-9 contour is subtly fuller; the earlier 50% transfer without neutral correction visibly altered the approved neutral tip. **Status: isolated deformation candidate.** The shoulder owns frame 9's worst stretch; the later full-cycle audit found a worse hind-knee edge at frame 18. V21's gait remains a bound rather than an accepted run. Existing action parity, normal-speed playback, iOS renderer and physical-device gates are open. Do not replace the first-pet mother or app package from this local metric alone.
 
 Rebuild and review from the repo root:
 

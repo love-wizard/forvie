@@ -13,7 +13,11 @@ from pathlib import Path
 import bpy
 
 
-source, audit_path, output = map(Path, sys.argv[sys.argv.index("--") + 1:])
+arguments = sys.argv[sys.argv.index("--") + 1:]
+source, audit_path, output = map(Path, arguments[:3])
+strength = next((float(arg.split("=", 1)[1]) for arg in arguments[3:]
+                 if arg.startswith("--strength=")), 1.0)
+assert 0 < strength <= 1
 audit = json.loads(audit_path.read_text())
 assert audit["source"] == str(source)
 bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
@@ -70,7 +74,7 @@ for side in ("l", "r"):
             if not adjacent:
                 updated[index] = weights
                 continue
-            alpha = 0.42 * (1 + math.cos(math.pi * distance[index] / 10)) / 2
+            alpha = strength * 0.42 * (1 + math.cos(math.pi * distance[index] / 10)) / 2
             target_total = sum(weights.values())
             smoothed = {}
             for bone in bones:
@@ -95,6 +99,7 @@ for side in ("l", "r"):
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(output.resolve()))
 report = {"source": str(source), "audit": str(audit_path),
+          "strength": strength,
           "bones": len(arm.data.bones), "triangles": len(body.data.polygons),
           "changed_regions": change_report, "status": "visual_review_required"}
 output.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n")
