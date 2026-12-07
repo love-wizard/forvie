@@ -1,0 +1,41 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/walk-transition-v3-stop.blend",
+  "loop_contact": "art/forest01/candidates/locomotion-v1/walk-loop-v7-flex-contact.json",
+  "kind": "stop",
+  "frames": 37,
+  "fps": 30,
+  "ramp_root_advance_m": 0.066667,
+  "stationary": {
+    "rms_stance_speed_mps": 0.06771,
+    "max_stance_speed_mps": 0.111026,
+    "stance_travel_m": {
+      "front_l": 0.035156,
+      "hind_r": 0.04401,
+      "front_r": 0.05599,
+      "hind_l": 0.064844
+    },
+    "stance_intervals": {
+      "front_l": 27,
+      "hind_r": 27,
+      "front_r": 27,
+      "hind_l": 27
+    }
+  },
+  "with_ramp": {
+    "rms_stance_speed_mps": 1.2e-05,
+    "max_stance_speed_mps": 2.2e-05,
+    "stance_travel_m": {
+      "front_l": 8e-06,
+      "hind_r": 1.1e-05,
+      "front_r": 1.1e-05,
+      "hind_l": 8e-06
+    },
+    "stance_intervals": {
+      "front_l": 27,
+      "hind_r": 27,
+      "front_r": 27,
+      "hind_l": 27
+    }
+  },
+  "status": "transition_contact_visual_review_required"
+}

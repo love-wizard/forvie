@@ -1,0 +1,43 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/walk-loop-v7-flex.blend",
+  "profile": "art/forest01/walk-gait-profile-v4.json",
+  "action": "WB_FS_v1.0_WalkLoop_v7_prototype",
+  "fps": 30,
+  "frames": 37,
+  "contact_height_m": 0.005,
+  "solved_root_speed_mps": 0.111111,
+  "root_advance_per_cycle_m": 0.133333,
+  "stationary": {
+    "rms_stance_speed_mps": 0.111111,
+    "max_stance_speed_mps": 0.111114,
+    "stance_travel_m": {
+      "front_l": 0.1,
+      "hind_r": 0.1,
+      "front_r": 0.1,
+      "hind_l": 0.1
+    },
+    "stance_intervals": {
+      "front_l": 27,
+      "hind_r": 27,
+      "front_r": 27,
+      "hind_l": 27
+    }
+  },
+  "with_travel": {
+    "rms_stance_speed_mps": 1e-06,
+    "max_stance_speed_mps": 3e-06,
+    "stance_travel_m": {
+      "front_l": 1e-06,
+      "hind_r": 1e-06,
+      "front_r": 0.0,
+      "hind_l": 1e-06
+    },
+    "stance_intervals": {
+      "front_l": 27,
+      "hind_r": 27,
+      "front_r": 27,
+      "hind_l": 27
+    }
+  },
+  "status": "contact_audit_visual_review_required"
+}

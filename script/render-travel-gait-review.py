@@ -17,6 +17,9 @@ source, profile_path, contact_path, output_prefix = map(Path, arguments[:4])
 transition = next((value.split("=", 1)[1] for value in arguments[4:]
                    if value.startswith("--transition=")), None)
 assert transition in {None, "start", "stop"}
+view = next((value.split("=", 1)[1] for value in arguments[4:]
+             if value.startswith("--view=")), "side")
+assert view in {"side", "threequarter"}
 profile = json.loads(profile_path.read_text())
 audit = json.loads(contact_path.read_text())
 assert Path(audit["profile"]).resolve() == profile_path.resolve()
@@ -60,7 +63,8 @@ center = Vector((0.60 if profile.get("gait") == "run" else 0.13, 0, -0.03))
 camera_data = bpy.data.cameras.new("Travel review camera")
 camera = bpy.data.objects.new("Travel review camera", camera_data)
 scene.collection.objects.link(camera)
-camera.location = center + Vector((0, -2, 0.36))
+camera.location = center + (Vector((1.0, -1.7, 0.36)) if view == "threequarter"
+                            else Vector((0, -2, 0.36)))
 camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
 camera_data.type = "ORTHO"
 camera_data.ortho_scale = 2.2 if profile.get("gait") == "run" else 1.35
@@ -83,4 +87,4 @@ for index in range(total):
     bpy.context.view_layer.update()
     scene.render.filepath = str(output_prefix) + f"-{index:03d}.png"
     bpy.ops.render.render(write_still=True)
-print(f"TRAVEL_REVIEW frames={total} speed_mps={speed} transition={transition}")
+print(f"TRAVEL_REVIEW frames={total} speed_mps={speed} transition={transition} view={view}")

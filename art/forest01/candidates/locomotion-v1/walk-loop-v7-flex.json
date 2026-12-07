@@ -1,0 +1,48 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/forest-spirit-v13-flex-four-rig.blend",
+  "profile": "art/forest01/walk-gait-profile-v4.json",
+  "action": "WB_FS_v1.0_WalkLoop_v7_prototype",
+  "bones": 31,
+  "frames": [
+    1,
+    37
+  ],
+  "root_advance_m": 0.0,
+  "loop_seam_m": 0.0,
+  "mesh_loop_seam_m": 0.0,
+  "max_ankle_error_m": 0.0,
+  "worst_ankle": [
+    6,
+    "front_l"
+  ],
+  "max_lift_m": {
+    "front_l": 0.044316,
+    "hind_r": 0.044316,
+    "front_r": 0.044316,
+    "hind_l": 0.044316
+  },
+  "airborne_frames": [],
+  "flight_apex_paw_offsets": [
+    {
+      "frame": 13,
+      "paw_x_from_rest_m": {
+        "front_l": 0.038889,
+        "hind_r": -0.024074,
+        "front_r": -0.027778,
+        "hind_l": 0.005556
+      }
+    },
+    {
+      "frame": 31,
+      "paw_x_from_rest_m": {
+        "front_l": -0.027778,
+        "hind_r": 0.005556,
+        "front_r": 0.038889,
+        "hind_l": -0.024074
+      }
+    }
+  ],
+  "run_dynamics": {},
+  "lowest_mesh_z_m": -0.50247,
+  "status": "editable_walk_loop_visual_review_required"
+}

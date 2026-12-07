@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "armature": "WB_FS_TRELLIS_deformation_probe",
+  "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+  "action": "WB_FS_v1.0_WalkLoop_v7_prototype",
+  "transition_version": 3,
+  "fps": 30,
+  "frames": 37,
+  "swing_fraction": 0.25,
+  "stride_m": 0.10,
+  "lift_m": 0.045,
+  "body_bob_m": -0.001,
+  "body_sway_m": 0.002,
+  "spine_pitch_degrees": 0.0,
+  "spine_yaw_degrees": 0.0,
+  "head_counter_degrees": 0.0,
+  "tail_sway_degrees": 2.0,
+  "floor_z_m": -0.5,
+  "chest_region": {
+    "bone": "chest", "x_min": 0.06, "x_max": 0.26,
+    "y_abs_max": 0.085, "z_min": -0.12, "z_max": 0.18,
+    "min_vertices": 50
+  },
+  "limbs": [
+    {"name": "front_l", "phase": 0.00},
+    {"name": "hind_r", "phase": 0.25},
+    {"name": "front_r", "phase": 0.50},
+    {"name": "hind_l", "phase": 0.75}
+  ]
+}

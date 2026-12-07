@@ -17,6 +17,8 @@ from mathutils import Quaternion, Vector
 
 source, profile_path, output_prefix = map(Path, sys.argv[sys.argv.index("--") + 1:])
 profile = json.loads(profile_path.read_text())
+transition_version = int(profile.get("transition_version", 2))
+assert transition_version >= 1
 frames = profile["frames"]
 names = [limb["name"] for limb in profile["limbs"]]
 assert frames >= 25 and len(names) == 4
@@ -73,7 +75,7 @@ def build(kind):
         integral = t ** 3 - 0.5 * t ** 4
         return visual_speed * duration * (integral if kind == "start" else t - integral)
 
-    action_name = "WalkStart_v2" if kind == "start" else "WalkStop_v2"
+    action_name = f"Walk{'Start' if kind == 'start' else 'Stop'}_v{transition_version}"
     arm.animation_data.action = bpy.data.actions.new(action_name)
     arm.animation_data.action.use_fake_user = True
     for name, target in targets.items():
