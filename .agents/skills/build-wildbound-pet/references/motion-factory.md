@@ -1,5 +1,7 @@
 # Reusable motion factory
 
+For a quadruped gait, compare each IK pole with the **rest joint's actual sagittal direction** before tuning stride. In the Forest Spirit v17 bound, a front elbow was aimed ahead of its shoulder despite lying behind it in the v13 mother. Reversing the pole moved the contact elbow backward by about 12.6 cm while preserving ankle targets, but the gathered flight still looked like straight legs hanging under the chest. Keep fixed contact, gathered and extension views from side and three-quarter angles, and stop pole or foot-height tuning once the silhouette remains wrong. Then rebuild the bend-capable mother rig and continuous shoulder/hip skin together; a numerically exact IK ankle is not a believable run. The rejected v17/v18 source and images are recorded in `art/forest01/candidates/locomotion-v1/README.md`.
+
 Use this for the next Wildbound quadruped instead of copying per-action Blender scripts. The first Forest Spirit is the validated migration case. Preserve a prior approved package while testing a new visual candidate.
 
 ## Inputs and one-command build

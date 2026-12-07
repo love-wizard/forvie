@@ -9,7 +9,7 @@ from mathutils import Vector
 
 
 source, output = map(Path, sys.argv[sys.argv.index("--") + 1:])
-root = Path(__file__).resolve().parents[3]
+root = Path(__file__).resolve().parents[4]
 profile = json.loads((root / "art/forest01/motion-profile-v1.json").read_text())
 camera_config = profile["review_camera"]
 bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))

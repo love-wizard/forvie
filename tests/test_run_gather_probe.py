@@ -55,3 +55,30 @@ def test_explicit_joint_aim_still_requires_visual_approval(tmp_path):
     assert report["apex"][0]["joints"] == report["apex"][-1]["joints"]
     assert max(error for item in report["apex"]
                for error in item["ankle_errors_m"].values()) < .002
+
+
+def test_reversing_front_elbow_aim_changes_joint_without_fixing_run(tmp_path):
+    blender = shutil.which("blender")
+    if blender is None:
+        pytest.skip("Blender CLI is unavailable")
+    output = tmp_path / "elbow-orientation.blend"
+    result = subprocess.run(
+        [blender, "-b", "--python-exit-code", "1", "--python",
+         str(CASE / "build_run_elbow_orientation_probe.py"), "--",
+         str(CASE / "run-bound-v16-paws.blend"), str(output)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    report = json.loads(output.with_suffix(".json").read_text())
+    old = json.loads((CASE / "run-joint-pose-v17.json").read_text())
+    assert report["frames"] == [1, 25]
+    assert report["status"] == "visual_rejected_elbow_orientation_only"
+    assert report["apex"][0]["joints"] == report["apex"][-1]["joints"]
+    for side in ("front_l", "front_r"):
+        # The old pole aimed the elbow ahead of the shoulder. Reversing the
+        # aim must actually move it backward while retaining ankle contact.
+        assert report["apex"][0]["joints"][side][0] < (
+            old["apex"][0]["joints"][side][0] - 0.1
+        )
+    assert max(error for item in report["apex"]
+               for error in item["ankle_errors_m"].values()) < .002

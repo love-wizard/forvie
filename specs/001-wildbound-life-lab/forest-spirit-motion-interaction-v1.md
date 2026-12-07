@@ -1,5 +1,9 @@
 # 森灵动作、表情与触摸交互执行表
 
+## 2026-12-07 D07 前肘方向反转对照
+
+复查 v17 发现接地前肘位于肩前，和 v13 母版的肩后肘方向相反。v18 只把前腿 IK 方向改回肩后，并取消额外 8 cm 腾空抬脚；25 帧循环保持闭合，四脚踝目标误差为零。正侧与斜侧固定镜头复核显示[接地](../../art/forest01/candidates/locomotion-v1/review-run-elbow-v18/side-001.png)较自然，[收身腾空](../../art/forest01/candidates/locomotion-v1/review-run-elbow-v18/side-009.png)仍是前腿直垂、四肢挤在胸腹下；第二段伸展较清楚，整组姿态依旧不像跑步。**视觉否决，不导出或接入 App。** 可编辑源、对照报告和复现方式已写入[跑步记录](../../art/forest01/candidates/locomotion-v1/README.md)。这个对照确认肘部方向是一个问题，但单独修正不能补足腿部弯曲和连续肩髋蒙皮。
+
 ## 2026-12-07 D07 肘膝方向控制试稿
 
 在 v16 上增加四肢 IK 弯曲方向控制，并将收身腾空脚踝上提 8 cm。本人核对[侧面收身](../../art/forest01/candidates/locomotion-v1/review-run-joint-v17/side-009.png)、[斜侧收身](../../art/forest01/candidates/locomotion-v1/review-run-joint-v17/threequarter-009.png)及[接地](../../art/forest01/candidates/locomotion-v1/review-run-joint-v17/side-001.png)：一条后腿折叠有所改善，前腿仍垂直下垂，接地前腿形体也不自然。**视觉否决，不导出或接入 App**。关节目标点已不是唯一瓶颈；下一轮需在母资产上同时重建解剖弯曲控制、肩髋连续蒙皮，再整体编排接地、蹬伸、收身、伸展。
