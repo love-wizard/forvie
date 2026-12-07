@@ -1,5 +1,25 @@
 # Forest Spirit locomotion experiment
 
+## Distal-tail weight repair with neutral preservation — v22 offline probe (2026-12-08)
+
+In v21's gathered frame 9, five distal tail edges stretched over 2×. Twenty-one tail-majority vertices also carried hind-leg weights. A direct 100% transfer of those weights to `tail_4` reduced some original tail edges but made a new edge reach 6.318×. A three-ring tapered 50% transfer reduced the tail count to zero but changed the neutral tail silhouette by up to 28 mm. Neither is acceptable as a mother-asset repair.
+
+`repair_tail_foreign_weights_probe.py` now confines the edit to this tail patch, tapers the transfer over adjacent mesh rings and can iteratively offset the Basis and Breathe key coordinates to preserve the source frame-1 skin. The selected **30% / three-ring / frame-1-preserved** [editable candidate](run-tail-weight-v22.blend) changes 50 vertices. Its [report](run-tail-weight-v22.json) records frame-1 maximum world-vertex difference of about 3 µm, tail edges over 2× **5→2**, tail peak stretch **2.548→2.314×**, full-mesh edges over 2× **27→24**, and unchanged full-mesh peak **2.797×**. The same 409 tail edges are measured before and after. The saved run action, 31-bone rig, and 14,958-triangle mesh remain on this isolated copy.
+
+I compared matched [baseline neutral](review-run-tail-v22/baseline-close/threequarter-001.png), [candidate neutral](review-run-tail-v22/candidate-close/threequarter-001.png), [baseline gathered tail](review-run-tail-v22/baseline-close/threequarter-009.png), [candidate gathered tail](review-run-tail-v22/candidate-close/threequarter-009.png), side closeups and full-body candidate frames 1/9/21. The cream tail tip remains continuous, with no new visible hole at those views. Its frame-9 contour is subtly fuller; the earlier 50% transfer without neutral correction visibly altered the approved neutral tip. **Status: isolated deformation candidate.** The shoulder still owns the global worst stretch, and v21's gait remains a bound rather than an accepted run. Existing action parity, normal-speed playback, iOS renderer and physical-device gates are open. Do not replace the first-pet mother or app package from this local metric alone.
+
+Rebuild and review from the repo root:
+
+```sh
+blender -b --python-exit-code 1 --python art/forest01/candidates/locomotion-v1/repair_tail_foreign_weights_probe.py -- \
+  art/forest01/candidates/locomotion-v1/run-fold-v21.blend \
+  /tmp/run-tail-weight-v22.blend --strength=0.3 --rings=3 --preserve-frame1
+blender -b --python-exit-code 1 --python art/forest01/candidates/locomotion-v1/render_run_joint_pose_probe.py -- \
+  /tmp/run-tail-weight-v22.blend /tmp/run-tail-v22-review --tail-closeup
+```
+
+`tests/test_tail_weight_repair.py` rebuilds the candidate and checks neutral parity, local/global stretch and the fixed closeup outputs.
+
 ## Gathered forearm/shin fold and shoulder field — v21 offline candidate (2026-12-07)
 
 The v18 deformation audit at frame 9 found 120 mesh edges stretched over 2× their frame-1 length (worst 4.598×). The top hits included steep chest/front-upper weight changes at both shoulders and mixed tail/hind-leg weights. `repair_shoulder_weight_field_probe.py` applies a ten-ring, tapered, same-side smoothing pass **only** to chest/front-upper/front-lower shoulder weights, preserving all other bones and the total selected weight per vertex. It changes 327 left and 399 right shoulder vertices on an isolated copy. At the same v18 pose, the >2× edge count falls from 120 to 91; the worst tail edge remains 4.598×. Matched full-body and shoulder closeups (`review-run-elbow-v18-close/`, `review-run-shoulder-v19-close/`) show no obvious new neutral or bent tear, but little silhouette improvement. This is a skin-field diagnostic, not an approved replacement mother.

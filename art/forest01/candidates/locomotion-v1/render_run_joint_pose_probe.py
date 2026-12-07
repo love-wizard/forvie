@@ -11,6 +11,8 @@ from mathutils import Vector
 arguments = sys.argv[sys.argv.index("--") + 1:]
 source, output = map(Path, arguments[:2])
 shoulder_closeup = "--shoulder-closeup" in arguments[2:]
+tail_closeup = "--tail-closeup" in arguments[2:]
+assert not (shoulder_closeup and tail_closeup)
 all_frames = "--all-frames" in arguments[2:]
 root = Path(__file__).resolve().parents[4]
 profile = json.loads((root / "art/forest01/motion-profile-v1.json").read_text())
@@ -37,8 +39,10 @@ camera = bpy.data.objects.new("Run pose review camera", camera_data)
 scene.collection.objects.link(camera)
 scene.camera = camera
 camera_data.type = "ORTHO"
-camera_data.ortho_scale = 0.34 if shoulder_closeup else camera_config["ortho_scale"]
-center = Vector((0.23, 0, -0.12) if shoulder_closeup else camera_config["center"])
+camera_data.ortho_scale = (0.34 if shoulder_closeup else 0.70 if tail_closeup
+                           else camera_config["ortho_scale"])
+center = Vector((0.23, 0, -0.12) if shoulder_closeup else
+                (-0.20, 0, -0.22) if tail_closeup else camera_config["center"])
 output.mkdir(parents=True, exist_ok=True)
 for view in ("side", "threequarter"):
     offset = (Vector(camera_config["front_offset"]) +

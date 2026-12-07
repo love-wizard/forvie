@@ -1,0 +1,299 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/run-fold-v21.blend",
+  "strength": 0.3,
+  "rings": 3,
+  "preserve_frame1": true,
+  "seed_vertices": [
+    7079,
+    7085,
+    7130,
+    7131,
+    7132,
+    7134,
+    7140,
+    7141,
+    7155,
+    7171,
+    7241,
+    7263,
+    7294,
+    7298,
+    7300,
+    7305,
+    7307,
+    7308,
+    7309,
+    7314,
+    7316
+  ],
+  "changed_vertices": [
+    {
+      "vertex": 7079,
+      "ring": 0,
+      "transferred_weight": 0.042097
+    },
+    {
+      "vertex": 7085,
+      "ring": 0,
+      "transferred_weight": 0.061011
+    },
+    {
+      "vertex": 7130,
+      "ring": 0,
+      "transferred_weight": 0.05759
+    },
+    {
+      "vertex": 7131,
+      "ring": 0,
+      "transferred_weight": 0.063749
+    },
+    {
+      "vertex": 7132,
+      "ring": 0,
+      "transferred_weight": 0.087009
+    },
+    {
+      "vertex": 7134,
+      "ring": 0,
+      "transferred_weight": 0.084201
+    },
+    {
+      "vertex": 7140,
+      "ring": 0,
+      "transferred_weight": 0.122095
+    },
+    {
+      "vertex": 7141,
+      "ring": 0,
+      "transferred_weight": 0.108992
+    },
+    {
+      "vertex": 7155,
+      "ring": 0,
+      "transferred_weight": 0.109572
+    },
+    {
+      "vertex": 7171,
+      "ring": 0,
+      "transferred_weight": 0.121603
+    },
+    {
+      "vertex": 7241,
+      "ring": 0,
+      "transferred_weight": 0.035768
+    },
+    {
+      "vertex": 7263,
+      "ring": 0,
+      "transferred_weight": 0.003294
+    },
+    {
+      "vertex": 7294,
+      "ring": 0,
+      "transferred_weight": 0.078609
+    },
+    {
+      "vertex": 7298,
+      "ring": 0,
+      "transferred_weight": 0.022264
+    },
+    {
+      "vertex": 7300,
+      "ring": 0,
+      "transferred_weight": 0.018438
+    },
+    {
+      "vertex": 7305,
+      "ring": 0,
+      "transferred_weight": 0.09191
+    },
+    {
+      "vertex": 7307,
+      "ring": 0,
+      "transferred_weight": 0.013557
+    },
+    {
+      "vertex": 7308,
+      "ring": 0,
+      "transferred_weight": 0.032462
+    },
+    {
+      "vertex": 7309,
+      "ring": 0,
+      "transferred_weight": 0.10439
+    },
+    {
+      "vertex": 7314,
+      "ring": 0,
+      "transferred_weight": 0.059854
+    },
+    {
+      "vertex": 7316,
+      "ring": 0,
+      "transferred_weight": 0.128688
+    },
+    {
+      "vertex": 7135,
+      "ring": 1,
+      "transferred_weight": 0.094756
+    },
+    {
+      "vertex": 7163,
+      "ring": 1,
+      "transferred_weight": 0.106053
+    },
+    {
+      "vertex": 7162,
+      "ring": 1,
+      "transferred_weight": 0.114512
+    },
+    {
+      "vertex": 7174,
+      "ring": 1,
+      "transferred_weight": 0.137413
+    },
+    {
+      "vertex": 7176,
+      "ring": 1,
+      "transferred_weight": 0.127122
+    },
+    {
+      "vertex": 7281,
+      "ring": 1,
+      "transferred_weight": 0.14805
+    },
+    {
+      "vertex": 7321,
+      "ring": 1,
+      "transferred_weight": 0.127538
+    },
+    {
+      "vertex": 7154,
+      "ring": 1,
+      "transferred_weight": 0.122285
+    },
+    {
+      "vertex": 7159,
+      "ring": 1,
+      "transferred_weight": 0.116429
+    },
+    {
+      "vertex": 7296,
+      "ring": 1,
+      "transferred_weight": 0.112522
+    },
+    {
+      "vertex": 7188,
+      "ring": 1,
+      "transferred_weight": 0.094622
+    },
+    {
+      "vertex": 7259,
+      "ring": 1,
+      "transferred_weight": 0.130877
+    },
+    {
+      "vertex": 7319,
+      "ring": 1,
+      "transferred_weight": 0.134119
+    },
+    {
+      "vertex": 7137,
+      "ring": 2,
+      "transferred_weight": 0.076301
+    },
+    {
+      "vertex": 7139,
+      "ring": 2,
+      "transferred_weight": 0.053534
+    },
+    {
+      "vertex": 7182,
+      "ring": 2,
+      "transferred_weight": 0.07698
+    },
+    {
+      "vertex": 7165,
+      "ring": 2,
+      "transferred_weight": 0.073241
+    },
+    {
+      "vertex": 7177,
+      "ring": 2,
+      "transferred_weight": 0.07909
+    },
+    {
+      "vertex": 7180,
+      "ring": 2,
+      "transferred_weight": 0.097822
+    },
+    {
+      "vertex": 7090,
+      "ring": 2,
+      "transferred_weight": 0.101954
+    },
+    {
+      "vertex": 7157,
+      "ring": 2,
+      "transferred_weight": 0.071319
+    },
+    {
+      "vertex": 7160,
+      "ring": 2,
+      "transferred_weight": 0.075806
+    },
+    {
+      "vertex": 7143,
+      "ring": 3,
+      "transferred_weight": 0.027095
+    },
+    {
+      "vertex": 7144,
+      "ring": 3,
+      "transferred_weight": 0.02161
+    },
+    {
+      "vertex": 7146,
+      "ring": 3,
+      "transferred_weight": 0.024286
+    },
+    {
+      "vertex": 7054,
+      "ring": 3,
+      "transferred_weight": 0.01799
+    },
+    {
+      "vertex": 7168,
+      "ring": 3,
+      "transferred_weight": 0.024572
+    },
+    {
+      "vertex": 7148,
+      "ring": 3,
+      "transferred_weight": 0.029469
+    },
+    {
+      "vertex": 7181,
+      "ring": 3,
+      "transferred_weight": 0.026952
+    }
+  ],
+  "neutral_max_error_before_m": 0.0168117,
+  "neutral_max_error_after_m": 3.2e-06,
+  "neutral_max_all_error_after_m": 3.2e-06,
+  "deformation_before": {
+    "global_over_2": 27,
+    "global_max": 2.79655,
+    "tail_edges": 409,
+    "tail_over_2": 5,
+    "tail_max": 2.54792
+  },
+  "deformation_after": {
+    "global_over_2": 24,
+    "global_max": 2.79655,
+    "tail_edges": 409,
+    "tail_over_2": 2,
+    "tail_max": 2.31429
+  },
+  "status": "deformation_and_visual_review_required"
+}
