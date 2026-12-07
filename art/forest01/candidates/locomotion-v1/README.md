@@ -1,5 +1,23 @@
 # Forest Spirit locomotion experiment
 
+## Layer crossing diagnosis on the v10 hind paw (2026-12-06)
+
+The geodesic transfer improved the connected-edge stretch ratio but moved a hidden inner toe layer in front of the outer toe. At the 35° fixed side closeup, pixel (280, 485) changed from outward face 6846 (camera-facing normal dot +0.348) to inward face 14399 (−0.833). `script/audit-pet-layer-crossing.py` compared the same 1,224 pixel samples and found 100 newly exposed backfacing hits across 19 faces. The inner face vertices carry about 0.12 front-leg weight, while the outer toe face carries about 0.04, so transferring their influences independently changes their depth order. This explains why the toe hole survived an improved edge metric.
+
+Flipping the nine exposed toe faces reduced the spot but did not repair the shin; deleting them increased nonmanifold edges from 60 to 69. Capping weight transfer at 0.035 produced black spikes. An isolated inner-surface recess on the geodesic candidate, with the same displacement applied to both shape keys, reduced the new backfacing toe samples from 100 to five. Fixed neutral and full-body side/three-quarter renders stayed close to the source, but the bent closeup still has a visible grey shin seam. **Visual reject for production.** The v10 mother and app packages remain intact; this probe is diagnostic evidence, not a shippable motion base. Further work needs a continuous local surface and skin redesign, followed by existing-action and phone review.
+
+To repeat the pixel audit, first regenerate the geodesic candidate with `repair_hind_geodesic_probe.py`, then run:
+
+```bash
+blender -b --python-exit-code 1 --python script/audit-pet-layer-crossing.py -- \
+  art/forest01/candidates/expression-eye-v1/face-atlas-v4-v10-skin.blend \
+  art/forest01/candidates/locomotion-v1/face-atlas-v4-v10-hind-geodesic.blend \
+  /tmp/hind-layer-crossing.json --mesh WB_FS_v1.0_continuous_mobile_probe \
+  --bone front_l_upper --bone front_r_upper --bend 35 \
+  --center=-.06,0,-.37 --offset 0,-2,.28 --scale .42 \
+  --rect 190,380,325,520 --resolution 600
+```
+
 ## Gathered and extended bound v7/v8 (2026-12-06)
 
 The v6 bound used the same near-upright leg pose at both flight apices. `run-gait-profile-v7.json` adds front-paw retraction and hind-paw protraction during flight; its front legs fold under the chest, but both flight phases still look alike. `run-gait-profile-v8.json` gives the first flight that gathered shape and the second a foreleg reach plus hind-leg extension. Both are hand-authored procedural poses on the approved editable rig; neither uses UniMate weights or output. The reusable `build-looping-gait.py` keeps v6 unchanged when these optional fields are absent and records the two apex paw offsets for inspection.
