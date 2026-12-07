@@ -15,3 +15,15 @@ Two isolated XCTest runs passed **4/4** and **5/5**. They exercised manual and a
 | Head and ear touch | Passing isolated UI tests | **Untested visually on v13:** no peak pose or continuous phone clip was captured. |
 
 The run video was recorded from the foreground simulator after launching the copied Debug App with `-forestSpiritV13RunPreview -forestSpiritV13RunAutoStart`. `script/audit-phone-motion-video.py` produced the frame-index sheet using crop `(90, 820, 810, 1770)`, source frames `[150, 700)`, and stride 25. Do not promote this v13 candidate to the App merely because the bind and UI checks pass. Investigate why RealityKit shows a nearly fixed skinned pose while the animation is nominally playing; then repeat the continuous phone review and the device gate.
+
+## Main-scene cross-check
+
+The Debug run preview is a misleading visual control: the original v10 model with its known-working v10 walk and ear-flick clips also looked nearly static there. I therefore used an isolated copy of the actual `RealityPetView` main scene, added a temporary launch flag to start `playPreview(.walkLoop)` after loading, and recorded the same iPhone 17 side camera. None of these diagnostic code or asset swaps were made in the repository App.
+
+| Main model | Walk clip | Phone-side result |
+| --- | --- | --- |
+| Shipped v10 | Shipped `WalkLoop_v6_baked` | Visible body and limb movement. See `v10-main-v10-walk-side-sheet.jpg`. |
+| Split-face v13 | Shipped `WalkLoop_v6_baked` | Visible leg movement in the main scene. See `v13-main-v10-walk-side-frames.jpg`. This cross-check shows that the v13 skinned mesh can respond to an action in RealityKit. |
+| Split-face v13 | Candidate `WalkLoop_v7_prototype` | The new clip loads and produces small pose changes, but the leg travel is much less readable at phone size. See `v13-main-v7-walk-side-frames.jpg`. It fails the walk visual gate. |
+
+The v13/v7 exported action passed `usdchecker --arkit` and the 31-joint bind audit; the App bundle contained the expected main and action SHA-256 values. Its recipe moves each paw horizontally by only about 0.03–0.04 m at the sampled apex, which is consistent with the small visible stride. This cross-check rules out a completely inert v13 skin, but it does **not** establish that the run or jump clips render correctly. Recheck those in the actual main scene, then rebuild a clearly readable gait before production integration. The frame sheets are diagnostic samples, not complete action approval.
