@@ -1,0 +1,10 @@
+{
+  "shipped": "apps/ios/WildboundApp/Assets/ForestSpiritEarTouch.usdz",
+  "rebuilt": "/tmp/wildbound-ear-touch-v4-source.usdz",
+  "joint_count": 31,
+  "missing_fields": [],
+  "structural_differences": [],
+  "max_numeric_delta": 0.0,
+  "worst_path": null,
+  "animation_identical": true
+}

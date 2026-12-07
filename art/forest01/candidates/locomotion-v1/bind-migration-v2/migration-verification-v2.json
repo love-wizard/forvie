@@ -1,0 +1,125 @@
+{
+  "manifest": "art/forest01/candidates/locomotion-v1/bind-migration-v2/migration-manifest-v2.json",
+  "main": "art/forest01/candidates/locomotion-v1/bind-migration-v1/forest-spirit-v13-main.usdz",
+  "checked_clips": 19,
+  "arkit_pass": 19,
+  "bind_pass": 19,
+  "clips": [
+    {
+      "clip": "ForestSpiritBackPatV3.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritBodyTapAck.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "CuriousLook.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "EarFlick.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritEarTouch-v13.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "HeadShake.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "LiftIn.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "LiftOut.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritListen.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritLookBackLeft.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritLookBackRight.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "Nod.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "PetLean.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritRaisePawV3.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritTailTouch.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritTailTouchHeldLeft.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritTailTouchHeldRight.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "TailWag.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    },
+    {
+      "clip": "ForestSpiritWalkLoop_v6_baked.usdz",
+      "arkit": true,
+      "binding_compatible": true,
+      "source_match_in_manifest": true
+    }
+  ],
+  "source_parity_documented_in_manifest": 19,
+  "current_ear_source_parity_rechecked": true
+}

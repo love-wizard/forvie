@@ -1,0 +1,17 @@
+{
+  "source": "art/forest01/candidates/interaction-ear-v1/ear-touch-listen-v4.blend",
+  "target_rig": "art/forest01/candidates/locomotion-v1/forest-spirit-v13-flex-four-rig.blend",
+  "bones": 31,
+  "vertices": 7323,
+  "clips": {
+    "EarTouch": {
+      "frame_range": [
+        1.0,
+        43.0
+      ],
+      "max_evaluated_vertex_delta_m": 1.475139697881291e-07,
+      "worst_frame": 40
+    }
+  },
+  "status": "retarget_visual_candidate_only"
+}
