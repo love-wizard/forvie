@@ -1,5 +1,7 @@
 # Touch interaction acceptance
 
+For a full iOS simulator regression, do not classify recurring `DebuggerLLDB.DebuggerVersionStore.StoreError` lines alone as a stalled run. Check the live `xcodebuild` process and whether its current `.xcresult` bundle grows, then read the completed bundle with `xcrun xcresulttool get test-results summary --path ...`. A short isolated test after a simulator reboot can distinguish a stale simulator from a broken test target. Forest Spirit's full 197-test run took about 14 minutes with the warning on every step and still passed; terminating it from warning text or an intermittent lack of visible runner processes would lose a valid result.
+
 Use this when a pet action should respond to a specific body region. It extends the motion factory's animation gates with RealityKit gesture and playback checks. The Forest Spirit ear touch is an example, not a universal motion recipe.
 
 1. **Choose a readable response.** Inventory the actual rig and face controls. Describe the trigger, first visible reaction, held expression or pose, recovery, and interruption priority. A head or ear pose is not a facial expression if the asset lacks working eyelids and mouth controls.
