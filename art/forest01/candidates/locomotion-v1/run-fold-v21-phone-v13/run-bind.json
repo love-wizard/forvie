@@ -1,0 +1,77 @@
+{
+  "main": "art/forest01/candidates/locomotion-v1/run-fold-v21-phone-v13/ForestSpiritRunMain.usdz",
+  "action": "art/forest01/candidates/locomotion-v1/run-fold-v21-v13.usdz",
+  "joint_count": 31,
+  "same_joint_order": true,
+  "max_bind_element_delta": 0.0,
+  "max_rest_element_delta": 0.7069476544857025,
+  "changed_bind_joints": [],
+  "changed_rest_joints": [
+    {
+      "joint": "root/pelvis/spine/chest/front_l_upper",
+      "delta": 0.3569408655166626
+    },
+    {
+      "joint": "root/pelvis/spine/chest/front_l_upper/front_l_lower",
+      "delta": 0.01866734027862549
+    },
+    {
+      "joint": "root/pelvis/spine/chest/front_l_upper/front_l_lower/front_l_paw",
+      "delta": 0.36382927000522614
+    },
+    {
+      "joint": "root/pelvis/spine/chest/front_r_upper",
+      "delta": 0.37521082162857056
+    },
+    {
+      "joint": "root/pelvis/spine/chest/front_r_upper/front_r_lower",
+      "delta": 0.01866769790649414
+    },
+    {
+      "joint": "root/pelvis/spine/chest/front_r_upper/front_r_lower/front_r_paw",
+      "delta": 0.3794122040271759
+    },
+    {
+      "joint": "root/pelvis/hind_l_upper",
+      "delta": 0.36665014922618866
+    },
+    {
+      "joint": "root/pelvis/hind_l_upper/hind_l_lower",
+      "delta": 0.706947535276413
+    },
+    {
+      "joint": "root/pelvis/hind_l_upper/hind_l_lower/hind_l_paw",
+      "delta": 0.5810478329658508
+    },
+    {
+      "joint": "root/pelvis/hind_r_upper",
+      "delta": 0.3874298334121704
+    },
+    {
+      "joint": "root/pelvis/hind_r_upper/hind_r_lower",
+      "delta": 0.7069476544857025
+    },
+    {
+      "joint": "root/pelvis/hind_r_upper/hind_r_lower/hind_r_paw",
+      "delta": 0.5922530591487885
+    },
+    {
+      "joint": "root/pelvis/tail_1",
+      "delta": 0.02675899863243103
+    },
+    {
+      "joint": "root/pelvis/tail_1/tail_2",
+      "delta": 0.042639970779418945
+    },
+    {
+      "joint": "root/pelvis/tail_1/tail_2/tail_3",
+      "delta": 0.04691675305366516
+    },
+    {
+      "joint": "root/pelvis/tail_1/tail_2/tail_3/tail_4",
+      "delta": 0.039897749200463295
+    }
+  ],
+  "binding_compatible": true,
+  "runtime_playback_verified": false
+}

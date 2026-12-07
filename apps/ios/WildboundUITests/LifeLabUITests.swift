@@ -474,6 +474,30 @@ final class LifeLabUITests: XCTestCase {
         add(frame)
     }
 
+    func testForestSpiritV13RunPreviewLoadsMatchedRig() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritV13RunPreview")
+        app.launch()
+        let open = app.buttons["openForestSpiritV13Preview"]
+        XCTAssertTrue(open.waitForExistence(timeout: 15))
+        open.tap()
+        let status = app.staticTexts["forestSpiritV13PreviewStatus"]
+        XCTAssertTrue(status.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, run ready")
+        expectation(for: ready, evaluatedWith: status)
+        waitForExpectations(timeout: 30)
+        let run = app.buttons["forestSpiritV13Run"]
+        XCTAssertTrue(run.isEnabled)
+        run.tap()
+        XCTAssertEqual(status.value as? String, "Previewing Run")
+        Thread.sleep(forTimeInterval: 4)
+        XCTAssertEqual(status.value as? String, "Previewing Run")
+        let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        frame.name = "Forest Spirit v21 run preview"
+        frame.lifetime = .keepAlways
+        add(frame)
+    }
+
     func testForestSpiritV13JumpPreviewLoadsMatchedRigAndMovesRoot() {
         let app = XCUIApplication()
         app.launch()

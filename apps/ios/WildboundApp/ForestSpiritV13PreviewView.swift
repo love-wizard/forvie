@@ -19,6 +19,8 @@ private struct USDJointPoseFile: Decodable {
 final class ForestSpiritV13PreviewController: ObservableObject {
     @Published private(set) var status = "Loading"
     @Published private(set) var jumpReady = false
+    @Published private(set) var runReady = false
+    private let runProbe = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunPreview")
     private weak var view: ARView?
     private var turntable: Entity?
     private var mainEntity: Entity?
@@ -26,6 +28,7 @@ final class ForestSpiritV13PreviewController: ObservableObject {
     private var owner: Entity?
     private var idle: AnimationResource?
     private var jump: AnimationResource?
+    private var run: AnimationResource?
     private var playback: AnimationPlaybackController?
     private var requests: [AnyCancellable] = []
     private var playbackID = UUID()
@@ -34,7 +37,7 @@ final class ForestSpiritV13PreviewController: ObservableObject {
         self.view = view
         view.isAccessibilityElement = true
         view.accessibilityIdentifier = "forestSpiritV13PreviewPet"
-        view.accessibilityLabel = "Forest Spirit v13 jump preview"
+        view.accessibilityLabel = runProbe ? "Forest Spirit v13 run preview" : "Forest Spirit v13 jump preview"
         view.accessibilityValue = status
         view.environment.background = .color(.clear)
 
@@ -53,7 +56,8 @@ final class ForestSpiritV13PreviewController: ObservableObject {
         fill.look(at: .zero, from: [1.8, 1.0, -1.2], relativeTo: nil)
         anchor.addChild(fill)
 
-        guard let url = Bundle.main.url(forResource: "ForestSpiritV13Preview",
+        let mainName = runProbe ? "ForestSpiritRunMainPreview" : "ForestSpiritV13Preview"
+        guard let url = Bundle.main.url(forResource: mainName,
                                         withExtension: "usdz") else {
             setStatus("V13 asset missing")
             return
@@ -88,8 +92,17 @@ final class ForestSpiritV13PreviewController: ObservableObject {
                 self.owner = match.owner
                 self.idle = match.animation
                 self.playIdle()
-                self.loadJump()
+                if self.runProbe { self.loadRun() } else { self.loadJump() }
             }).store(in: &requests)
+    }
+
+    func playRun() {
+        guard let owner, let run else { setStatus("Run unavailable"); return }
+        playbackID = UUID()
+        playback?.stop()
+        playback = owner.playAnimation(run.repeat(), transitionDuration: 0.12,
+                                       startsPaused: false)
+        setStatus("Previewing Run")
     }
 
     func playJump() {
@@ -329,12 +342,36 @@ final class ForestSpiritV13PreviewController: ObservableObject {
             }).store(in: &requests)
     }
 
+    private func loadRun() {
+        guard let url = Bundle.main.url(forResource: "ForestSpiritRunBoundPreview",
+                                        withExtension: "usdz") else {
+            setStatus("Run asset missing")
+            return
+        }
+        Entity.loadAsync(contentsOf: url)
+            .receive(on: DispatchQueue.main)
+            .sink(receiveCompletion: { [weak self] completion in
+                if case let .failure(error) = completion {
+                    self?.setStatus("Run load failed")
+                    print("Forest Spirit v13 run load failed: \(error)")
+                }
+            }, receiveValue: { [weak self] entity in
+                guard let self,
+                      let match = self.findAnimation("RunBound", in: entity)
+                else { self?.setStatus("Run clip missing"); return }
+                self.run = match.animation
+                self.runReady = true
+                self.setStatus("Animated, run ready")
+            }).store(in: &requests)
+    }
+
     private func playIdle() {
         guard let owner, let idle else { return }
         playback?.stop()
         playback = owner.playAnimation(idle.repeat(), transitionDuration: 0.2,
                                        startsPaused: false)
-        setStatus(jumpReady ? "Animated, jump ready" : "Animated")
+        setStatus(runReady ? "Animated, run ready" :
+                  (jumpReady ? "Animated, jump ready" : "Animated"))
     }
 
     private func rootTranslation() -> SIMD3<Float>? {
@@ -425,6 +462,7 @@ private struct ForestSpiritV13RealityView: UIViewRepresentable {
 struct ForestSpiritV13PreviewView: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var controller = ForestSpiritV13PreviewController()
+    private let runProbe = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunPreview")
 
     var body: some View {
         ZStack {
@@ -444,23 +482,29 @@ struct ForestSpiritV13PreviewView: View {
                     Button("返回") { dismiss() }
                         .accessibilityIdentifier("closeForestSpiritV13Preview")
                     Spacer()
-                    Text("森灵 · 跳跃试稿")
+                    Text(runProbe ? "森灵 · 跑步试稿" : "森灵 · 跳跃试稿")
                 }
                 Spacer()
-                HStack(spacing: 18) {
-                    Button("跳跃") { controller.playJump() }
-                        .disabled(!controller.jumpReady)
-                        .accessibilityIdentifier("forestSpiritV13Jump")
-                    Button("腾空定格") { controller.holdApex() }
-                        .disabled(!controller.jumpReady)
-                        .accessibilityIdentifier("forestSpiritV13ApexHold")
+                if runProbe {
+                    Button("跑步") { controller.playRun() }
+                        .disabled(!controller.runReady)
+                        .accessibilityIdentifier("forestSpiritV13Run")
+                } else {
+                    HStack(spacing: 18) {
+                        Button("跳跃") { controller.playJump() }
+                            .disabled(!controller.jumpReady)
+                            .accessibilityIdentifier("forestSpiritV13Jump")
+                        Button("腾空定格") { controller.holdApex() }
+                            .disabled(!controller.jumpReady)
+                            .accessibilityIdentifier("forestSpiritV13ApexHold")
+                    }
+                    Button("整包对照") { controller.loadFullJumpProbe() }
+                        .accessibilityIdentifier("forestSpiritV13FullJumpProbe")
+                    Button("USD 第16帧") { controller.forceUSDFrame16() }
+                        .accessibilityIdentifier("forestSpiritV13USDFrame16")
+                    Button("采样跳跃") { controller.playSampledUSDJump() }
+                        .accessibilityIdentifier("forestSpiritV13SampledJump")
                 }
-                Button("整包对照") { controller.loadFullJumpProbe() }
-                    .accessibilityIdentifier("forestSpiritV13FullJumpProbe")
-                Button("USD 第16帧") { controller.forceUSDFrame16() }
-                    .accessibilityIdentifier("forestSpiritV13USDFrame16")
-                Button("采样跳跃") { controller.playSampledUSDJump() }
-                    .accessibilityIdentifier("forestSpiritV13SampledJump")
                 HStack(spacing: 18) {
                     Button("侧面") { controller.showSide() }
                         .accessibilityIdentifier("forestSpiritV13Side")
