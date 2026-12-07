@@ -47,6 +47,29 @@ def test_split_face_atlas_retains_shipped_skin_deformation(tmp_path):
     assert parity["status"] == "deformation_parity_pass"
 
 
+def test_split_face_atlas_can_adopt_changed_rest_rig(tmp_path):
+    blender = shutil.which("blender")
+    if not blender:
+        pytest.skip("Blender CLI is unavailable")
+    scripts = ROOT / "art/forest01/candidates/expression-eye-v1"
+    source = ROOT / "art/forest01/candidates/locomotion-v1/forest-spirit-v13-flex-four-rig.blend"
+    atlas = scripts / "face-atlas-v4-v10-skin.blend"
+    candidate = tmp_path / "split-face-v13.blend"
+    aligned = run_blender(blender, scripts / "align_face_atlas_skin.py",
+                          source, atlas, candidate, "--adopt-rig")
+    assert aligned.returncode == 0, aligned.stdout + aligned.stderr
+    alignment = json.loads(candidate.with_suffix(".json").read_text())
+    assert alignment["adopted_source_rig"] is True
+    assert alignment["matched_triangles"] == 14_958
+    assert alignment["meshes"]["WB_FS_v1.0_continuous_mobile_probe"]["changed"] > 0
+
+    parity_path = tmp_path / "v13-parity.json"
+    compared = run_blender(blender, scripts / "compare_face_atlas_deformation.py",
+                           source, candidate, parity_path)
+    assert compared.returncode == 0, compared.stdout + compared.stderr
+    assert json.loads(parity_path.read_text())["max_world_position_error_m"] < 0.0001
+
+
 def test_blink_preview_usdz_material_slot_contract():
     usdcat = shutil.which("usdcat")
     if not usdcat:
