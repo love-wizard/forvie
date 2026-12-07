@@ -695,15 +695,18 @@ final class LifeLabUITests: XCTestCase {
 
         let preview = app.buttons["preview-Listen"]
         XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Forest Spirit listening before"
+        before.lifetime = .keepAlways
+        add(before)
         for _ in 0..<5 {
             preview.tap()
             if pet.value as? String == "Previewing Listen" { break }
             Thread.sleep(forTimeInterval: 0.5)
         }
-        let playing = NSPredicate(format: "value == %@", "Previewing Listen")
+        let playing = NSPredicate(format: "value == %@", "Previewing Listen, head turned")
         expectation(for: playing, evaluatedWith: pet)
         waitForExpectations(timeout: 5)
-        Thread.sleep(forTimeInterval: 0.9)
         let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         frame.name = "Forest Spirit listening review"
         frame.lifetime = .keepAlways
@@ -711,6 +714,53 @@ final class LifeLabUITests: XCTestCase {
 
         expectation(for: ready, evaluatedWith: pet)
         waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Forest Spirit listening recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testListenDirectionQuarterPhoneReview() {
+        reviewListenDirection(at: "quarter", launchArgument: "-forestSpiritListenQuarterPreview")
+    }
+
+    func testListenDirectionSidePhoneReview() {
+        reviewListenDirection(at: "side", launchArgument: "-forestSpiritListenSidePreview")
+    }
+
+    private func reviewListenDirection(at view: String, launchArgument: String) {
+        let app = XCUIApplication()
+        app.launchArguments += [launchArgument, "-disableAmbientPetMotion"]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Listening \(view) before"
+        before.lifetime = .keepAlways
+        add(before)
+        let preview = app.buttons["preview-Listen"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        for _ in 0..<5 {
+            preview.tap()
+            if pet.value as? String == "Previewing Listen" { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        expectation(for: NSPredicate(format: "value == %@", "Previewing Listen, head turned"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        held.name = "Listening \(view) held"
+        held.lifetime = .keepAlways
+        add(held)
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Listening \(view) recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
     }
 
     func testLookAroundPreviewPlaysAndReturnsToIdle() {

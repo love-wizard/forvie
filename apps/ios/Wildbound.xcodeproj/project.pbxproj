@@ -65,6 +65,7 @@
 		867DA46E004CCD0B16B226B7 /* Creature3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E0EA699200D74B7AD27AB59 /* Creature3DView.swift */; };
 		87D687E5D8A5270B503DD519 /* HealthWorkoutSourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52BA8E5766CE292D06919703 /* HealthWorkoutSourceTests.swift */; };
 		8DDEA3AE7463CC52EDFD204A /* ForestSpiritGroundShadow.png in Resources */ = {isa = PBXBuildFile; fileRef = 08F9B29C2D0F0797718279CA /* ForestSpiritGroundShadow.png */; };
+		91F6675A563717FD3A77DDB3 /* ForestSpiritListenDirectionPreview.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 1E5BA8D82F529E08DB75F794 /* ForestSpiritListenDirectionPreview.usdz */; };
 		92BC0FEBF3038315D17D6833 /* ForestSpiritLiftOut.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 9CF6A2645B4E53DC80F1D49E /* ForestSpiritLiftOut.usdz */; };
 		952457EA113C01D00C830843 /* ForestSpirit.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 9E1BE3D919E6525978853A10 /* ForestSpirit.usdz */; };
 		9A0D71D155E94FBA53BE68E4 /* ForestSpiritFaceClosed.png in Resources */ = {isa = PBXBuildFile; fileRef = 78740EA0B16B37100B631A39 /* ForestSpiritFaceClosed.png */; };
@@ -174,6 +175,7 @@
 		1AB6A7397CAF2AC53C579E56 /* ActivityIntervalMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityIntervalMatcherTests.swift; sourceTree = "<group>"; };
 		1B7A0C9223FC66BB3AF72693 /* CompanionAppleAuthClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionAppleAuthClient.swift; sourceTree = "<group>"; };
 		1CC0359EC8347E8AA8FDE19D /* AdventureBehavior.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = AdventureBehavior.json; sourceTree = "<group>"; };
+		1E5BA8D82F529E08DB75F794 /* ForestSpiritListenDirectionPreview.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritListenDirectionPreview.usdz; sourceTree = "<group>"; };
 		2202357C1F7F53BD4A540849 /* AdventureLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdventureLogView.swift; sourceTree = "<group>"; };
 		22F198F6ED279AB52B67FC6A /* ForestSpiritMouthPanelPreview.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritMouthPanelPreview.usdz; sourceTree = "<group>"; };
 		24C2C12152D77D09350261CB /* ForestSpiritLiftIn.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ForestSpiritLiftIn.usdz; sourceTree = "<group>"; };
@@ -369,6 +371,7 @@
 				24C2C12152D77D09350261CB /* ForestSpiritLiftIn.usdz */,
 				9CF6A2645B4E53DC80F1D49E /* ForestSpiritLiftOut.usdz */,
 				2BB66FE6F1178D15363361D4 /* ForestSpiritListen.usdz */,
+				1E5BA8D82F529E08DB75F794 /* ForestSpiritListenDirectionPreview.usdz */,
 				802B006323BE5876BFBB1FDA /* ForestSpiritLookBackLeft.usdz */,
 				10F9BE8F88C9EAC31BF0293A /* ForestSpiritLookBackRight.usdz */,
 				33355A2E9EA6494837ABF4EC /* ForestSpiritMouthMotionPreview.usdz */,
@@ -618,6 +621,7 @@
 				56418231BF55F60A8C4EE90F /* ForestSpiritLiftIn.usdz in Resources */,
 				92BC0FEBF3038315D17D6833 /* ForestSpiritLiftOut.usdz in Resources */,
 				6CF83E9570D210731C726849 /* ForestSpiritListen.usdz in Resources */,
+				91F6675A563717FD3A77DDB3 /* ForestSpiritListenDirectionPreview.usdz in Resources */,
 				08B3C89D3F8DF2EDC1E3D6D8 /* ForestSpiritLookBackLeft.usdz in Resources */,
 				DF31486E00572D0BB4030C56 /* ForestSpiritLookBackRight.usdz in Resources */,
 				A45C27FA2297DF631887B635 /* ForestSpiritMouthMotionPreview.usdz in Resources */,
@@ -992,7 +996,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = WildboundApp/Wildbound.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				EXCLUDED_SOURCE_FILE_NAMES = "ForestSpiritV13Preview.usdz ForestSpiritV13PreviewJump.usdz ForestSpiritV13FullJumpProbe.usdz ForestSpiritV13JumpPoses.json ForestSpiritFaceAtlasPreview.usdz ForestSpiritFaceClosedPreview.usdz ForestSpiritMouthMotionPreview.usdz ForestSpiritMouthPanelPreview.usdz ForestSpiritMouthPanelNeutralPreview.png ForestSpiritMouthOpenStaticPreview.usdz ForestSpiritMouthOpenBakedPreview.usdz ForestSpiritSleepyPreview.usdz ForestSpiritFaceHalfSleepyPreview.png ForestSpiritRaisePawV3.usdz ForestSpiritGreetBowPreview.usdz ForestSpiritGreetBowMainPreview.usdz ForestSpiritBodyTapAckPreview.usdz";
+				EXCLUDED_SOURCE_FILE_NAMES = "ForestSpiritV13Preview.usdz ForestSpiritV13PreviewJump.usdz ForestSpiritV13FullJumpProbe.usdz ForestSpiritV13JumpPoses.json ForestSpiritFaceAtlasPreview.usdz ForestSpiritFaceClosedPreview.usdz ForestSpiritMouthMotionPreview.usdz ForestSpiritMouthPanelPreview.usdz ForestSpiritMouthPanelNeutralPreview.png ForestSpiritMouthOpenStaticPreview.usdz ForestSpiritMouthOpenBakedPreview.usdz ForestSpiritSleepyPreview.usdz ForestSpiritFaceHalfSleepyPreview.png ForestSpiritRaisePawV3.usdz ForestSpiritGreetBowPreview.usdz ForestSpiritGreetBowMainPreview.usdz ForestSpiritBodyTapAckPreview.usdz ForestSpiritListenDirectionPreview.usdz";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = WildboundApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

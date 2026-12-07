@@ -166,7 +166,8 @@ enum PetPreviewMotion: String, CaseIterable {
     }
 
     var resourceName: String {
-        (self == .sleepy || self == .greetBow || self == .bodyTapAck)
+        if self == .listen { return "ForestSpiritListenDirectionPreview" }
+        return (self == .sleepy || self == .greetBow || self == .bodyTapAck)
             ? "ForestSpirit" + rawValue + "Preview" : "ForestSpirit" + rawValue
     }
 }
@@ -434,10 +435,12 @@ final class RealityPetController: NSObject {
         frontYaw = yaw
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepySidePreview") ||
+            ProcessInfo.processInfo.arguments.contains("-forestSpiritListenSidePreview") ||
             ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowSidePreview") ||
             ProcessInfo.processInfo.arguments.contains("-forestSpiritBodyTapAckSidePreview") {
             yaw += 1.05
         } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepyQuarterPreview") ||
+                    ProcessInfo.processInfo.arguments.contains("-forestSpiritListenQuarterPreview") ||
                     ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowQuarterPreview") ||
                     ProcessInfo.processInfo.arguments.contains("-forestSpiritBodyTapAckQuarterPreview") {
             yaw += 0.40
@@ -1022,6 +1025,8 @@ final class RealityPetController: NSObject {
             ? jointRotation(endingIn: "front_r_lower") : nil
         let initialCuriousHead = motion == .curiousLook
             ? jointRotation(endingIn: "head") : nil
+        let initialListenHead = motion == .listen
+            ? jointRotation(endingIn: "head") : nil
         let initialLookAroundHead = motion == .headShake
             ? jointRotation(endingIn: "head") : nil
         let initialGreetHead = motion == .greetBow
@@ -1120,6 +1125,18 @@ final class RealityPetController: NSObject {
                       let current = self.jointRotation(endingIn: "head") else { return }
                 if self.jointChangeDegrees(from: initialCuriousHead, to: current) > 10 {
                     self.view?.accessibilityValue = "Previewing CuriousLook, head moved"
+                }
+            }
+        }
+        if motion == .listen {
+            for sampleTime in [0.65, 0.85, 1.10] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + sampleTime) { [weak self] in
+                    guard let self, self.reactionID == currentReaction,
+                          let initialListenHead,
+                          let current = self.jointRotation(endingIn: "head") else { return }
+                    if self.jointChangeDegrees(from: initialListenHead, to: current) > 10 {
+                        self.view?.accessibilityValue = "Previewing Listen, head turned"
+                    }
                 }
             }
         }
