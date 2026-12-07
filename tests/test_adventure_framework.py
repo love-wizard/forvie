@@ -45,6 +45,9 @@ def test_catalog_has_complete_roles_and_three_activity_event_pool():
     assert report["events"] >= 8
     assert {"walk_loop", "run_loop", "blink", "rest"} <= set(report["required_unready"])
     assert report["ready_roles"] >= 9
+    assert ADAPTER["roles"]["startle"] == {
+        "clip": None, "status": "visual_rejected"
+    }
 
 
 def test_unready_or_rejected_clip_cannot_be_marked_available():

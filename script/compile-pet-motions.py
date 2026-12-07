@@ -31,6 +31,7 @@ mesh = bpy.data.objects[profile["mesh"]]
 assert arm.type == "ARMATURE" and mesh.type == "MESH"
 bone_map = profile["bone_map"]
 channels = recipe["channels"]
+channel_kinds = recipe.get("channel_kinds", {})
 scales = profile.get("channel_scale", {})
 gates = profile["structural_gates"]
 protected_regions = []
@@ -45,6 +46,8 @@ for region in profile.get("protected_regions", []):
 axis_vectors = {"x": Vector((1, 0, 0)), "y": Vector((0, 1, 0)),
                 "z": Vector((0, 0, 1))}
 assert set(scales) <= set(channels)
+assert set(channel_kinds) <= set(channels)
+assert set(channel_kinds.values()) <= {"rotation", "translation"}
 for field, targets in channels.items():
     assert targets, field
     for alias, axis, gain in targets:
@@ -64,14 +67,21 @@ def apply_key(fields, values, frame):
     # Dict insertion order preserves each clip's rotation order. That matters
     # when a head pitches and yaws in the same pose.
     angles = {}
+    offsets = {}
     for field, value in zip(fields, values):
         assert math.isfinite(value), (field, frame, value)
         multiplier = float(scales.get(field, 1.0))
         assert math.isfinite(multiplier) and multiplier > 0
         for alias, axis, gain in channels[field]:
             name = bone_map[alias]
-            per_axis = angles.setdefault(name, {})
-            per_axis[axis] = per_axis.get(axis, 0.0) + value * multiplier * gain
+            if channel_kinds.get(field, "rotation") == "translation":
+                rest_inverse = arm.data.bones[name].matrix_local.to_quaternion().inverted()
+                offsets[name] = offsets.get(name, Vector()) + (
+                    rest_inverse @ axis_vectors[axis]
+                ) * (value * multiplier * gain)
+            else:
+                per_axis = angles.setdefault(name, {})
+                per_axis[axis] = per_axis.get(axis, 0.0) + value * multiplier * gain
     for name, per_axis in angles.items():
         bone = arm.pose.bones[name]
         rest_inverse = arm.data.bones[name].matrix_local.to_quaternion().inverted()
@@ -81,7 +91,11 @@ def apply_key(fields, values, frame):
                                    math.radians(degrees))
         bone.rotation_quaternion = rotation
         bone.keyframe_insert(data_path="rotation_quaternion", frame=frame)
-    return set(angles)
+    for name, offset in offsets.items():
+        bone = arm.pose.bones[name]
+        bone.location = offset
+        bone.keyframe_insert(data_path="location", frame=frame)
+    return set(angles), set(offsets)
 
 
 def paw_positions():
@@ -133,9 +147,12 @@ for clip in recipe["clips"]:
     action.use_fake_user = True
     arm.animation_data.action = action
     touched = set()
+    translated = set()
     for frame, *values in keys:
         scene.frame_set(frame)
-        touched |= apply_key(fields, values, frame)
+        rotated_at_key, translated_at_key = apply_key(fields, values, frame)
+        touched |= rotated_at_key
+        translated |= translated_at_key
 
     sample_frames = set(frames)
     sample_frames.update((a + b) // 2 for a, b in zip(frames, frames[1:]))
@@ -143,25 +160,34 @@ for clip in recipe["clips"]:
                          if region["clip"] == name for frame in region["frames"])
     samples = {}
     first_rotations = None
+    first_locations = None
     first_paws = None
     first_vertices = None
     max_paw_drift = 0.0
     max_vertex_displacement = 0.0
     max_rotation_by_bone = {name: 0.0 for name in touched}
+    max_translation_by_bone = {name: 0.0 for name in translated}
     protected_samples = {}
     for frame in sorted(sample_frames):
         scene.frame_set(frame)
         bpy.context.view_layer.update()
         rotations = {bone: arm.pose.bones[bone].rotation_quaternion.copy()
                      for bone in touched}
+        locations = {bone: arm.pose.bones[bone].location.copy()
+                     for bone in translated}
         for bone, rotation in rotations.items():
             max_rotation_by_bone[bone] = max(
                 max_rotation_by_bone[bone], math.degrees(rotation.angle)
+            )
+        for bone, location in locations.items():
+            max_translation_by_bone[bone] = max(
+                max_translation_by_bone[bone], location.length
             )
         paws = paw_positions()
         floor, vertices = mesh_sample()
         if frame == frames[0]:
             first_rotations = rotations
+            first_locations = locations
             first_paws = paws
             first_vertices = vertices
         assert all(math.isfinite(value)
@@ -188,10 +214,17 @@ for clip in recipe["clips"]:
                                "max_vertex_displacement_m": round(vertex_displacement, 6),
                                **floor}
     scene.frame_set(frames[-1])
-    loop_error = max(math.degrees(first_rotations[name].rotation_difference(
-        arm.pose.bones[name].rotation_quaternion).angle) for name in touched)
+    loop_error = max((math.degrees(first_rotations[name].rotation_difference(
+        arm.pose.bones[name].rotation_quaternion).angle) for name in touched), default=0.0)
+    loop_translation_error = max((
+        (first_locations[name] - arm.pose.bones[name].location).length
+        for name in translated
+    ), default=0.0)
     if clip["role"] == "planted_loop":
         assert loop_error <= gates["loop_rotation_error_degrees"], (name, loop_error)
+        assert loop_translation_error <= gates.get("loop_translation_error_m", 0.001), (
+            name, loop_translation_error
+        )
         assert max_paw_drift <= gates["planted_paw_drift_m"], (name, max_paw_drift)
         assert all(sample["vertices_below_ground_allowance"] == 0
                    for sample in samples.values()), (name, samples)
@@ -202,13 +235,17 @@ for clip in recipe["clips"]:
         "action": action_name, "role": clip["role"],
         "frames": [frames[0], frames[-1]],
         "keyframes": len(frames), "review_frames": review_frames,
-        "touched_bones": sorted(touched),
+        "touched_bones": sorted(touched | translated),
         "loop_error_degrees": round(loop_error, 6),
+        "loop_translation_error_m": round(loop_translation_error, 7),
         "max_paw_drift_m": round(max_paw_drift, 7),
         "max_vertex_displacement_m": round(max_vertex_displacement, 6),
         "protected_region_displacement_m": protected_samples,
         "max_rotation_degrees": {
             bone: round(value, 6) for bone, value in max_rotation_by_bone.items()
+        },
+        "max_translation_m": {
+            bone: round(value, 6) for bone, value in max_translation_by_bone.items()
         },
         "samples": samples,
     }

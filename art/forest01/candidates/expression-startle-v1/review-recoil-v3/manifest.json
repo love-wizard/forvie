@@ -1,0 +1,117 @@
+{
+  "source": "/tmp/startle-recoil-v3.blend",
+  "profile": "art/forest01/motion-profile-v1.json",
+  "recipe": "art/forest01/candidates/expression-startle-v1/startle-recoil-v3.json",
+  "images": [
+    {
+      "clip": "Startle",
+      "view": "front",
+      "frame": 1,
+      "path": "/tmp/startle-recoil-review-v3/front/Startle/frame-001.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "front",
+      "frame": 4,
+      "path": "/tmp/startle-recoil-review-v3/front/Startle/frame-004.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "front",
+      "frame": 7,
+      "path": "/tmp/startle-recoil-review-v3/front/Startle/frame-007.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "front",
+      "frame": 12,
+      "path": "/tmp/startle-recoil-review-v3/front/Startle/frame-012.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "front",
+      "frame": 20,
+      "path": "/tmp/startle-recoil-review-v3/front/Startle/frame-020.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "front",
+      "frame": 37,
+      "path": "/tmp/startle-recoil-review-v3/front/Startle/frame-037.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "side",
+      "frame": 1,
+      "path": "/tmp/startle-recoil-review-v3/side/Startle/frame-001.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "side",
+      "frame": 4,
+      "path": "/tmp/startle-recoil-review-v3/side/Startle/frame-004.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "side",
+      "frame": 7,
+      "path": "/tmp/startle-recoil-review-v3/side/Startle/frame-007.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "side",
+      "frame": 12,
+      "path": "/tmp/startle-recoil-review-v3/side/Startle/frame-012.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "side",
+      "frame": 20,
+      "path": "/tmp/startle-recoil-review-v3/side/Startle/frame-020.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "side",
+      "frame": 37,
+      "path": "/tmp/startle-recoil-review-v3/side/Startle/frame-037.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "threequarter",
+      "frame": 1,
+      "path": "/tmp/startle-recoil-review-v3/threequarter/Startle/frame-001.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "threequarter",
+      "frame": 4,
+      "path": "/tmp/startle-recoil-review-v3/threequarter/Startle/frame-004.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "threequarter",
+      "frame": 7,
+      "path": "/tmp/startle-recoil-review-v3/threequarter/Startle/frame-007.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "threequarter",
+      "frame": 12,
+      "path": "/tmp/startle-recoil-review-v3/threequarter/Startle/frame-012.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "threequarter",
+      "frame": 20,
+      "path": "/tmp/startle-recoil-review-v3/threequarter/Startle/frame-020.png"
+    },
+    {
+      "clip": "Startle",
+      "view": "threequarter",
+      "frame": 37,
+      "path": "/tmp/startle-recoil-review-v3/threequarter/Startle/frame-037.png"
+    }
+  ],
+  "lighting": "standard",
+  "status": "visual_review_required"
+}

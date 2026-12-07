@@ -24,7 +24,7 @@
     "rest": {"clip": null, "status": "visual_rejected"},
     "blink": {"clip": null, "status": "visual_rejected"},
     "ear_react": {"clip": "EarFlick", "status": "simulator_ready"},
-    "startle": {"clip": null, "status": "planned"},
+    "startle": {"clip": null, "status": "visual_rejected"},
     "paw_greet": {"clip": null, "status": "planned"},
     "yawn": {"clip": null, "status": "planned"},
     "wake": {"clip": null, "status": "planned"},
