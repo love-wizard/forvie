@@ -1,5 +1,9 @@
 # Forest Spirit locomotion experiment
 
+## Explicit elbow/knee aim does not repair the run (2026-12-07)
+
+`build_run_joint_pose_probe.py` adds per-leg IK pole aims to v16 and raises the gathered-flight ankle targets by 8 cm. It retains a closed 25-frame loop and zero sampled ankle-target error. The [side gathered pose](review-run-joint-v17/side-009.png) gives one hind leg a clearer fold, but both forelegs still drop almost vertically. The [three-quarter pose](review-run-joint-v17/threequarter-009.png) bunches the legs against the chest, and the [contact pose](review-run-joint-v17/side-001.png) bends the planted foreleg unnaturally. **Visual reject; no USDZ or App integration.** A pole on this rig changes joint direction but cannot create a sound powered run with the current shoulder/chest and hip skin. Next work must build an anatomical bend control and continuous deformation on the mother asset, then author contact, push, gather and extension poses together. `render_run_joint_pose_probe.py` reproduces the fixed camera review.
+
 ## Gathered run pose still visually rejected (2026-12-07)
 
 The v8 two-flight run had a side-view gathered apex with front and hind paw X coordinates still 21.8 cm apart and a 37.8 cm shoulder-to-hip span. A [canine locomotion reference](https://www.pawsiteam.fi/wp-content/uploads/2024/07/2.-Amanat2020_ReferenceWorkEntry_CanineLocomotion-1.pdf) describes a gathered aerial phase with a flexed back and hindfeet passing ahead of the forefeet. v9 widened the two flight windows to ten airborne frames, but its first apex remained a hover. An isolated body-arc variant bent pelvis, spine and chest; an attempted single-flight variant read as standing followed by one leap.

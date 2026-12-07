@@ -1,0 +1,49 @@
+"""Render fixed views of a locomotion pose candidate for visual review."""
+
+import json
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+
+source, output = map(Path, sys.argv[sys.argv.index("--") + 1:])
+root = Path(__file__).resolve().parents[3]
+profile = json.loads((root / "art/forest01/motion-profile-v1.json").read_text())
+camera_config = profile["review_camera"]
+bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
+scene = bpy.context.scene
+scene.render.engine = "CYCLES"
+scene.cycles.samples = 8
+scene.render.resolution_x = scene.render.resolution_y = 480
+scene.render.resolution_percentage = 100
+scene.world = bpy.data.worlds.new("Run pose review world")
+scene.world.use_nodes = True
+background = scene.world.node_tree.nodes.get("Background")
+background.inputs["Color"].default_value = (0.75, 0.75, 0.75, 1)
+background.inputs["Strength"].default_value = 0.8
+light_data = bpy.data.lights.new("Run pose review light", "AREA")
+light = bpy.data.objects.new("Run pose review light", light_data)
+scene.collection.objects.link(light)
+light.location = (2, -3, 3)
+light_data.energy = 350
+light_data.size = 3
+camera_data = bpy.data.cameras.new("Run pose review camera")
+camera = bpy.data.objects.new("Run pose review camera", camera_data)
+scene.collection.objects.link(camera)
+scene.camera = camera
+camera_data.type = "ORTHO"
+camera_data.ortho_scale = camera_config["ortho_scale"]
+center = Vector(camera_config["center"])
+output.mkdir(parents=True, exist_ok=True)
+for view in ("side", "threequarter"):
+    offset = (Vector(camera_config["front_offset"]) +
+              Vector(camera_config["side_offset"])) * 0.5 if view == "threequarter" \
+             else Vector(camera_config["side_offset"])
+    camera.location = center + offset
+    camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
+    for frame in (1, 9, 21):
+        scene.frame_set(frame)
+        scene.render.filepath = str((output / f"{view}-{frame:03d}.png").resolve())
+        bpy.ops.render.render(write_still=True)
