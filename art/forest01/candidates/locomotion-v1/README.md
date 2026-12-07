@@ -1,5 +1,11 @@
 # Forest Spirit locomotion experiment
 
+## Deeper shin recess rejected (2026-12-07)
+
+The first local recess probe still exposed a grey shin strip. A second pixel comparison over the upper-leg rectangle (2,736 samples, 4-pixel stride) found 434 newly first-visible backfaces in the geodesic weight candidate versus 35 in the 12 mm shin-recess candidate. The residual strip is concentrated on face 14339 at x=288–292, y=276–316. At pixel (292, 296), that face is first-hit with camera-facing dot −0.917; the outward face 6721 sits only about 14.7 mm behind it along the camera ray. Increasing the local shin recess from 12 to 35 mm makes the [bent closeup](review-hind-sole-fix/hind-inner-recess-v3-bent.png) show a deeper dark groove, so **v3 is visually rejected**. The toe is better, but the shin needs a continuous surface/weight rebuild rather than another local offset. `recess_hind_inner_probe.py` reproduces both the 12 mm and 35 mm diagnostic variants from the geodesic candidate; its 12 mm output matches the prior v2 vertex, Basis and Breathe coordinates exactly.
+
+Topology inspection shows face 14339 and the outward face 6721 are only two mesh edges apart through vertices 6823→6757→6759. Flipping seven residual backfaces leaves the same angular grey seam in the 35° closeup. The next repair should replace this short folded band with a single connected outward surface and transfer the original UV and skin gradient across its boundary; do not preserve the inner fold merely by changing its normal.
+
 ## Layer crossing diagnosis on the v10 hind paw (2026-12-06)
 
 The geodesic transfer improved the connected-edge stretch ratio but moved a hidden inner toe layer in front of the outer toe. At the 35° fixed side closeup, pixel (280, 485) changed from outward face 6846 (camera-facing normal dot +0.348) to inward face 14399 (−0.833). `script/audit-pet-layer-crossing.py` compared the same 1,224 pixel samples and found 100 newly exposed backfacing hits across 19 faces. The inner face vertices carry about 0.12 front-leg weight, while the outer toe face carries about 0.04, so transferring their influences independently changes their depth order. This explains why the toe hole survived an improved edge metric.

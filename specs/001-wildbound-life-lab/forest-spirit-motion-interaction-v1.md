@@ -1,5 +1,13 @@
 # 森灵动作、表情与触摸交互执行表
 
+## 2026-12-07 D06 半眼与 D07 后腿局部修复复核
+
+半眼贴图的可见像素射线检查显示：侧面虹膜处的脸板 UV 遮挡值在旧版和降低 12 mm 的新版中都为 0。进一步试了 `lid_height=0.135/0.142 m`，虽保持非眼区像素完全一致，正侧视仍出现硬横线、残留虹膜或接近全闭的浅色眼片。[两张对照图](../../art/forest01/candidates/expression-eye-v1/texture-blink-v10-front-half.png)和[侧视图](../../art/forest01/candidates/expression-eye-v1/texture-blink-v10-side-half.png)已亲自否决；不接入 App，停止单纯调遮挡高度。下一版需设计可见脸壳上的真实眼睑与虹膜遮挡轮廓。
+
+后腿灰缝的同机位首层面片检查把残余集中到背向面 14339 等。加深局部内收反而形成[更深暗沟](../../art/forest01/candidates/locomotion-v1/review-hind-sole-fix/hind-inner-recess-v3-bent.png)，**视觉否决**。已保存可重建的[局部探针](../../art/forest01/candidates/locomotion-v1/recess_hind_inner_probe.py)与 100→5 个脚趾背向命中的回归检查。正式母资产、动作包和 App 未替换；后续改连续表面与蒙皮，不继续累加局部位移。
+
+本轮复现测试 **3/3**、Python 全套 **336/336**、集成 **84/84**、iOS 模拟器结果包 `Test-Wildbound-2026.12.07_10-39-09-+0800.xcresult` **197/197**，制作 skill 校验通过。这些检查不改变视觉否决。当前连接的真机全部显示 unavailable，触感与设备性能关卡未测。
+
 ## 2026-12-06 D07 后脚掌内外层穿插诊断
 
 对测地距离权重稿做逐像素首层射线对照，确认原本藏在外层脚趾后的背向三角面翻到镜头前；固定 35° 弯腿侧面网格 1,224 采样中新增 100 个背向首层命中。局部内收试稿降至 5 个，且中性和整身视角变化小，但弯腿特写的小腿灰缝仍可见。**视觉不通过，未替换正式母资产或 App 包。** 新增可复用的[跨层面片审计脚本](../../script/audit-pet-layer-crossing.py)及[制作 skill 规则](../../.agents/skills/build-wildbound-pet/SKILL.md)。现有跑步、跳跃和伸展仍不具备生产验收条件；先修连续表面和蒙皮，再复核旧动作及手机画幅。

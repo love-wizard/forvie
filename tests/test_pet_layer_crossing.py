@@ -54,3 +54,24 @@ def test_geodesic_weight_probe_exposes_hidden_toe_layer(tmp_path):
     assert data["sample_count"] == 1224
     assert data["new_backface_pixels"] == 100
     assert data["candidate_faces"]["14399"] == 6
+
+    recess_script = root / "art/forest01/candidates/locomotion-v1/recess_hind_inner_probe.py"
+    recessed = tmp_path / "recessed.blend"
+    result = subprocess.run(
+        [blender, "-b", "--python-exit-code", "1", "--python", str(recess_script),
+         "--", str(candidate), str(recessed), "--shin-mm", "12"],
+        capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stdout + result.stderr
+    probe = json.loads(recessed.with_suffix(".json").read_text())
+    assert probe["toe"]["changed_vertices"] == 93
+    assert probe["shin"]["changed_vertices"] == 63
+    result = subprocess.run(
+        [blender, "-b", "--python-exit-code", "1", "--python", str(PATH), "--",
+         str(source), str(recessed), str(report),
+         "--mesh", "WB_FS_v1.0_continuous_mobile_probe",
+         "--bone", "front_l_upper", "--bone", "front_r_upper", "--bend", "35",
+         "--center=-.06,0,-.37", "--offset", "0,-2,.28", "--scale", ".42",
+         "--rect", "190,380,325,520", "--resolution", "600"],
+        capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert json.loads(report.read_text())["new_backface_pixels"] == 5
