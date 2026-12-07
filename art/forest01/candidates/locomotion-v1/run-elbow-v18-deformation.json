@@ -1,0 +1,1926 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/run-elbow-v18.blend",
+  "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+  "armature": "WB_FS_TRELLIS_deformation_probe",
+  "neutral_frame": 1,
+  "pose_frame": 9,
+  "vertex_count": 7323,
+  "component_count": 1,
+  "component_sizes": [
+    7323
+  ],
+  "measured_edges": 22292,
+  "stretch_over_1_5": 543,
+  "stretch_over_2": 120,
+  "max_stretch_ratio": 4.59764,
+  "worst_edges": [
+    {
+      "vertices": [
+        7308,
+        7305
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.33244,
+        0.02742,
+        -0.39131
+      ],
+      "neutral_length_m": 0.011457,
+      "posed_length_m": 0.052675,
+      "stretch_ratio": 4.59764,
+      "delta_m": 0.041218,
+      "weights": {
+        "7308": [
+          {
+            "bone": "tail_4",
+            "weight": 0.81818
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.04753
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.044
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.01668
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.00609
+          }
+        ],
+        "7305": [
+          {
+            "bone": "tail_4",
+            "weight": 0.66274
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.09767
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.09535
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.06215
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.0512
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7141,
+        7314
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.33716,
+        0.05581,
+        -0.41024
+      ],
+      "neutral_length_m": 0.01156,
+      "posed_length_m": 0.046402,
+      "stretch_ratio": 4.01394,
+      "delta_m": 0.034842,
+      "weights": {
+        "7141": [
+          {
+            "bone": "tail_4",
+            "weight": 0.5688
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.16791
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.16001
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.02294
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.01245
+          }
+        ],
+        "7314": [
+          {
+            "bone": "tail_4",
+            "weight": 0.7255
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.09693
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.09216
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.01043
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.00097
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7307,
+        7309
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.32324,
+        0.00368,
+        -0.36723
+      ],
+      "neutral_length_m": 0.024277,
+      "posed_length_m": 0.087535,
+      "stretch_ratio": 3.60566,
+      "delta_m": 0.063258,
+      "weights": {
+        "7307": [
+          {
+            "bone": "tail_4",
+            "weight": 0.85083
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.02767
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.01752
+          }
+        ],
+        "7309": [
+          {
+            "bone": "tail_4",
+            "weight": 0.60597
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.11584
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.08979
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.07134
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.071
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.00279
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7296,
+        7294
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.30288,
+        -0.01815,
+        -0.34501
+      ],
+      "neutral_length_m": 0.014059,
+      "posed_length_m": 0.050073,
+      "stretch_ratio": 3.56156,
+      "delta_m": 0.036014,
+      "weights": {
+        "7296": [
+          {
+            "bone": "tail_4",
+            "weight": 0.47032
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.18913
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.13133
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.06034
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.05863
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.0547
+          }
+        ],
+        "7294": [
+          {
+            "bone": "tail_4",
+            "weight": 0.59752
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.11551
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.11058
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.07303
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.02066
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.01528
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7196,
+        7195
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.24398,
+        -0.06515,
+        -0.26273
+      ],
+      "neutral_length_m": 0.009017,
+      "posed_length_m": 0.031163,
+      "stretch_ratio": 3.45606,
+      "delta_m": 0.022146,
+      "weights": {
+        "7196": [
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.45925
+          },
+          {
+            "bone": "hind_r_upper",
+            "weight": 0.16273
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.1288
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.10497
+          },
+          {
+            "bone": "pelvis",
+            "weight": 0.02089
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.00347
+          }
+        ],
+        "7195": [
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.33958
+          },
+          {
+            "bone": "hind_r_upper",
+            "weight": 0.16697
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.16402
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.13247
+          },
+          {
+            "bone": "pelvis",
+            "weight": 0.05076
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.03194
+          },
+          {
+            "bone": "tail_4",
+            "weight": 0.01305
+          },
+          {
+            "bone": "tail_1",
+            "weight": 0.00421
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7316,
+        7321
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.30591,
+        0.03745,
+        -0.40636
+      ],
+      "neutral_length_m": 0.006504,
+      "posed_length_m": 0.021742,
+      "stretch_ratio": 3.34316,
+      "delta_m": 0.015239,
+      "weights": {
+        "7316": [
+          {
+            "bone": "tail_4",
+            "weight": 0.53531
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.13737
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.13533
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.08482
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.07143
+          }
+        ],
+        "7321": [
+          {
+            "bone": "tail_4",
+            "weight": 0.46571
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.16684
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.16482
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.08957
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.07684
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        2653,
+        2651
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.24165,
+        0.10719,
+        -0.1094
+      ],
+      "neutral_length_m": 0.00557,
+      "posed_length_m": 0.017924,
+      "stretch_ratio": 3.21789,
+      "delta_m": 0.012354,
+      "weights": {
+        "2653": [
+          {
+            "bone": "chest",
+            "weight": 0.45371
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.40035
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.02278
+          },
+          {
+            "bone": "neck",
+            "weight": 0.01787
+          }
+        ],
+        "2651": [
+          {
+            "bone": "front_l_upper",
+            "weight": 0.64015
+          },
+          {
+            "bone": "chest",
+            "weight": 0.18116
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.04384
+          },
+          {
+            "bone": "neck",
+            "weight": 0.02615
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.00331
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        6116,
+        6117
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.28724,
+        0.1869,
+        -0.20043
+      ],
+      "neutral_length_m": 0.010464,
+      "posed_length_m": 0.032253,
+      "stretch_ratio": 3.08233,
+      "delta_m": 0.021789,
+      "weights": {
+        "6116": [
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.45986
+          },
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.3549
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.08051
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.04197
+          }
+        ],
+        "6117": [
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.5895
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.24217
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.05997
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.04633
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7199,
+        7212
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.23917,
+        -0.06346,
+        -0.26408
+      ],
+      "neutral_length_m": 0.005718,
+      "posed_length_m": 0.017125,
+      "stretch_ratio": 2.99488,
+      "delta_m": 0.011407,
+      "weights": {
+        "7199": [
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.45331
+          },
+          {
+            "bone": "hind_r_upper",
+            "weight": 0.16297
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.1311
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.10446
+          },
+          {
+            "bone": "pelvis",
+            "weight": 0.02311
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.00606
+          }
+        ],
+        "7212": [
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.37896
+          },
+          {
+            "bone": "hind_r_upper",
+            "weight": 0.16389
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.14104
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.135
+          },
+          {
+            "bone": "pelvis",
+            "weight": 0.04498
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.01854
+          },
+          {
+            "bone": "tail_4",
+            "weight": 0.00453
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        2677,
+        2678
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.25859,
+        0.10391,
+        -0.11926
+      ],
+      "neutral_length_m": 0.007762,
+      "posed_length_m": 0.022907,
+      "stretch_ratio": 2.95125,
+      "delta_m": 0.015145,
+      "weights": {
+        "2677": [
+          {
+            "bone": "front_l_upper",
+            "weight": 0.57521
+          },
+          {
+            "bone": "chest",
+            "weight": 0.21095
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.05636
+          },
+          {
+            "bone": "neck",
+            "weight": 0.03561
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.01678
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.00487
+          }
+        ],
+        "2678": [
+          {
+            "bone": "chest",
+            "weight": 0.40185
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.37571
+          },
+          {
+            "bone": "neck",
+            "weight": 0.05244
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.04557
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.01709
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.01389
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7188,
+        7257
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.30041,
+        -0.0423,
+        -0.29062
+      ],
+      "neutral_length_m": 0.01811,
+      "posed_length_m": 0.053152,
+      "stretch_ratio": 2.93498,
+      "delta_m": 0.035042,
+      "weights": {
+        "7188": [
+          {
+            "bone": "tail_4",
+            "weight": 0.29405
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.23712
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.2158
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.09626
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.02602
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.01814
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.01013
+          }
+        ],
+        "7257": [
+          {
+            "bone": "tail_3",
+            "weight": 0.358
+          },
+          {
+            "bone": "tail_4",
+            "weight": 0.30988
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.14876
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.05283
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.0265
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7314,
+        7300
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.34507,
+        0.04565,
+        -0.38772
+      ],
+      "neutral_length_m": 0.014667,
+      "posed_length_m": 0.042886,
+      "stretch_ratio": 2.92393,
+      "delta_m": 0.028219,
+      "weights": {
+        "7314": [
+          {
+            "bone": "tail_4",
+            "weight": 0.7255
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.09693
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.09216
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.01043
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.00097
+          }
+        ],
+        "7300": [
+          {
+            "bone": "tail_4",
+            "weight": 0.86374
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.0334
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.02806
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        5883,
+        5884
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.20116,
+        -0.09718,
+        -0.20937
+      ],
+      "neutral_length_m": 0.014829,
+      "posed_length_m": 0.043356,
+      "stretch_ratio": 2.92378,
+      "delta_m": 0.028528,
+      "weights": {
+        "5883": [
+          {
+            "bone": "hind_r_upper",
+            "weight": 0.8235
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.10845
+          }
+        ],
+        "5884": [
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.7058
+          },
+          {
+            "bone": "hind_r_upper",
+            "weight": 0.18982
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.00558
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        3430,
+        3431
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.25361,
+        -0.07998,
+        -0.13495
+      ],
+      "neutral_length_m": 0.009357,
+      "posed_length_m": 0.026799,
+      "stretch_ratio": 2.86407,
+      "delta_m": 0.017442,
+      "weights": {
+        "3430": [
+          {
+            "bone": "front_r_upper",
+            "weight": 0.52112
+          },
+          {
+            "bone": "chest",
+            "weight": 0.20699
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.08457
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.03218
+          },
+          {
+            "bone": "neck",
+            "weight": 0.01852
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.01236
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.00503
+          }
+        ],
+        "3431": [
+          {
+            "bone": "chest",
+            "weight": 0.42854
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.3526
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.04826
+          },
+          {
+            "bone": "neck",
+            "weight": 0.02117
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.01563
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.01265
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7241,
+        7294
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.31883,
+        -0.02032,
+        -0.32914
+      ],
+      "neutral_length_m": 0.017053,
+      "posed_length_m": 0.048819,
+      "stretch_ratio": 2.86285,
+      "delta_m": 0.031766,
+      "weights": {
+        "7241": [
+          {
+            "bone": "tail_4",
+            "weight": 0.73577
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.08344
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.06402
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.0552
+          }
+        ],
+        "7294": [
+          {
+            "bone": "tail_4",
+            "weight": 0.59752
+          },
+          {
+            "bone": "hind_r_paw",
+            "weight": 0.11551
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.11058
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.07303
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.02066
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.01528
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        3429,
+        3426
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.24401,
+        -0.07769,
+        -0.13994
+      ],
+      "neutral_length_m": 0.011489,
+      "posed_length_m": 0.032832,
+      "stretch_ratio": 2.85769,
+      "delta_m": 0.021343,
+      "weights": {
+        "3429": [
+          {
+            "bone": "front_r_upper",
+            "weight": 0.37979
+          },
+          {
+            "bone": "chest",
+            "weight": 0.37029
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.08414
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.07101
+          },
+          {
+            "bone": "neck",
+            "weight": 0.01067
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.00304
+          }
+        ],
+        "3426": [
+          {
+            "bone": "front_r_upper",
+            "weight": 0.53163
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.15586
+          },
+          {
+            "bone": "chest",
+            "weight": 0.13083
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.08443
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.00693
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        2918,
+        2677
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.25696,
+        0.11034,
+        -0.12694
+      ],
+      "neutral_length_m": 0.006299,
+      "posed_length_m": 0.017952,
+      "stretch_ratio": 2.84993,
+      "delta_m": 0.011653,
+      "weights": {
+        "2918": [
+          {
+            "bone": "front_l_upper",
+            "weight": 0.72244
+          },
+          {
+            "bone": "chest",
+            "weight": 0.07737
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.05961
+          },
+          {
+            "bone": "neck",
+            "weight": 0.02051
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.01706
+          }
+        ],
+        "2677": [
+          {
+            "bone": "front_l_upper",
+            "weight": 0.57521
+          },
+          {
+            "bone": "chest",
+            "weight": 0.21095
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.05636
+          },
+          {
+            "bone": "neck",
+            "weight": 0.03561
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.01678
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.00487
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        6163,
+        6170
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.3103,
+        0.15703,
+        -0.21294
+      ],
+      "neutral_length_m": 0.005778,
+      "posed_length_m": 0.016372,
+      "stretch_ratio": 2.83338,
+      "delta_m": 0.010594,
+      "weights": {
+        "6163": [
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.41596
+          },
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.28553
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.14185
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.07726
+          },
+          {
+            "bone": "tail_4",
+            "weight": 0.00916
+          }
+        ],
+        "6170": [
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.36093
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.32702
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.139
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.09368
+          },
+          {
+            "bone": "tail_1",
+            "weight": 0.00362
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        2678,
+        2661
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.25879,
+        0.0969,
+        -0.1098
+      ],
+      "neutral_length_m": 0.008558,
+      "posed_length_m": 0.023919,
+      "stretch_ratio": 2.79477,
+      "delta_m": 0.01536,
+      "weights": {
+        "2678": [
+          {
+            "bone": "chest",
+            "weight": 0.40185
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.37571
+          },
+          {
+            "bone": "neck",
+            "weight": 0.05244
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.04557
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.01709
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.01389
+          }
+        ],
+        "2661": [
+          {
+            "bone": "chest",
+            "weight": 0.63237
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.15357
+          },
+          {
+            "bone": "neck",
+            "weight": 0.06385
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.03213
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.02284
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.0059
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7171,
+        7132
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.34824,
+        0.07391,
+        -0.43154
+      ],
+      "neutral_length_m": 0.014462,
+      "posed_length_m": 0.040181,
+      "stretch_ratio": 2.77837,
+      "delta_m": 0.025719,
+      "weights": {
+        "7171": [
+          {
+            "bone": "tail_4",
+            "weight": 0.51047
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.20842
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.19693
+          }
+        ],
+        "7132": [
+          {
+            "bone": "tail_4",
+            "weight": 0.62932
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.1494
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.14063
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        2668,
+        2679
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.26511,
+        0.09331,
+        -0.10045
+      ],
+      "neutral_length_m": 0.011207,
+      "posed_length_m": 0.031072,
+      "stretch_ratio": 2.77247,
+      "delta_m": 0.019865,
+      "weights": {
+        "2668": [
+          {
+            "bone": "chest",
+            "weight": 0.68786
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.08673
+          },
+          {
+            "bone": "neck",
+            "weight": 0.07724
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.04914
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.01542
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.00298
+          }
+        ],
+        "2679": [
+          {
+            "bone": "chest",
+            "weight": 0.3879
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.37884
+          },
+          {
+            "bone": "neck",
+            "weight": 0.05943
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.04655
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.02402
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.0099
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        3428,
+        3430
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.24698,
+        -0.07662,
+        -0.14411
+      ],
+      "neutral_length_m": 0.010578,
+      "posed_length_m": 0.028523,
+      "stretch_ratio": 2.69642,
+      "delta_m": 0.017945,
+      "weights": {
+        "3428": [
+          {
+            "bone": "front_r_upper",
+            "weight": 0.66683
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.09718
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.05086
+          },
+          {
+            "bone": "chest",
+            "weight": 0.04405
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.00733
+          },
+          {
+            "bone": "neck",
+            "weight": 0.00458
+          }
+        ],
+        "3430": [
+          {
+            "bone": "front_r_upper",
+            "weight": 0.52112
+          },
+          {
+            "bone": "chest",
+            "weight": 0.20699
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.08457
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.03218
+          },
+          {
+            "bone": "neck",
+            "weight": 0.01852
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.01236
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.00503
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        3167,
+        3380
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.25473,
+        -0.06655,
+        -0.13658
+      ],
+      "neutral_length_m": 0.025599,
+      "posed_length_m": 0.068856,
+      "stretch_ratio": 2.68978,
+      "delta_m": 0.043257,
+      "weights": {
+        "3167": [
+          {
+            "bone": "chest",
+            "weight": 0.62345
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.18031
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.04875
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.04263
+          },
+          {
+            "bone": "neck",
+            "weight": 0.03005
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.00394
+          }
+        ],
+        "3380": [
+          {
+            "bone": "front_r_upper",
+            "weight": 0.50312
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.21578
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.13053
+          },
+          {
+            "bone": "chest",
+            "weight": 0.0352
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.03041
+          },
+          {
+            "bone": "neck",
+            "weight": 0.00753
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7062,
+        7059
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.33246,
+        0.15359,
+        -0.27233
+      ],
+      "neutral_length_m": 0.019031,
+      "posed_length_m": 0.051017,
+      "stretch_ratio": 2.68069,
+      "delta_m": 0.031986,
+      "weights": {
+        "7062": [
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.55637
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.16146
+          },
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.11982
+          },
+          {
+            "bone": "tail_4",
+            "weight": 0.05545
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.04392
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.03315
+          }
+        ],
+        "7059": [
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.41037
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.22235
+          },
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.17543
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.07672
+          },
+          {
+            "bone": "tail_4",
+            "weight": 0.05754
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.01121
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7039,
+        6141
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.24473,
+        0.18673,
+        -0.21983
+      ],
+      "neutral_length_m": 0.007856,
+      "posed_length_m": 0.020858,
+      "stretch_ratio": 2.65511,
+      "delta_m": 0.013002,
+      "weights": {
+        "7039": [
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.5434
+          },
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.36584
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.02253
+          }
+        ],
+        "6141": [
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.53524
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.37275
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.01884
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        980,
+        982
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.07756,
+        -0.00845,
+        0.00583
+      ],
+      "neutral_length_m": 0.02063,
+      "posed_length_m": 0.054636,
+      "stretch_ratio": 2.64843,
+      "delta_m": 0.034007,
+      "weights": {
+        "980": [
+          {
+            "bone": "spine",
+            "weight": 0.96032
+          },
+          {
+            "bone": "chest",
+            "weight": 0.02051
+          }
+        ],
+        "982": [
+          {
+            "bone": "chest",
+            "weight": 0.67849
+          },
+          {
+            "bone": "spine",
+            "weight": 0.29076
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        7059,
+        6161
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.3408,
+        0.14457,
+        -0.24433
+      ],
+      "neutral_length_m": 0.008437,
+      "posed_length_m": 0.022259,
+      "stretch_ratio": 2.63843,
+      "delta_m": 0.013823,
+      "weights": {
+        "7059": [
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.41037
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.22235
+          },
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.17543
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.07672
+          },
+          {
+            "bone": "tail_4",
+            "weight": 0.05754
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.01121
+          }
+        ],
+        "6161": [
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.33911
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.25013
+          },
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.19852
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.09906
+          },
+          {
+            "bone": "tail_4",
+            "weight": 0.05565
+          },
+          {
+            "bone": "hind_l_paw",
+            "weight": 0.00062
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        6522,
+        6523
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.2436,
+        -0.08086,
+        -0.22687
+      ],
+      "neutral_length_m": 0.010832,
+      "posed_length_m": 0.028181,
+      "stretch_ratio": 2.60155,
+      "delta_m": 0.017349,
+      "weights": {
+        "6522": [
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.4181
+          },
+          {
+            "bone": "hind_r_upper",
+            "weight": 0.26198
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.09288
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.07184
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.03469
+          },
+          {
+            "bone": "pelvis",
+            "weight": 0.02262
+          },
+          {
+            "bone": "tail_1",
+            "weight": 0.00179
+          }
+        ],
+        "6523": [
+          {
+            "bone": "hind_r_upper",
+            "weight": 0.35656
+          },
+          {
+            "bone": "hind_r_lower",
+            "weight": 0.29275
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.10291
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.06222
+          },
+          {
+            "bone": "pelvis",
+            "weight": 0.04671
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.04118
+          },
+          {
+            "bone": "tail_1",
+            "weight": 0.03221
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        3435,
+        3179
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        0.25906,
+        -0.08281,
+        -0.13364
+      ],
+      "neutral_length_m": 0.020576,
+      "posed_length_m": 0.053312,
+      "stretch_ratio": 2.59099,
+      "delta_m": 0.032736,
+      "weights": {
+        "3435": [
+          {
+            "bone": "front_r_upper",
+            "weight": 0.57715
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.11199
+          },
+          {
+            "bone": "chest",
+            "weight": 0.10138
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.04155
+          },
+          {
+            "bone": "neck",
+            "weight": 0.02734
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.02036
+          },
+          {
+            "bone": "front_l_lower",
+            "weight": 0.01131
+          }
+        ],
+        "3179": [
+          {
+            "bone": "chest",
+            "weight": 0.52597
+          },
+          {
+            "bone": "front_r_upper",
+            "weight": 0.26569
+          },
+          {
+            "bone": "front_l_upper",
+            "weight": 0.03514
+          },
+          {
+            "bone": "neck",
+            "weight": 0.0296
+          },
+          {
+            "bone": "jaw",
+            "weight": 0.02418
+          },
+          {
+            "bone": "front_r_lower",
+            "weight": 0.00548
+          }
+        ]
+      }
+    },
+    {
+      "vertices": [
+        6116,
+        6119
+      ],
+      "component": 0,
+      "rest_midpoint": [
+        -0.29047,
+        0.18169,
+        -0.19851
+      ],
+      "neutral_length_m": 0.014602,
+      "posed_length_m": 0.037599,
+      "stretch_ratio": 2.57482,
+      "delta_m": 0.022996,
+      "weights": {
+        "6116": [
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.45986
+          },
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.3549
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.08051
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.04197
+          }
+        ],
+        "6119": [
+          {
+            "bone": "hind_l_upper",
+            "weight": 0.57907
+          },
+          {
+            "bone": "hind_l_lower",
+            "weight": 0.2214
+          },
+          {
+            "bone": "tail_3",
+            "weight": 0.07192
+          },
+          {
+            "bone": "tail_2",
+            "weight": 0.06058
+          },
+          {
+            "bone": "tail_1",
+            "weight": 0.00236
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/run-elbow-v18.blend",
+  "audit": "art/forest01/candidates/locomotion-v1/run-elbow-v18-deformation.json",
+  "bones": 31,
+  "triangles": 14958,
+  "changed_regions": {
+    "l": {
+      "seeds": 8,
+      "region_vertices": 327,
+      "max_ring": 10
+    },
+    "r": {
+      "seeds": 9,
+      "region_vertices": 399,
+      "max_ring": 10
+    }
+  },
+  "status": "visual_review_required"
+}

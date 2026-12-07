@@ -82,3 +82,52 @@ def test_reversing_front_elbow_aim_changes_joint_without_fixing_run(tmp_path):
         )
     assert max(error for item in report["apex"]
                for error in item["ankle_errors_m"].values()) < .002
+
+
+def test_shoulder_field_and_fold_reduce_gather_damage(tmp_path):
+    blender = shutil.which("blender")
+    if blender is None:
+        pytest.skip("Blender CLI is unavailable")
+
+    shoulder = tmp_path / "shoulder.blend"
+    folded = tmp_path / "folded.blend"
+    source = Path("art/forest01/candidates/locomotion-v1/run-elbow-v18.blend")
+    audit = CASE / "run-elbow-v18-deformation.json"
+    for script, arguments in (
+        ("repair_shoulder_weight_field_probe.py", [source, audit, shoulder]),
+        ("build_run_fold_pose_probe.py", [shoulder, folded, "--front-outward"]),
+    ):
+        result = subprocess.run(
+            [blender, "-b", "--python-exit-code", "1", "--python",
+             str(CASE / script), "--", *map(str, arguments)],
+            cwd=ROOT, capture_output=True, text=True, timeout=60,
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+
+    shoulder_report = json.loads(shoulder.with_suffix(".json").read_text())
+    fold_report = json.loads(folded.with_suffix(".json").read_text())
+    assert shoulder_report["bones"] == 31
+    assert shoulder_report["triangles"] == 14_958
+    assert all(region["region_vertices"] > 300
+               for region in shoulder_report["changed_regions"].values())
+    assert fold_report["front_outward_m"] == .07
+    assert fold_report["poses"][0]["legs"] == fold_report["poses"][-1]["legs"]
+    apex = fold_report["poses"][1]["legs"]
+    assert apex["front_l"]["ankle_xyz"][1] - apex["front_r"]["ankle_xyz"][1] > .25
+    assert max(leg["ankle_error_m"] for pose in fold_report["poses"]
+               for leg in pose["legs"].values()) < .002
+    assert fold_report["max_ankle_error_m"] < .002
+    assert fold_report["lowest_mesh_z_m"] >= -.505
+
+    output_audit = tmp_path / "fold-audit.json"
+    result = subprocess.run(
+        [blender, "-b", "--python-exit-code", "1", "--python",
+         str(ROOT / "script/audit-pet-deformation.py"), "--",
+         str(folded), str(output_audit), "1", "9"],
+        cwd=ROOT, capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    before = json.loads(audit.read_text())
+    after = json.loads(output_audit.read_text())
+    assert after["stretch_over_2"] < before["stretch_over_2"] / 2
+    assert after["max_stretch_ratio"] < before["max_stretch_ratio"]

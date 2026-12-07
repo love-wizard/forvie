@@ -8,7 +8,10 @@ import bpy
 from mathutils import Vector
 
 
-source, output = map(Path, sys.argv[sys.argv.index("--") + 1:])
+arguments = sys.argv[sys.argv.index("--") + 1:]
+source, output = map(Path, arguments[:2])
+shoulder_closeup = "--shoulder-closeup" in arguments[2:]
+all_frames = "--all-frames" in arguments[2:]
 root = Path(__file__).resolve().parents[4]
 profile = json.loads((root / "art/forest01/motion-profile-v1.json").read_text())
 camera_config = profile["review_camera"]
@@ -34,8 +37,8 @@ camera = bpy.data.objects.new("Run pose review camera", camera_data)
 scene.collection.objects.link(camera)
 scene.camera = camera
 camera_data.type = "ORTHO"
-camera_data.ortho_scale = camera_config["ortho_scale"]
-center = Vector(camera_config["center"])
+camera_data.ortho_scale = 0.34 if shoulder_closeup else camera_config["ortho_scale"]
+center = Vector((0.23, 0, -0.12) if shoulder_closeup else camera_config["center"])
 output.mkdir(parents=True, exist_ok=True)
 for view in ("side", "threequarter"):
     offset = (Vector(camera_config["front_offset"]) +
@@ -43,7 +46,8 @@ for view in ("side", "threequarter"):
              else Vector(camera_config["side_offset"])
     camera.location = center + offset
     camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
-    for frame in (1, 9, 21):
+    frames = range(scene.frame_start, scene.frame_end + 1) if all_frames else (1, 9, 21)
+    for frame in frames:
         scene.frame_set(frame)
         scene.render.filepath = str((output / f"{view}-{frame:03d}.png").resolve())
         bpy.ops.render.render(write_still=True)

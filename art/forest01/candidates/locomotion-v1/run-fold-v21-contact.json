@@ -1,0 +1,43 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/run-fold-v21.blend",
+  "profile": "art/forest01/candidates/locomotion-v1/run-gait-profile-v16.json",
+  "action": "WB_FS_v1.0_RunBound_v16_flight_paws_candidate",
+  "fps": 30,
+  "frames": 25,
+  "contact_height_m": 0.005,
+  "solved_root_speed_mps": 0.416666,
+  "root_advance_per_cycle_m": 0.333333,
+  "stationary": {
+    "rms_stance_speed_mps": 0.416666,
+    "max_stance_speed_mps": 0.41667,
+    "stance_travel_m": {
+      "front_l": 0.083333,
+      "front_r": 0.083333,
+      "hind_l": 0.083333,
+      "hind_r": 0.083333
+    },
+    "stance_intervals": {
+      "front_l": 6,
+      "front_r": 6,
+      "hind_l": 6,
+      "hind_r": 6
+    }
+  },
+  "with_travel": {
+    "rms_stance_speed_mps": 1e-06,
+    "max_stance_speed_mps": 4e-06,
+    "stance_travel_m": {
+      "front_l": 0.0,
+      "front_r": 0.0,
+      "hind_l": 0.0,
+      "hind_r": 0.0
+    },
+    "stance_intervals": {
+      "front_l": 6,
+      "front_r": 6,
+      "hind_l": 6,
+      "hind_r": 6
+    }
+  },
+  "status": "contact_audit_visual_review_required"
+}
