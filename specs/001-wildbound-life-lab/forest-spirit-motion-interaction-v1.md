@@ -1,5 +1,11 @@
 # 森灵动作、表情与触摸交互执行表
 
+## 2026-12-07 D07 跑步收身姿态与后腿折面重建试验
+
+后腿同一 UV 岛的 14 个折面换成 8 个三角面后，两个形态键和原有非流形边数保持，静止脚掌与母资产视觉一致；弯腿特写中的灰缝仍在，背向首层采样只从 35 降到 34。边界本身需要重做，**不替换正式资产**。
+
+跑步 v9 延长两段腾空仍像悬浮快走。进一步的 v16 把肩髋跨度从 38.0 cm 压到 27.2 cm、收身腾空时后爪超过前爪 1.34 cm，并加入脚掌俯仰和左右分离；25 帧、31 骨、IK 与循环数值通过。本人核对[正侧](../../art/forest01/candidates/locomotion-v1/review-run-bound-v16/frame-side-009.png)和[三分之四](../../art/forest01/candidates/locomotion-v1/review-run-bound-v16/frame-threequarter-009.png)峰值，四腿仍像竖杆聚在胸腹下，**视觉否决**，不导出 App。可编辑[配方和脚本](../../art/forest01/candidates/locomotion-v1/README.md)已保存；下一步建立肘膝方向与躯干屈伸专用控制，并修胸髋蒙皮后重新做关键姿态。
+
 ## 2026-12-07 D06 半眼与 D07 后腿局部修复复核
 
 半眼贴图的可见像素射线检查显示：侧面虹膜处的脸板 UV 遮挡值在旧版和降低 12 mm 的新版中都为 0。进一步试了 `lid_height=0.135/0.142 m`，虽保持非眼区像素完全一致，正侧视仍出现硬横线、残留虹膜或接近全闭的浅色眼片。[两张对照图](../../art/forest01/candidates/expression-eye-v1/texture-blink-v10-front-half.png)和[侧视图](../../art/forest01/candidates/expression-eye-v1/texture-blink-v10-side-half.png)已亲自否决；不接入 App，停止单纯调遮挡高度。下一版需设计可见脸壳上的真实眼睑与虹膜遮挡轮廓。

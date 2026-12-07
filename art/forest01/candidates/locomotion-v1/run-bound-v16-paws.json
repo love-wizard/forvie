@@ -1,0 +1,93 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/forest-spirit-v13-flex-four-rig.blend",
+  "profile": "art/forest01/candidates/locomotion-v1/run-gait-profile-v16.json",
+  "action": "WB_FS_v1.0_RunBound_v16_flight_paws_candidate",
+  "bones": 31,
+  "frames": [
+    1,
+    25
+  ],
+  "root_advance_m": 0.0,
+  "loop_seam_m": 0.0,
+  "mesh_loop_seam_m": 0.0,
+  "max_ankle_error_m": 1e-06,
+  "worst_ankle": [
+    14,
+    "front_r"
+  ],
+  "max_lift_m": {
+    "front_l": 0.125099,
+    "front_r": 0.125099,
+    "hind_l": 0.125099,
+    "hind_r": 0.125099
+  },
+  "airborne_frames": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "flight_apex_paw_offsets": [
+    {
+      "frame": 9,
+      "paw_x_from_rest_m": {
+        "front_l": -0.21595,
+        "front_r": -0.21595,
+        "hind_l": 0.21742,
+        "hind_r": 0.21742
+      },
+      "hind_minus_front_paw_x_m": 0.01337,
+      "shoulder_hip_span_x_m": 0.27191
+    },
+    {
+      "frame": 21,
+      "paw_x_from_rest_m": {
+        "front_l": 0.138041,
+        "front_r": 0.138041,
+        "hind_l": -0.126648,
+        "hind_r": -0.126648
+      },
+      "hind_minus_front_paw_x_m": -0.684689,
+      "shoulder_hip_span_x_m": 0.419302
+    }
+  ],
+  "run_dynamics": {
+    "compression_m": 0.022,
+    "flight_rise_m": 0.035,
+    "flight_tuck_m": 0.09,
+    "flight_stride_reduction": 0.5,
+    "flight_pitch_degrees": 9,
+    "flight_windows": [
+      [
+        0.22,
+        0.43
+      ],
+      [
+        0.72,
+        0.93
+      ]
+    ],
+    "preload_windows": [
+      [
+        0.09,
+        0.22
+      ],
+      [
+        0.59,
+        0.72
+      ]
+    ],
+    "flight_fore_retract_m": 0.19,
+    "flight_hind_protract_m": 0.19,
+    "flight_fore_extend_m": 0.11,
+    "flight_hind_extend_m": 0.1
+  },
+  "lowest_mesh_z_m": -0.502884,
+  "status": "visual_rejected_gather_probe"
+}

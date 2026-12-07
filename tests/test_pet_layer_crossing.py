@@ -75,3 +75,17 @@ def test_geodesic_weight_probe_exposes_hidden_toe_layer(tmp_path):
         capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stdout + result.stderr
     assert json.loads(report.read_text())["new_backface_pixels"] == 5
+
+    rebuild_script = root / "art/forest01/candidates/locomotion-v1/rebuild_hind_uv_island_probe.py"
+    rebuilt = tmp_path / "rebuilt.blend"
+    result = subprocess.run(
+        [blender, "-b", "--python-exit-code", "1", "--python", str(rebuild_script),
+         "--", str(recessed), str(rebuilt)], capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stdout + result.stderr
+    rebuilt_report = json.loads(rebuilt.with_suffix(".json").read_text())
+    assert rebuilt_report["removed_faces"] == 14
+    assert rebuilt_report["new_faces"] == 8
+    assert rebuilt_report["body_triangles"] == 14716
+    assert rebuilt_report["shape_keys"] == 2
+    assert rebuilt_report["nonmanifold_edges_before"] == rebuilt_report["nonmanifold_edges_after"] == 60
+    assert rebuilt_report["status"] == "visual_rejected_fold_replacement"
