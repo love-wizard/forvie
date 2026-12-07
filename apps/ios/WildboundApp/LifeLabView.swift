@@ -9,7 +9,9 @@ struct LifeLabView: View {
     @State private var cloudCleanupPending = false
     #if DEBUG
     @State private var showDuskstarPreview = false
-    @State private var showForestSpiritV13Preview = false
+    @State private var showForestSpiritV13Preview = ProcessInfo.processInfo.arguments.contains(
+        "-forestSpiritV13RunAutoStart"
+    )
     #endif
     @State private var storageError = false
     @State private var companionDeleted = false

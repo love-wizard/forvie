@@ -498,6 +498,18 @@ final class LifeLabUITests: XCTestCase {
         add(frame)
     }
 
+    func testForestSpiritV13RunAutoStartOpensDebugPreview() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritV13RunPreview", "-forestSpiritV13RunAutoStart"]
+        app.launch()
+        let status = app.staticTexts["forestSpiritV13PreviewStatus"]
+        XCTAssertTrue(status.waitForExistence(timeout: 30))
+        expectation(for: NSPredicate(format: "value == %@", "Previewing Run"),
+                    evaluatedWith: status)
+        waitForExpectations(timeout: 30)
+        XCTAssertTrue(app.buttons["forestSpiritV13Run"].isEnabled)
+    }
+
     func testForestSpiritV13JumpPreviewLoadsMatchedRigAndMovesRoot() {
         let app = XCUIApplication()
         app.launch()

@@ -3,9 +3,10 @@
 Usage: python script/repackage-pet-action-usdz.py CANDIDATE.usdc TEMPLATE.usdz OUTPUT.usdz
 
 The source export may be structurally invalid for ARKit when Blender omits the
-SkelRoot around an armature-only export. This copies only its SkelAnimation
-into a template that already passes usdchecker. The caller must run usdchecker
-and the bind/parity audits on the result.
+SkelRoot around an armature-only export. This copies its SkelAnimation,
+skeleton rest pose and stage timing into a template that already passes
+usdchecker. The caller must run usdchecker and the bind/parity audits on the
+result.
 """
 
 import re
@@ -57,6 +58,40 @@ def replace_animation_binding(template_text: str, template_name: str,
     return updated
 
 
+def copy_stage_timing(candidate_text: str, template_text: str) -> str:
+    """Use the candidate's clip range and sampling rate, not the shell's."""
+    header = re.compile(r'(?ms)^#usda 1\.0\s*\((.*?)^\)')
+    candidate = header.search(candidate_text)
+    template = header.search(template_text)
+    if candidate is None or template is None:
+        raise ValueError("USD stage metadata header missing")
+    candidate_header = candidate.group(1)
+    template_header = template.group(1)
+    for field in ("startTimeCode", "endTimeCode", "framesPerSecond", "timeCodesPerSecond"):
+        pattern = re.compile(rf'(?m)^(\s*{field}\s*=\s*)([^\n]+)$')
+        value = pattern.search(candidate_header)
+        shell = pattern.search(template_header)
+        if value is None or shell is None:
+            raise ValueError(f"USD stage metadata {field} missing")
+        template_header = pattern.sub(
+            lambda match, source=value.group(2): match.group(1) + source,
+            template_header, count=1,
+        )
+    return template_text[:template.start(1)] + template_header + template_text[template.end(1):]
+
+
+def copy_skeleton_rest(candidate_text: str, template_text: str) -> str:
+    """Keep the animation source's rest pose on the template skeleton."""
+    pattern = re.compile(r'(?m)^[ \t]*uniform matrix4d\[\] restTransforms = .+$')
+    source = list(pattern.finditer(candidate_text))
+    shell = list(pattern.finditer(template_text))
+    if len(source) != 1 or len(shell) != 1:
+        raise ValueError("Expected one source and one template skeleton restTransforms")
+    indentation = re.match(r'[ \t]*', shell[0].group()).group()
+    line = indentation + source[0].group().lstrip()
+    return template_text[:shell[0].start()] + line + template_text[shell[0].end():]
+
+
 def repackage(candidate: Path, template: Path, output: Path) -> None:
     if output.exists():
         raise FileExistsError(output)
@@ -72,6 +107,8 @@ def repackage(candidate: Path, template: Path, output: Path) -> None:
         source_name = re.search(r'def SkelAnimation "([^"]+)"', source_block).group(1)
         patched = work / "action.usda"
         assembled = template_text[:start] + source_block + template_text[end:]
+        assembled = copy_stage_timing(candidate_text, assembled)
+        assembled = copy_skeleton_rest(candidate_text, assembled)
         patched.write_text(replace_animation_binding(assembled, template_name,
                                                      source_name))
         payload = work / "action.usdc"

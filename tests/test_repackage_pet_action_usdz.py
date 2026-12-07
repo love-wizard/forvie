@@ -48,3 +48,49 @@ def test_rebinds_template_skeleton_to_candidate_animation_name():
     assert "CuriousLook" not in updated
     with pytest.raises(ValueError, match="Expected one"):
         _MODULE.replace_animation_binding(template, "Missing", "BackPatV3")
+
+
+def test_repackaging_uses_candidate_frame_range_and_rate():
+    source = '''#usda 1.0
+(
+    startTimeCode = 1
+    endTimeCode = 25
+    framesPerSecond = 30
+    timeCodesPerSecond = 30
+)
+def SkelRoot "source" {}
+'''
+    shell = '''#usda 1.0
+(
+    startTimeCode = 1
+    endTimeCode = 61
+    framesPerSecond = 24
+    timeCodesPerSecond = 24
+)
+def SkelRoot "shell" {}
+'''
+    result = _MODULE.copy_stage_timing(source, shell)
+    assert "endTimeCode = 25" in result
+    assert "framesPerSecond = 30" in result
+    assert "timeCodesPerSecond = 30" in result
+    assert 'def SkelRoot "shell"' in result
+    assert "endTimeCode = 61" not in result
+
+
+def test_repackaging_rejects_missing_timing_metadata():
+    stage = '#usda 1.0\n(\n    startTimeCode = 1\n)\n'
+    with pytest.raises(ValueError, match="endTimeCode missing"):
+        _MODULE.copy_stage_timing(stage, stage)
+
+
+def test_repackaging_uses_candidate_skeleton_rest_pose():
+    source = 'def Skeleton "rig" {\n    uniform matrix4d[] restTransforms = [( (1, 0) )]\n}'
+    shell = 'def Skeleton "rig" {\n        uniform matrix4d[] restTransforms = [( (0, 1) )]\n}'
+    result = _MODULE.copy_skeleton_rest(source, shell)
+    assert '        uniform matrix4d[] restTransforms = [( (1, 0) )]' in result
+    assert '( (0, 1) )' not in result
+
+
+def test_repackaging_rejects_missing_skeleton_rest_pose():
+    with pytest.raises(ValueError, match="one source and one template"):
+        _MODULE.copy_skeleton_rest('def Skeleton "rig" {}', 'def Skeleton "rig" {}')

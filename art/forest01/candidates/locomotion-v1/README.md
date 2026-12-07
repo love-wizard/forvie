@@ -209,8 +209,34 @@ The reusable v2 semantic motion recipe adds mirrored `LookBackLeft` and `LookBac
 ## 2026-12-01 continuous phone playback probe
 
 The Debug preview can generate a native RealityKit `SampledAnimation<JointTransforms>` from all 36 exported USD poses and play it on the mesh-bearing `ModelEntity`. The targeted UI test passed 1/1, and its 26.5-second screen recording `bind-migration-v1/simulator-sampled-review/sampled-jump-phone.mp4` briefly shows the airborne pose. A separate autonomous launch recording showed the pet standing during most of the attempted clip. Writing the same poses on `SceneEvents.Update` also left the pet standing in the steady-state recording. **Visual reject:** neither route shows a repeatable anticipation → airborne → landing sequence on the iPhone simulator. The scene-driven trial was removed; the Debug sampled button remains as a reproducible diagnostic. This evidence does not prove a RealityKit defect or identify the exact cause. Keep v9 out of Release and gameplay until a full continuous phone recording passes. The iOS full suite with the sampled test included passed 158/158 in `Test-Wildbound-2026.12.01_08-31-12-+0800.xcresult`; an earlier concurrent run failed one tail-wag timing assertion at 157/158, and that case passed on standalone rerun. Passing tests do not change the visual decision.
+
 ## v21 matched-rig phone run probe (2026-12-07)
 
-`run-fold-v21.blend` was baked to `run-fold-v21-baked.blend` (25 frames, 31 joints, zero constraints and measured mesh bake error below 0.001 mm). The independent action was repackaged as `run-fold-v21-v13.usdz`. A main USDZ was exported from the same weighted v21 mesh at `run-fold-v21-phone-v13/ForestSpiritRunMain.usdz`. Tracked Debug copies are [Run main](../../../../apps/ios/WildboundApp/Assets/ForestSpiritRunMainPreview.usdz) and [Run action](../../../../apps/ios/WildboundApp/Assets/ForestSpiritRunBoundPreview.usdz). Both pass `usdchecker --arkit`; [the bind audit](run-fold-v21-phone-v13/run-bind.json) reports matching joint order and zero changed bind matrices. The differing rest transforms encode the action pose. The Debug-only iOS preview selects this pair with `-forestSpiritV13RunPreview` and offers a looping Run button.
+`run-fold-v21.blend` was baked to `run-fold-v21-baked.blend` (25 frames, 31 joints, zero constraints and measured mesh bake error below 0.001 mm). The independent action was repackaged as `run-fold-v21-v13.usdz`. A main USDZ was exported from the same weighted v21 mesh at `run-fold-v21-phone-v13/ForestSpiritRunMain.usdz`. Tracked Debug copies are [Run main](../../../../apps/ios/WildboundApp/Assets/ForestSpiritRunMainPreview.usdz) and [Run action](../../../../apps/ios/WildboundApp/Assets/ForestSpiritRunBoundPreview.usdz). Both pass `usdchecker --arkit`; [the current bind audit](run-fold-v21-phone-v13/run-bind.json) reports matching joint order, zero changed bind matrices and six action-pose rest differences. The Debug-only iOS preview selects this pair with `-forestSpiritV13RunPreview` and offers a looping Run button.
 
 The targeted `testForestSpiritV13RunPreviewLoadsMatchedRig` passes resource loading and playback-status assertions. The normal-speed [20–26 s simulator recording](simulator-review-v21/run-phone-playback.mp4) and [contact sheet](simulator-review-v21/run-frames-20-26.png) show the pet holding essentially its standing silhouette after the Run button is pressed. **Visual reject.** This is a playback/skin presentation failure, not evidence that the authored motion passed. Keep the probe out of gameplay and Release. Investigate animation ownership and RealityKit skin updates with the matched pair before changing the gait profile again; an offline keyframe or XCTest status cannot clear this gate.
+
+## v21 action-shell repair and standalone replay (2026-12-08)
+
+The first repackaged action accidentally kept the TailWag template's 61-frame, 24 fps stage metadata and its skeleton rest pose. The source run action is 25 frames at 30 fps. `script/repackage-pet-action-usdz.py` now copies the candidate's timing and rest transforms into the ARKit-valid shell. The repaired Debug package passes `usdchecker --arkit`; main/action bind matrices still match, and rest differences fall from 16 joints (maximum element delta 0.707) to 6 (maximum 0.083). Unit tests cover the two fields so future actions do not silently inherit stale template values.
+
+The corrected action loads and reports `Previewing Run`, but the [independent eight-second simulator recording](simulator-review-v21-bindfix/run-steady-phone.mp4) and [32-frame contact sheet](simulator-review-v21-bindfix/run-steady-frames.png) show a held pose rather than a running cycle. With `-forestSpiritV13RunJointTrace`, [30 samples](simulator-review-v21-bindfix/run-joint-trace.log) of the front upper leg's `jointTransforms` change about every 0.1 seconds and repeat, while the skin stays still. A self-contained mesh/action USDZ, a one-shot playback, a stretched eight-second time axis and explicitly writing the current joint array back during playback did not produce a continuous steady-state phone animation. The Debug `-forestSpiritV13RunAutoStart` flag opens this preview without XCTest, so subsequent visual checks can run without test-runner timing effects. **The run remains visually rejected and out of Release.** The next investigation should test a separate non-animated skinned display entity driven from sampled poses, or another deformation path, with full-speed screen evidence before tuning gait aesthetics.
+
+From the repository root, rebuild the corrected action package from the tracked v21 source with:
+
+```bash
+blender -b --python-exit-code 1 --python script/bake-pet-action.py -- \
+  art/forest01/candidates/locomotion-v1/run-fold-v21.blend \
+  art/forest01/candidates/locomotion-v1/run-gait-profile-v16.json \
+  art/forest01/candidates/locomotion-v1/run-fold-v21-baked.blend
+blender -b --python-exit-code 1 --python script/export-pet-action-only.py -- \
+  art/forest01/candidates/locomotion-v1/run-fold-v21-baked.blend \
+  WB_FS_v1.0_RunBound_v16_flight_paws_candidate_baked \
+  art/forest01/candidates/locomotion-v1/run-fold-v21-raw.usdc
+python script/repackage-pet-action-usdz.py \
+  art/forest01/candidates/locomotion-v1/run-fold-v21-raw.usdc \
+  art/forest01/candidates/locomotion-v1/bind-migration-v1/ported-base/TailWag.usdz \
+  art/forest01/candidates/locomotion-v1/run-fold-v21-v13.usdz
+```
+
+Check the resulting USDZ with `usdchecker --arkit` and compare its skeleton against `ForestSpiritRunMainPreview.usdz` using `script/audit-usdz-skeleton-compat.py`. For a standalone simulator replay, launch the installed Debug app with `xcrun simctl launch --terminate-running-process booted com.wildbound.lifelab -forestSpiritV13RunPreview -forestSpiritV13RunAutoStart`, then record the visible steady state with `xcrun simctl io booted recordVideo REVIEW.mp4`. Add `-forestSpiritV13RunJointTrace` and `--console-pty` to the launch command when collecting joint logs.

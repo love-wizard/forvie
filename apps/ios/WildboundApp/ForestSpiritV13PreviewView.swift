@@ -21,6 +21,8 @@ final class ForestSpiritV13PreviewController: ObservableObject {
     @Published private(set) var jumpReady = false
     @Published private(set) var runReady = false
     private let runProbe = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunPreview")
+    private let runAutoStart = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunAutoStart")
+    private let runJointTrace = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunJointTrace")
     private weak var view: ARView?
     private var turntable: Entity?
     private var mainEntity: Entity?
@@ -99,10 +101,23 @@ final class ForestSpiritV13PreviewController: ObservableObject {
     func playRun() {
         guard let owner, let run else { setStatus("Run unavailable"); return }
         playbackID = UUID()
+        let current = playbackID
         playback?.stop()
         playback = owner.playAnimation(run.repeat(), transitionDuration: 0.12,
                                        startsPaused: false)
         setStatus("Previewing Run")
+        if runJointTrace { sampleRunJoints(playbackID: current, count: 0) }
+    }
+
+    private func sampleRunJoints(playbackID current: UUID, count: Int) {
+        guard current == playbackID, count < 30,
+              let model = owner as? ModelEntity,
+              let joint = model.jointNames.firstIndex(where: { $0.hasSuffix("front_l_upper") })
+        else { return }
+        print("RUN_SAMPLE \(count) \(Date().timeIntervalSince1970) \(model.jointTransforms[joint].rotation.vector)")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+            self?.sampleRunJoints(playbackID: current, count: count + 1)
+        }
     }
 
     func playJump() {
@@ -362,6 +377,7 @@ final class ForestSpiritV13PreviewController: ObservableObject {
                 self.run = match.animation
                 self.runReady = true
                 self.setStatus("Animated, run ready")
+                if self.runAutoStart { self.playRun() }
             }).store(in: &requests)
     }
 
