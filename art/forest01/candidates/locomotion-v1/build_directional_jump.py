@@ -1,6 +1,6 @@
 """Author and audit a forward quadruped jump candidate on the four-leg flex rig.
 
-Usage: blender --python-exit-code 1 -b --python build_directional_jump.py -- SOURCE TARGET REVIEW_DIR [v9-leap|v10-inplace]
+Usage: blender --python-exit-code 1 -b --python build_directional_jump.py -- SOURCE TARGET REVIEW_DIR [v9-leap|v10-inplace|v11-inplace]
 The authored timeline is deliberately separate from the old vertical-lift probe.
 """
 
@@ -13,14 +13,14 @@ import bpy
 from mathutils import Quaternion, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from jump_recipe import in_place_jump_keys
+from jump_recipe import in_place_jump_keys, low_arc_jump_keys
 
 
 arguments = sys.argv[sys.argv.index("--") + 1:]
 source, target, review_dir = map(Path, arguments[:3])
 variant = arguments[3] if len(arguments) > 3 else "v8"
-assert variant in {"v8", "v9-leap", "v10-inplace"}, variant
-travel_distance = 0.0 if variant == "v10-inplace" else 0.48
+assert variant in {"v8", "v9-leap", "v10-inplace", "v11-inplace"}, variant
+travel_distance = 0.0 if variant in {"v10-inplace", "v11-inplace"} else 0.48
 review_dir.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
 scene = bpy.context.scene
@@ -52,7 +52,7 @@ keys = (
     (30, 0.48, -0.009, 0.48, -0.390, 0.48, -0.390,   2,  2, -2),
     (36, 0.48,  0.000, 0.48, -0.390, 0.48, -0.390,   0,  0,  0),
 )
-if variant in {"v9-leap", "v10-inplace"}:
+if variant in {"v9-leap", "v10-inplace", "v11-inplace"}:
     # A directional bound: compress, rise from planted hind feet, stretch the
     # airborne silhouette, then reach with the forefeet before hind landing.
     keys = (
@@ -67,8 +67,10 @@ if variant in {"v9-leap", "v10-inplace"}:
         (30, 0.48, -0.009, 0.48, -0.390, 0.48, -0.390,   2,  2, -2),
         (36, 0.48,  0.000, 0.48, -0.390, 0.48, -0.390,   0,  0,  0),
     )
-if variant == "v10-inplace":
+if variant in {"v10-inplace", "v11-inplace"}:
     keys = in_place_jump_keys(keys)
+if variant == "v11-inplace":
+    keys = low_arc_jump_keys(keys)
 
 targets = {}
 for limb in ("front_l", "front_r", "hind_l", "hind_r"):
@@ -241,7 +243,8 @@ bpy.ops.nla.bake(frame_start=1, frame_end=36, step=1, only_selected=False,
                  visual_keying=True, clear_constraints=True,
                  use_current_action=False, bake_types={"POSE"})
 arm.animation_data.action.name = (
-    "WB_FS_v1.0_JumpInPlace_v10_candidate" if variant == "v10-inplace"
+    "WB_FS_v1.0_JumpInPlace_v11_candidate" if variant == "v11-inplace"
+    else "WB_FS_v1.0_JumpInPlace_v10_candidate" if variant == "v10-inplace"
     else "WB_FS_v1.0_DirectionalJumpCandidate"
 )
 assert tuple(arm.animation_data.action.frame_range) == (1.0, 36.0), (

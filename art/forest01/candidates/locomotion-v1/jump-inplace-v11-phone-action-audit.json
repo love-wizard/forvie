@@ -1,0 +1,73 @@
+{
+  "video": "art/forest01/candidates/locomotion-v1/jump-inplace-v11-phone-action.mp4",
+  "crop_xyxy": [
+    260,
+    850,
+    950,
+    1850
+  ],
+  "window_frames": [
+    0,
+    111
+  ],
+  "sample_every_frames": 5,
+  "foreground_rgb_min": [
+    65,
+    65,
+    25
+  ],
+  "missing_pet_frames": [],
+  "sample_frame_indices": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110
+  ],
+  "adjacent_silhouette_changes": [
+    0.02147,
+    0.02774,
+    0.00445,
+    0.00349,
+    0.25263,
+    0.47115,
+    0.34989,
+    0.28993,
+    0.15709,
+    0.36881,
+    0.31343,
+    0.26915,
+    0.15527,
+    0.09613,
+    0.02542,
+    0.00055,
+    0.0002,
+    6e-05,
+    5e-05,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "silhouette_change_p90": 0.34624,
+  "max_centroid_travel_pixels": 196.4,
+  "contact_sheet": "art/forest01/candidates/locomotion-v1/jump-inplace-v11-phone-action-sheet.jpg",
+  "decision": "human_visual_review_required"
+}
