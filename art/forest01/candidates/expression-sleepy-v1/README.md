@@ -40,6 +40,8 @@ Run `script/render-pet-motion-review.py` with `Sleepy` as its final argument to 
 
 `review-emission-v4/` repeats v4 with the same camera and frames using `--unlit`. The dark wedge disappears in this diagnostic. A separate evaluated-ear mesh audit found no collapsed or reversed triangles among 1,650 ear-weighted faces at the held frame, and first-hit ray samples used the expected green body texture. This narrows the defect to pose-dependent shading or self-shadow rather than an absent mesh or dark source texel; the precise lighting mechanism is not yet established. The spike remains unacceptable even unlit. Stop searching larger ear rotations on this skin; revise ear topology/weights, light response and the half-lid edge before another phone preview.
 
+A final bounded axis check used the v5 recipe's 13° head pitch, set forward ear droop to zero, and raised the bilateral side-fold channel from 2° to 12° at frames 32–68. It compiled with the same structural gates, but `sleepy-sidefold-v6-rejected-sheet.jpg` shows a black wedge in the front ear and no natural drooping silhouette at three-quarter view. **Offline visual reject; no USDZ or phone build.** The temporary recipe and `.blend` were discarded. This rules out a simple rotation-axis substitution on the current ear skin; repair the visible ear surface and weights before another animation pass.
+
 Reproduce the lighting comparison from the repository root:
 
 ```bash
