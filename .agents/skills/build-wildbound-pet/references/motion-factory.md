@@ -12,6 +12,8 @@ When a distal tail or leaf has weights from a nearby hind leg, test a **tapered 
 
 For a quadruped gait, compare each IK pole with the **rest joint's actual sagittal direction** before tuning stride. In the Forest Spirit v17 bound, a front elbow was aimed ahead of its shoulder despite lying behind it in the v13 mother. Reversing the pole moved the contact elbow backward by about 12.6 cm while preserving ankle targets, but the gathered flight still looked like straight legs hanging under the chest. Keep fixed contact, gathered and extension views from side and three-quarter angles, and stop pole or foot-height tuning once the silhouette remains wrong. Then rebuild the bend-capable mother rig and continuous shoulder/hip skin together; a numerically exact IK ankle is not a believable run. The rejected v17/v18 source and images are recorded in `art/forest01/candidates/locomotion-v1/README.md`.
 
+Before changing left/right footfall phase, confirm that the base loop already shows a convincing contact, push, gathered flight and extension sequence. Forest Spirit v21 moved both front and both hind paws in lockstep; a bounded two-frame stagger of the right front and hind targets still read as stand–bounce–stand in side and three-quarter views and introduced 3.39 mm of floor penetration. Reject that offset rather than sweeping more phases. Redesign support, propulsion and torso travel together, then re-audit the whole skinned mesh against the gait profile's floor.
+
 Use this for the next Wildbound quadruped instead of copying per-action Blender scripts. The first Forest Spirit is the validated migration case. Preserve a prior approved package while testing a new visual candidate.
 
 ## Inputs and one-command build
