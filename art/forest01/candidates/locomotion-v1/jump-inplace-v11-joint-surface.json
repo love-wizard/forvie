@@ -1,0 +1,62 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/jump-inplace-v11.blend",
+  "frame": 16,
+  "camera": "fixed jump side camera",
+  "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+  "joints": [
+    {
+      "bone": "hind_l_upper",
+      "endpoint": "tail",
+      "joint_world_m": [
+        -0.17827,
+        0.120407,
+        0.011514
+      ],
+      "pixel": [
+        191,
+        332
+      ],
+      "in_frame": true,
+      "first_mesh": "WB_FS_v1.0_continuous_mobile_probe",
+      "first_face": 13544,
+      "joint_to_visible_skin_m": 0.207382,
+      "visible_face_weights": {
+        "hind_r_upper": 0.535436,
+        "hind_r_lower": 0.197116,
+        "pelvis": 0.049374,
+        "spine": 0.037785,
+        "hind_l_lower": 0.029429,
+        "hind_l_upper": 0.011934,
+        "tail_3": 0.008915,
+        "tail_2": 0.003689
+      }
+    },
+    {
+      "bone": "hind_r_upper",
+      "endpoint": "tail",
+      "joint_world_m": [
+        -0.17827,
+        -0.120408,
+        0.011514
+      ],
+      "pixel": [
+        185,
+        354
+      ],
+      "in_frame": true,
+      "first_mesh": "WB_FS_v1.0_continuous_mobile_probe",
+      "first_face": 14515,
+      "joint_to_visible_skin_m": -0.099131,
+      "visible_face_weights": {
+        "hind_r_lower": 0.258798,
+        "hind_l_lower": 0.173688,
+        "pelvis": 0.086116,
+        "hind_l_paw": 0.08595,
+        "spine": 0.065277,
+        "tail_4": 0.06429,
+        "tail_3": 0.063884,
+        "hind_r_paw": 0.062271
+      }
+    }
+  ]
+}
