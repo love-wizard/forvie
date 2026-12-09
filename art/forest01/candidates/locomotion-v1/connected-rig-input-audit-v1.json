@@ -1,0 +1,28 @@
+{
+  "asset": "connected-rig-input-v1.glb",
+  "vertices": 7323,
+  "triangles": 14958,
+  "mesh_components": 1,
+  "largest_component_fraction": 1.0,
+  "bones": [],
+  "shape_keys": [],
+  "actions": [],
+  "missing_actions": [
+    "Groom",
+    "Held",
+    "Idle",
+    "Look",
+    "Nod",
+    "Shake",
+    "TurnHop"
+  ],
+  "face_controls": {
+    "blink": false,
+    "mouth": false,
+    "smile": false,
+    "surprise": false,
+    "tongue": false
+  },
+  "four_paw_controls": false,
+  "ready_for_expression_and_groom_review": false
+}
