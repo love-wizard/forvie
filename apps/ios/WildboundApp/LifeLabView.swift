@@ -11,7 +11,7 @@ struct LifeLabView: View {
     @State private var showDuskstarPreview = false
     @State private var showForestSpiritV13Preview = ProcessInfo.processInfo.arguments.contains(
         "-forestSpiritV13RunAutoStart"
-    )
+    ) || ProcessInfo.processInfo.arguments.contains("-forestSpiritV13SkinProbeAutoStart")
     #endif
     @State private var storageError = false
     @State private var companionDeleted = false

@@ -512,6 +512,19 @@ final class LifeLabUITests: XCTestCase {
         XCTAssertTrue(app.buttons["forestSpiritV13Run"].isEnabled)
     }
 
+    func testForestSpiritV13IsolatedSkinProbeStartsWithoutRunPlayback() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritV13RunPreview",
+                                "-forestSpiritV13SkinProbeAutoStart"]
+        app.launch()
+        let status = app.staticTexts["forestSpiritV13PreviewStatus"]
+        XCTAssertTrue(status.waitForExistence(timeout: 30))
+        expectation(for: NSPredicate(format: "value == %@", "Isolated skin probe running"),
+                    evaluatedWith: status)
+        waitForExpectations(timeout: 30)
+        XCTAssertTrue(app.buttons["forestSpiritV13SkinProbe"].isEnabled)
+    }
+
     func testForestSpiritV13JumpPreviewLoadsMatchedRigAndMovesRoot() {
         let app = XCUIApplication()
         app.launch()

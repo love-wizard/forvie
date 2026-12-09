@@ -23,6 +23,7 @@ final class ForestSpiritV13PreviewController: ObservableObject {
     private let runProbe = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunPreview")
     private let runAutoStart = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunAutoStart")
     private let runJointTrace = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunJointTrace")
+    private let skinProbeAutoStart = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13SkinProbeAutoStart")
     private weak var view: ARView?
     private var turntable: Entity?
     private var mainEntity: Entity?
@@ -34,6 +35,7 @@ final class ForestSpiritV13PreviewController: ObservableObject {
     private var playback: AnimationPlaybackController?
     private var requests: [AnyCancellable] = []
     private var playbackID = UUID()
+    private var skinProbeTimer: Timer?
 
     func configure(_ view: ARView) {
         self.view = view
@@ -100,6 +102,7 @@ final class ForestSpiritV13PreviewController: ObservableObject {
 
     func playRun() {
         guard let owner, let run else { setStatus("Run unavailable"); return }
+        skinProbeTimer?.invalidate()
         playbackID = UUID()
         let current = playbackID
         playback?.stop()
@@ -107,6 +110,62 @@ final class ForestSpiritV13PreviewController: ObservableObject {
                                        startsPaused: false)
         setStatus("Previewing Run")
         if runJointTrace { sampleRunJoints(playbackID: current, count: 0) }
+    }
+
+    func playIsolatedSkinProbe() {
+        guard runProbe, let turntable,
+              let url = Bundle.main.url(forResource: "ForestSpiritRunMainPreview",
+                                        withExtension: "usdz") else {
+            setStatus("Skin probe unavailable")
+            return
+        }
+        skinProbeTimer?.invalidate()
+        playbackID = UUID()
+        playback?.stop()
+        playback = nil
+        Entity.loadAsync(contentsOf: url)
+            .receive(on: DispatchQueue.main)
+            .sink(receiveCompletion: { [weak self] completion in
+                if case let .failure(error) = completion {
+                    self?.setStatus("Skin probe load failed")
+                    print("Forest Spirit isolated skin probe load failed: \(error)")
+                }
+            }, receiveValue: { [weak self] entity in
+                guard let self, let model = self.firstModel(in: entity),
+                      let joint = model.jointNames.firstIndex(where: {
+                          $0.hasSuffix("/front_l_upper")
+                      }) else {
+                    self?.setStatus("Skin probe joint missing")
+                    return
+                }
+                entity.position = self.mainEntity?.position ?? .zero
+                self.mainEntity?.isEnabled = false
+                self.fullJumpProbe?.removeFromParent()
+                turntable.addChild(entity)
+                self.fullJumpProbe = entity
+                let basePosition = entity.position
+                let base = model.jointTransforms
+                var raised = base
+                raised[joint].translation.x += 0.20
+                var raisedPhase = false
+                self.setStatus("Isolated skin probe running")
+                self.skinProbeTimer = Timer.scheduledTimer(withTimeInterval: 0.7,
+                                                           repeats: true) { [weak self, weak model] timer in
+                    guard self != nil, let model else { timer.invalidate(); return }
+                    raisedPhase.toggle()
+                    model.jointTransforms = raisedPhase ? raised : base
+                    entity.position.x = basePosition.x + (raisedPhase ? 0.15 : 0)
+                    print("SKIN_PROBE \(raisedPhase ? 1 : 0) \(Date().timeIntervalSince1970)")
+                }
+            }).store(in: &requests)
+    }
+
+    private func firstModel(in entity: Entity) -> ModelEntity? {
+        if let model = entity as? ModelEntity { return model }
+        for child in entity.children {
+            if let model = firstModel(in: child) { return model }
+        }
+        return nil
     }
 
     private func sampleRunJoints(playbackID current: UUID, count: Int) {
@@ -378,6 +437,7 @@ final class ForestSpiritV13PreviewController: ObservableObject {
                 self.runReady = true
                 self.setStatus("Animated, run ready")
                 if self.runAutoStart { self.playRun() }
+                if self.skinProbeAutoStart { self.playIsolatedSkinProbe() }
             }).store(in: &requests)
     }
 
@@ -505,6 +565,9 @@ struct ForestSpiritV13PreviewView: View {
                     Button("跑步") { controller.playRun() }
                         .disabled(!controller.runReady)
                         .accessibilityIdentifier("forestSpiritV13Run")
+                    Button("蒙皮诊断") { controller.playIsolatedSkinProbe() }
+                        .disabled(!controller.runReady)
+                        .accessibilityIdentifier("forestSpiritV13SkinProbe")
                 } else {
                     HStack(spacing: 18) {
                         Button("跳跃") { controller.playJump() }
