@@ -525,6 +525,33 @@ final class LifeLabUITests: XCTestCase {
         XCTAssertTrue(app.buttons["forestSpiritV13SkinProbe"].isEnabled)
     }
 
+    func testForestSpiritV10IsolatedSkinProbeStartsOnProductionMain() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritV13RunPreview",
+                                "-forestSpiritV10SkinProbeAutoStart"]
+        app.launch()
+        let status = app.staticTexts["forestSpiritV13PreviewStatus"]
+        XCTAssertTrue(status.waitForExistence(timeout: 30))
+        expectation(for: NSPredicate(format: "value == %@",
+                                    "Isolated v10 skin probe running"),
+                    evaluatedWith: status)
+        waitForExpectations(timeout: 30)
+        XCTAssertTrue(app.buttons["forestSpiritV13SkinProbe"].isEnabled)
+    }
+
+    func testForestSpiritV10SampledSkinProbeStartsOnProductionMain() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritV13RunPreview",
+                                "-forestSpiritV10SampledSkinProbeAutoStart"]
+        app.launch()
+        let status = app.staticTexts["forestSpiritV13PreviewStatus"]
+        XCTAssertTrue(status.waitForExistence(timeout: 30))
+        expectation(for: NSPredicate(format: "value == %@",
+                                    "Isolated v10 sampled skin probe running"),
+                    evaluatedWith: status)
+        waitForExpectations(timeout: 30)
+    }
+
     func testForestSpiritV13JumpPreviewLoadsMatchedRigAndMovesRoot() {
         let app = XCUIApplication()
         app.launch()

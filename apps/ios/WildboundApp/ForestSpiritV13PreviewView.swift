@@ -23,7 +23,12 @@ final class ForestSpiritV13PreviewController: ObservableObject {
     private let runProbe = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunPreview")
     private let runAutoStart = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunAutoStart")
     private let runJointTrace = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13RunJointTrace")
+    private let skinProbeV10 = ProcessInfo.processInfo.arguments.contains("-forestSpiritV10SkinProbeAutoStart")
+        || ProcessInfo.processInfo.arguments.contains("-forestSpiritV10SampledSkinProbeAutoStart")
+    private let skinProbeSampled = ProcessInfo.processInfo.arguments.contains("-forestSpiritV10SampledSkinProbeAutoStart")
     private let skinProbeAutoStart = ProcessInfo.processInfo.arguments.contains("-forestSpiritV13SkinProbeAutoStart")
+        || ProcessInfo.processInfo.arguments.contains("-forestSpiritV10SkinProbeAutoStart")
+        || ProcessInfo.processInfo.arguments.contains("-forestSpiritV10SampledSkinProbeAutoStart")
     private weak var view: ARView?
     private var turntable: Entity?
     private var mainEntity: Entity?
@@ -113,8 +118,9 @@ final class ForestSpiritV13PreviewController: ObservableObject {
     }
 
     func playIsolatedSkinProbe() {
+        let assetName = skinProbeV10 ? "ForestSpirit" : "ForestSpiritRunMainPreview"
         guard runProbe, let turntable,
-              let url = Bundle.main.url(forResource: "ForestSpiritRunMainPreview",
+              let url = Bundle.main.url(forResource: assetName,
                                         withExtension: "usdz") else {
             setStatus("Skin probe unavailable")
             return
@@ -131,14 +137,15 @@ final class ForestSpiritV13PreviewController: ObservableObject {
                     print("Forest Spirit isolated skin probe load failed: \(error)")
                 }
             }, receiveValue: { [weak self] entity in
-                guard let self, let model = self.firstModel(in: entity),
+                guard let self,
+                      let model = self.findAnimation("HeroIdle", in: entity)?.owner as? ModelEntity,
                       let joint = model.jointNames.firstIndex(where: {
-                          $0.hasSuffix("/front_l_upper")
+                          $0.hasSuffix(self.skinProbeSampled ? "/head" : "/front_l_upper")
                       }) else {
-                    self?.setStatus("Skin probe joint missing")
+                    self?.setStatus("Skin probe body joint missing")
                     return
                 }
-                entity.position = self.mainEntity?.position ?? .zero
+                entity.position = -entity.visualBounds(relativeTo: entity).center
                 self.mainEntity?.isEnabled = false
                 self.fullJumpProbe?.removeFromParent()
                 turntable.addChild(entity)
@@ -147,25 +154,45 @@ final class ForestSpiritV13PreviewController: ObservableObject {
                 let base = model.jointTransforms
                 var raised = base
                 raised[joint].translation.x += 0.20
+                if self.skinProbeSampled {
+                    let definition = SampledAnimation<JointTransforms>(
+                        jointNames: model.jointNames,
+                        frames: [JointTransforms(base), JointTransforms(raised),
+                                 JointTransforms(raised), JointTransforms(base)],
+                        name: "IsolatedV10SkinSampledProbe",
+                        frameInterval: 0.7,
+                        isTranslationAnimated: true,
+                        bindTarget: .jointTransforms
+                    )
+                    do {
+                        let resource = try AnimationResource.generate(with: definition)
+                        self.playback = model.playAnimation(resource.repeat(),
+                                                            transitionDuration: 0,
+                                                            startsPaused: false)
+                    } catch {
+                        self.setStatus("Sampled skin probe generation failed")
+                        return
+                    }
+                }
                 var raisedPhase = false
-                self.setStatus("Isolated skin probe running")
+                let sampled = self.skinProbeSampled
+                self.setStatus(self.skinProbeSampled
+                               ? "Isolated v10 sampled skin probe running"
+                               : (self.skinProbeV10
+                                  ? "Isolated v10 skin probe running"
+                                  : "Isolated skin probe running"))
+                print("SKIN_PROBE asset=\(assetName) model=\(model.name)")
                 self.skinProbeTimer = Timer.scheduledTimer(withTimeInterval: 0.7,
                                                            repeats: true) { [weak self, weak model] timer in
                     guard self != nil, let model else { timer.invalidate(); return }
                     raisedPhase.toggle()
-                    model.jointTransforms = raisedPhase ? raised : base
+                    if !sampled {
+                        model.jointTransforms = raisedPhase ? raised : base
+                    }
                     entity.position.x = basePosition.x + (raisedPhase ? 0.15 : 0)
                     print("SKIN_PROBE \(raisedPhase ? 1 : 0) \(Date().timeIntervalSince1970)")
                 }
             }).store(in: &requests)
-    }
-
-    private func firstModel(in entity: Entity) -> ModelEntity? {
-        if let model = entity as? ModelEntity { return model }
-        for child in entity.children {
-            if let model = firstModel(in: child) { return model }
-        }
-        return nil
     }
 
     private func sampleRunJoints(playbackID current: UUID, count: Int) {
