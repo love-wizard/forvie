@@ -52,3 +52,9 @@ def test_subthreshold_penetration_has_no_affected_region():
     assert result["worst_new_penetration_m"] == pytest.approx(0.001)
     assert result["affected_vertex_count"] == 0
     assert result["top_affected_vertices"] == []
+
+
+def test_floor_must_match_authoring_profile():
+    assert module.verify_floor_z(-0.5, -0.5) == -0.5
+    with pytest.raises(ValueError, match="differs from authoring floor"):
+        module.verify_floor_z(-0.485, -0.5)

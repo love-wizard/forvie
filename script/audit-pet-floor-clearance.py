@@ -1,7 +1,7 @@
 """Audit every rendered mesh vertex against the floor through a Blender action.
 
 Usage: blender -b --python-exit-code 1 --python script/audit-pet-floor-clearance.py -- \
-       candidate.blend MESH_NAME FIRST LAST FLOOR_Z REPORT.json [BASELINE_FRAME]
+       candidate.blend MESH_NAME FIRST LAST FLOOR_Z REPORT.json [BASELINE_FRAME] [FLOOR_PROFILE.json]
 The source's existing below-floor vertices are tolerated per vertex; new
 penetration above 3 mm fails the gate.
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pet_floor_clearance import frame_clearance
+from pet_floor_clearance import frame_clearance, verify_floor_z
 
 
 arguments = sys.argv[sys.argv.index("--") + 1:]
@@ -21,7 +21,11 @@ source, mesh_name = Path(arguments[0]), arguments[1]
 first, last = int(arguments[2]), int(arguments[3])
 floor_z, report_path = float(arguments[4]), Path(arguments[5])
 baseline_frame = int(arguments[6]) if len(arguments) > 6 else first
+profile_path = Path(arguments[7]) if len(arguments) > 7 else None
 assert first <= last and first <= baseline_frame <= last
+if profile_path is not None:
+    profile_floor_z = json.loads(profile_path.read_text())["floor_z_m"]
+    verify_floor_z(floor_z, profile_floor_z)
 bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
 scene = bpy.context.scene
 mesh_object = bpy.data.objects[mesh_name]
@@ -57,6 +61,7 @@ for frame in range(first, last + 1):
 report = {
     "source": str(source), "mesh": mesh_name, "frames": [first, last],
     "baseline_frame": baseline_frame, "floor_z_m": floor_z,
+    "floor_profile": str(profile_path) if profile_path else None,
     "max_new_penetration_m": max_excess, "worst_frame": worst_frame,
     "status": "pass" if max_excess <= 0.003 else "fail",
     "samples": samples,

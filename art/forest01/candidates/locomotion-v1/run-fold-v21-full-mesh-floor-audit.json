@@ -6,10 +6,11 @@
     25
   ],
   "baseline_frame": 1,
-  "floor_z_m": -0.485,
-  "max_new_penetration_m": 0.015634180545806897,
+  "floor_z_m": -0.5,
+  "floor_profile": "art/forest01/candidates/locomotion-v1/run-gait-profile-v16.json",
+  "max_new_penetration_m": 0.0006341805458068839,
   "worst_frame": 17,
-  "status": "fail",
+  "status": "pass",
   "samples": {
     "1": {
       "min_z_m": -0.49740666151046753,
@@ -25,26 +26,26 @@
     },
     "3": {
       "min_z_m": -0.497205525636673,
-      "worst_new_penetration_m": 0.0002772679328918448,
-      "worst_vertex": 4631,
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
       "affected_vertex_count": 0
     },
     "4": {
       "min_z_m": -0.4971773326396942,
-      "worst_new_penetration_m": 0.0008793940544128409,
-      "worst_vertex": 4631,
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
       "affected_vertex_count": 0
     },
     "5": {
       "min_z_m": -0.49791061878204346,
-      "worst_new_penetration_m": 0.0014258196353912345,
-      "worst_vertex": 4631,
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
       "affected_vertex_count": 0
     },
     "6": {
       "min_z_m": -0.4990343749523163,
-      "worst_new_penetration_m": 0.0028003027439117423,
-      "worst_vertex": 4646,
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
       "affected_vertex_count": 0
     },
     "7": {
@@ -79,45 +80,45 @@
     },
     "12": {
       "min_z_m": -0.4904634952545166,
-      "worst_new_penetration_m": 0.004463495254516614,
-      "worst_vertex": 6767,
-      "affected_vertex_count": 6
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "13": {
       "min_z_m": -0.490740567445755,
-      "worst_new_penetration_m": 0.004740567445755017,
-      "worst_vertex": 6767,
-      "affected_vertex_count": 8
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "14": {
       "min_z_m": -0.49190792441368103,
-      "worst_new_penetration_m": 0.005907924413681043,
-      "worst_vertex": 7016,
-      "affected_vertex_count": 18
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "15": {
       "min_z_m": -0.49362146854400635,
-      "worst_new_penetration_m": 0.00762146854400636,
-      "worst_vertex": 7016,
-      "affected_vertex_count": 32
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "16": {
       "min_z_m": -0.4987550377845764,
-      "worst_new_penetration_m": 0.012755037784576428,
-      "worst_vertex": 7016,
-      "affected_vertex_count": 44
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "17": {
       "min_z_m": -0.5016341805458069,
-      "worst_new_penetration_m": 0.015634180545806897,
+      "worst_new_penetration_m": 0.0006341805458068839,
       "worst_vertex": 7016,
-      "affected_vertex_count": 53
+      "affected_vertex_count": 0
     },
     "18": {
       "min_z_m": -0.5002155303955078,
-      "worst_new_penetration_m": 0.014215530395507825,
-      "worst_vertex": 7016,
-      "affected_vertex_count": 51
+      "worst_new_penetration_m": 0.0,
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "19": {
       "min_z_m": -0.4492321312427521,
@@ -164,81 +165,11 @@
   },
   "worst_region": {
     "diagnostic_threshold_m": 0.003,
-    "affected_vertex_count": 53,
-    "top_affected_vertices": [
-      {
-        "vertex": 7016,
-        "new_penetration_m": 0.015634180545806897
-      },
-      {
-        "vertex": 6957,
-        "new_penetration_m": 0.015271724700927747
-      },
-      {
-        "vertex": 7008,
-        "new_penetration_m": 0.014910222530365003
-      },
-      {
-        "vertex": 6938,
-        "new_penetration_m": 0.01279613518714906
-      },
-      {
-        "vertex": 6960,
-        "new_penetration_m": 0.01256713414192201
-      },
-      {
-        "vertex": 7005,
-        "new_penetration_m": 0.01185268306732179
-      },
-      {
-        "vertex": 6983,
-        "new_penetration_m": 0.011694969177246106
-      },
-      {
-        "vertex": 6767,
-        "new_penetration_m": 0.011680783271789563
-      },
-      {
-        "vertex": 6945,
-        "new_penetration_m": 0.011559815645217908
-      },
-      {
-        "vertex": 4669,
-        "new_penetration_m": 0.011544735670089734
-      }
-    ],
-    "baseline_bounds_m": {
-      "x": [
-        -0.12085068970918655,
-        -0.03518010303378105
-      ],
-      "y": [
-        -0.09660795331001282,
-        0.18390582501888275
-      ],
-      "z": [
-        -0.4362814426422119,
-        -0.41543328762054443
-      ]
-    },
-    "posed_bounds_m": {
-      "x": [
-        -0.13360649347305298,
-        -0.03179513290524483
-      ],
-      "y": [
-        -0.09701867401599884,
-        0.1842832863330841
-      ],
-      "z": [
-        -0.5016341805458069,
-        -0.489004909992218
-      ]
-    },
-    "dominant_bone_counts": {
-      "hind_r_paw": 29,
-      "hind_l_paw": 24
-    }
+    "affected_vertex_count": 0,
+    "top_affected_vertices": [],
+    "baseline_bounds_m": null,
+    "posed_bounds_m": null,
+    "dominant_bone_counts": {}
   },
   "worst_vertex_influences": [
     {

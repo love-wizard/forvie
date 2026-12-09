@@ -7,6 +7,7 @@
   ],
   "baseline_frame": 1,
   "floor_z_m": -0.485,
+  "floor_profile": null,
   "max_new_penetration_m": 0.025279344558715833,
   "worst_frame": 5,
   "status": "fail",

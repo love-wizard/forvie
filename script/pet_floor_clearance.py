@@ -1,6 +1,15 @@
 """Pure calculation for full-mesh floor clearance across an animation."""
 
 
+def verify_floor_z(requested_z, profile_floor_z, tolerance_m=1e-6):
+    """Reject an audit whose floor disagrees with the motion's authoring profile."""
+    if abs(requested_z - profile_floor_z) > tolerance_m:
+        raise ValueError(
+            f"Audit floor {requested_z} differs from authoring floor {profile_floor_z}"
+        )
+    return requested_z
+
+
 def frame_clearance(baseline_z, posed_z, floor_z, tolerance_m=0.001,
                     diagnostic_threshold_m=0.003, top_limit=10):
     """Return worst new penetration and the affected region beyond the baseline pose."""
