@@ -31,3 +31,24 @@ def test_full_mesh_gate_catches_buried_haunch_with_grounded_paws():
 def test_topology_change_cannot_be_compared_as_same_mesh():
     with pytest.raises(ValueError, match="topology"):
         module.frame_clearance([-0.48], [-0.48, -0.49], -0.485)
+
+
+def test_affected_region_reports_all_failed_vertices_in_depth_order():
+    result = module.frame_clearance(
+        baseline_z=[-0.48] * 4,
+        posed_z=[-0.50, -0.49, -0.52, -0.48],
+        floor_z=-0.485, diagnostic_threshold_m=0.003, top_limit=2,
+    )
+    assert result["affected_vertex_count"] == 3
+    assert [item["vertex"] for item in result["top_affected_vertices"]] == [2, 0]
+    assert result["top_affected_vertices"][0]["new_penetration_m"] == pytest.approx(0.034)
+
+
+def test_subthreshold_penetration_has_no_affected_region():
+    result = module.frame_clearance(
+        baseline_z=[-0.48], posed_z=[-0.487], floor_z=-0.485,
+        diagnostic_threshold_m=0.003,
+    )
+    assert result["worst_new_penetration_m"] == pytest.approx(0.001)
+    assert result["affected_vertex_count"] == 0
+    assert result["top_affected_vertices"] == []

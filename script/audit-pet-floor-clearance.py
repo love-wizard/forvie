@@ -28,23 +28,27 @@ mesh_object = bpy.data.objects[mesh_name]
 assert mesh_object.type == "MESH"
 
 
-def world_vertex_z():
+def world_vertices():
     evaluated = mesh_object.evaluated_get(bpy.context.evaluated_depsgraph_get())
     mesh = evaluated.to_mesh()
     try:
-        return [(evaluated.matrix_world @ vertex.co).z for vertex in mesh.vertices]
+        return [tuple(evaluated.matrix_world @ vertex.co) for vertex in mesh.vertices]
     finally:
         evaluated.to_mesh_clear()
 
 
 scene.frame_set(baseline_frame)
-baseline = world_vertex_z()
+baseline_positions = world_vertices()
+baseline = [position[2] for position in baseline_positions]
 samples = {}
 worst_frame = None
 max_excess = 0.0
 for frame in range(first, last + 1):
     scene.frame_set(frame)
-    sample = frame_clearance(baseline, world_vertex_z(), floor_z)
+    sample = frame_clearance(
+        baseline, [position[2] for position in world_vertices()], floor_z,
+    )
+    sample.pop("top_affected_vertices")
     samples[str(frame)] = sample
     if sample["worst_new_penetration_m"] > max_excess:
         max_excess = sample["worst_new_penetration_m"]
@@ -59,6 +63,35 @@ report = {
 }
 if worst_frame is not None:
     worst_index = samples[str(worst_frame)]["worst_vertex"]
+    scene.frame_set(worst_frame)
+    posed_positions = world_vertices()
+    region = frame_clearance(
+        baseline, [position[2] for position in posed_positions], floor_z,
+        top_limit=len(baseline),
+    )
+    affected = [item["vertex"] for item in region["top_affected_vertices"]]
+
+    def bounds(positions):
+        return {
+            axis: [min(positions[index][axis_index] for index in affected),
+                   max(positions[index][axis_index] for index in affected)]
+            for axis_index, axis in enumerate("xyz")
+        }
+
+    dominant_bones = {}
+    for index in affected:
+        weights = mesh_object.data.vertices[index].groups
+        if weights:
+            bone = mesh_object.vertex_groups[max(weights, key=lambda item: item.weight).group].name
+            dominant_bones[bone] = dominant_bones.get(bone, 0) + 1
+    report["worst_region"] = {
+        "diagnostic_threshold_m": 0.003,
+        "affected_vertex_count": len(affected),
+        "top_affected_vertices": region["top_affected_vertices"][:10],
+        "baseline_bounds_m": bounds(baseline_positions) if affected else None,
+        "posed_bounds_m": bounds(posed_positions) if affected else None,
+        "dominant_bone_counts": dict(sorted(dominant_bones.items(), key=lambda item: -item[1])),
+    }
     report["worst_vertex_influences"] = sorted(
         ({"bone": mesh_object.vertex_groups[item.group].name,
           "weight": item.weight}

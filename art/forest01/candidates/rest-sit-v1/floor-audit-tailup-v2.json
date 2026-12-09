@@ -14,457 +14,629 @@
     "1": {
       "min_z_m": -0.5003676414489746,
       "worst_new_penetration_m": 0.0,
-      "worst_vertex": -1
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "2": {
       "min_z_m": -0.5011501908302307,
       "worst_new_penetration_m": 0.0,
-      "worst_vertex": -1
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "3": {
       "min_z_m": -0.5032990574836731,
       "worst_new_penetration_m": 0.002176778554916381,
-      "worst_vertex": 4660
+      "worst_vertex": 4660,
+      "affected_vertex_count": 0
     },
     "4": {
       "min_z_m": -0.5063878297805786,
       "worst_new_penetration_m": 0.005547331809997558,
-      "worst_vertex": 4660
+      "worst_vertex": 4660,
+      "affected_vertex_count": 62
     },
     "5": {
       "min_z_m": -0.5100117325782776,
       "worst_new_penetration_m": 0.009541111230850219,
-      "worst_vertex": 4660
+      "worst_vertex": 4660,
+      "affected_vertex_count": 84
     },
     "6": {
       "min_z_m": -0.5138746500015259,
       "worst_new_penetration_m": 0.013859169721603393,
-      "worst_vertex": 4660
+      "worst_vertex": 4660,
+      "affected_vertex_count": 92
     },
     "7": {
       "min_z_m": -0.5177924036979675,
       "worst_new_penetration_m": 0.018462778568267835,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 99
     },
     "8": {
       "min_z_m": -0.5216463804244995,
       "worst_new_penetration_m": 0.023179711341857923,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 105
     },
     "9": {
       "min_z_m": -0.52613765001297,
       "worst_new_penetration_m": 0.028128327369689954,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 125
     },
     "10": {
       "min_z_m": -0.5310432314872742,
       "worst_new_penetration_m": 0.03356570148468019,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 145
     },
     "11": {
       "min_z_m": -0.5342915058135986,
       "worst_new_penetration_m": 0.03714996719360353,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 165
     },
     "12": {
       "min_z_m": -0.5368049740791321,
       "worst_new_penetration_m": 0.03991711282730104,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 172
     },
     "13": {
       "min_z_m": -0.5386356711387634,
       "worst_new_penetration_m": 0.04192000770568849,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 177
     },
     "14": {
       "min_z_m": -0.5396169424057007,
       "worst_new_penetration_m": 0.04296600961685182,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 180
     },
     "15": {
       "min_z_m": -0.539564311504364,
       "worst_new_penetration_m": 0.042843879699707044,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 177
     },
     "16": {
       "min_z_m": -0.53826904296875,
       "worst_new_penetration_m": 0.041323663234710706,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 167
     },
     "17": {
       "min_z_m": -0.535538911819458,
       "worst_new_penetration_m": 0.03820860528945924,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 149
     },
     "18": {
       "min_z_m": -0.5313241481781006,
       "worst_new_penetration_m": 0.03347128772735597,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 122
     },
     "19": {
       "min_z_m": -0.5259712338447571,
       "worst_new_penetration_m": 0.02753365182876588,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 113
     },
     "20": {
       "min_z_m": -0.5202760696411133,
       "worst_new_penetration_m": 0.02130872154235841,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 81
     },
     "21": {
       "min_z_m": -0.5154229998588562,
       "worst_new_penetration_m": 0.01612644100189209,
-      "worst_vertex": 6722
+      "worst_vertex": 6722,
+      "affected_vertex_count": 87
     },
     "22": {
       "min_z_m": -0.5127682089805603,
       "worst_new_penetration_m": 0.013687061309814452,
-      "worst_vertex": 6722
+      "worst_vertex": 6722,
+      "affected_vertex_count": 99
     },
     "23": {
       "min_z_m": -0.5147008895874023,
       "worst_new_penetration_m": 0.020059662103652953,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 115
     },
     "24": {
       "min_z_m": -0.5199234485626221,
       "worst_new_penetration_m": 0.02693148159980774,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 131
     },
     "25": {
       "min_z_m": -0.516071081161499,
       "worst_new_penetration_m": 0.022198872804641723,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 117
     },
     "26": {
       "min_z_m": -0.5119497776031494,
       "worst_new_penetration_m": 0.01719983124732971,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 108
     },
     "27": {
       "min_z_m": -0.5083470940589905,
       "worst_new_penetration_m": 0.012857632875442504,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 87
     },
     "28": {
       "min_z_m": -0.505366325378418,
       "worst_new_penetration_m": 0.009284215211868285,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 59
     },
     "29": {
       "min_z_m": -0.5030015110969543,
       "worst_new_penetration_m": 0.006480963468551648,
-      "worst_vertex": 4457
+      "worst_vertex": 4457,
+      "affected_vertex_count": 28
     },
     "30": {
       "min_z_m": -0.5011970400810242,
       "worst_new_penetration_m": 0.004452468395233167,
-      "worst_vertex": 4457
+      "worst_vertex": 4457,
+      "affected_vertex_count": 11
     },
     "31": {
       "min_z_m": -0.4999583661556244,
       "worst_new_penetration_m": 0.0030288567543029776,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 1
     },
     "32": {
       "min_z_m": -0.49931401014328003,
       "worst_new_penetration_m": 0.002038644790649413,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "33": {
       "min_z_m": -0.49884623289108276,
       "worst_new_penetration_m": 0.0013204982280731192,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "34": {
       "min_z_m": -0.4985123872756958,
       "worst_new_penetration_m": 0.000808762550354003,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "35": {
       "min_z_m": -0.4982795715332031,
       "worst_new_penetration_m": 0.00045196914672851474,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "36": {
       "min_z_m": -0.4981224238872528,
       "worst_new_penetration_m": 0.00021140480041503817,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "37": {
       "min_z_m": -0.4980227053165436,
       "worst_new_penetration_m": 5.845928192138583e-05,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "38": {
       "min_z_m": -0.49796661734580994,
       "worst_new_penetration_m": 0.0,
-      "worst_vertex": -1
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "39": {
       "min_z_m": -0.49794530868530273,
       "worst_new_penetration_m": 0.0,
-      "worst_vertex": -1
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "40": {
       "min_z_m": -0.4979521930217743,
       "worst_new_penetration_m": 0.0,
-      "worst_vertex": -1
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "41": {
       "min_z_m": -0.4979971945285797,
       "worst_new_penetration_m": 1.9716262817381924e-05,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "42": {
       "min_z_m": -0.49813300371170044,
       "worst_new_penetration_m": 0.0002277066707611075,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "43": {
       "min_z_m": -0.49841463565826416,
       "worst_new_penetration_m": 0.0006593933105468741,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "44": {
       "min_z_m": -0.4987695515155792,
       "worst_new_penetration_m": 0.0012039413452148429,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "45": {
       "min_z_m": -0.4991306662559509,
       "worst_new_penetration_m": 0.0017581751346588126,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "46": {
       "min_z_m": -0.4994860291481018,
       "worst_new_penetration_m": 0.002303915262222289,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "47": {
       "min_z_m": -0.49986720085144043,
       "worst_new_penetration_m": 0.002890037536621093,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 0
     },
     "48": {
       "min_z_m": -0.5004653334617615,
       "worst_new_penetration_m": 0.00360103154182434,
-      "worst_vertex": 4473
+      "worst_vertex": 4473,
+      "affected_vertex_count": 6
     },
     "49": {
       "min_z_m": -0.5013538002967834,
       "worst_new_penetration_m": 0.00463876271247865,
-      "worst_vertex": 4457
+      "worst_vertex": 4457,
+      "affected_vertex_count": 13
     },
     "50": {
       "min_z_m": -0.5026412606239319,
       "worst_new_penetration_m": 0.006079079151153577,
-      "worst_vertex": 4457
+      "worst_vertex": 4457,
+      "affected_vertex_count": 22
     },
     "51": {
       "min_z_m": -0.5044192671775818,
       "worst_new_penetration_m": 0.008153783321380614,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 51
     },
     "52": {
       "min_z_m": -0.5069006085395813,
       "worst_new_penetration_m": 0.01112373375892639,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 73
     },
     "53": {
       "min_z_m": -0.5104057788848877,
       "worst_new_penetration_m": 0.015340047121047973,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 102
     },
     "54": {
       "min_z_m": -0.5152680277824402,
       "worst_new_penetration_m": 0.02123268151283264,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 116
     },
     "55": {
       "min_z_m": -0.5199234485626221,
       "worst_new_penetration_m": 0.02693148159980774,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 131
     },
     "56": {
       "min_z_m": -0.5164596438407898,
       "worst_new_penetration_m": 0.02267296814918518,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 120
     },
     "57": {
       "min_z_m": -0.512703001499176,
       "worst_new_penetration_m": 0.017614858388900756,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 109
     },
     "58": {
       "min_z_m": -0.5105394721031189,
       "worst_new_penetration_m": 0.013216512441635131,
-      "worst_vertex": 4573
+      "worst_vertex": 4573,
+      "affected_vertex_count": 94
     },
     "59": {
       "min_z_m": -0.5094719529151917,
       "worst_new_penetration_m": 0.009960936546325683,
-      "worst_vertex": 6722
+      "worst_vertex": 6722,
+      "affected_vertex_count": 74
     },
     "60": {
       "min_z_m": -0.5094679594039917,
       "worst_new_penetration_m": 0.00969265604019165,
-      "worst_vertex": 6722
+      "worst_vertex": 6722,
+      "affected_vertex_count": 63
     },
     "61": {
       "min_z_m": -0.5104211568832397,
       "worst_new_penetration_m": 0.01067088747024536,
-      "worst_vertex": 6764
+      "worst_vertex": 6764,
+      "affected_vertex_count": 56
     },
     "62": {
       "min_z_m": -0.5121911764144897,
       "worst_new_penetration_m": 0.012838320970535277,
-      "worst_vertex": 6955
+      "worst_vertex": 6955,
+      "affected_vertex_count": 50
     },
     "63": {
       "min_z_m": -0.514625072479248,
       "worst_new_penetration_m": 0.015758114099502563,
-      "worst_vertex": 6955
+      "worst_vertex": 6955,
+      "affected_vertex_count": 50
     },
     "64": {
       "min_z_m": -0.5175856947898865,
       "worst_new_penetration_m": 0.019105808973312377,
-      "worst_vertex": 4660
+      "worst_vertex": 4660,
+      "affected_vertex_count": 57
     },
     "65": {
       "min_z_m": -0.5214757919311523,
       "worst_new_penetration_m": 0.02317303562164308,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 77
     },
     "66": {
       "min_z_m": -0.5262358784675598,
       "worst_new_penetration_m": 0.027987481594085706,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 106
     },
     "67": {
       "min_z_m": -0.5312877893447876,
       "worst_new_penetration_m": 0.033434213638305676,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 128
     },
     "68": {
       "min_z_m": -0.5363771915435791,
       "worst_new_penetration_m": 0.03917765760421754,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 167
     },
     "69": {
       "min_z_m": -0.5416219234466553,
       "worst_new_penetration_m": 0.04512292289733888,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 209
     },
     "70": {
       "min_z_m": -0.5459555983543396,
       "worst_new_penetration_m": 0.050055207252502454,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 236
     },
     "71": {
       "min_z_m": -0.5439003109931946,
       "worst_new_penetration_m": 0.04773330831527711,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 221
     },
     "72": {
       "min_z_m": -0.541437566280365,
       "worst_new_penetration_m": 0.044963540077209485,
-      "worst_vertex": 4728
+      "worst_vertex": 4728,
+      "affected_vertex_count": 200
     },
     "73": {
       "min_z_m": -0.5390761494636536,
       "worst_new_penetration_m": 0.04252219343185426,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 183
     },
     "74": {
       "min_z_m": -0.5370035767555237,
       "worst_new_penetration_m": 0.04085576677322389,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 165
     },
     "75": {
       "min_z_m": -0.5352540612220764,
       "worst_new_penetration_m": 0.03905809068679811,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 153
     },
     "76": {
       "min_z_m": -0.5333908200263977,
       "worst_new_penetration_m": 0.03711110496520997,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 142
     },
     "77": {
       "min_z_m": -0.5314353108406067,
       "worst_new_penetration_m": 0.034995914936065686,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 135
     },
     "78": {
       "min_z_m": -0.5301716327667236,
       "worst_new_penetration_m": 0.03279990100860597,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 128
     },
     "79": {
       "min_z_m": -0.5286763906478882,
       "worst_new_penetration_m": 0.03057819747924806,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 122
     },
     "80": {
       "min_z_m": -0.5269327163696289,
       "worst_new_penetration_m": 0.028259576797485364,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 114
     },
     "81": {
       "min_z_m": -0.5249073505401611,
       "worst_new_penetration_m": 0.02574825429916383,
-      "worst_vertex": 4678
+      "worst_vertex": 4678,
+      "affected_vertex_count": 109
     },
     "82": {
       "min_z_m": -0.5225902795791626,
       "worst_new_penetration_m": 0.023143695831298827,
-      "worst_vertex": 4669
+      "worst_vertex": 4669,
+      "affected_vertex_count": 105
     },
     "83": {
       "min_z_m": -0.5199944972991943,
       "worst_new_penetration_m": 0.020307408809661864,
-      "worst_vertex": 4669
+      "worst_vertex": 4669,
+      "affected_vertex_count": 102
     },
     "84": {
       "min_z_m": -0.5171589851379395,
       "worst_new_penetration_m": 0.017221914768218993,
-      "worst_vertex": 4669
+      "worst_vertex": 4669,
+      "affected_vertex_count": 96
     },
     "85": {
       "min_z_m": -0.5141571164131165,
       "worst_new_penetration_m": 0.01395373249053955,
-      "worst_vertex": 4669
+      "worst_vertex": 4669,
+      "affected_vertex_count": 89
     },
     "86": {
       "min_z_m": -0.5110674500465393,
       "worst_new_penetration_m": 0.010594891548156737,
-      "worst_vertex": 4669
+      "worst_vertex": 4669,
+      "affected_vertex_count": 85
     },
     "87": {
       "min_z_m": -0.5080052018165588,
       "worst_new_penetration_m": 0.00727115774154663,
-      "worst_vertex": 4669
+      "worst_vertex": 4669,
+      "affected_vertex_count": 72
     },
     "88": {
       "min_z_m": -0.5051352977752686,
       "worst_new_penetration_m": 0.004160152912139892,
-      "worst_vertex": 4669
+      "worst_vertex": 4669,
+      "affected_vertex_count": 32
     },
     "89": {
       "min_z_m": -0.5026928186416626,
       "worst_new_penetration_m": 0.0015154054164886466,
-      "worst_vertex": 4669
+      "worst_vertex": 4669,
+      "affected_vertex_count": 0
     },
     "90": {
       "min_z_m": -0.5009921193122864,
       "worst_new_penetration_m": 0.0,
-      "worst_vertex": -1
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
     },
     "91": {
       "min_z_m": -0.5003676414489746,
       "worst_new_penetration_m": 0.0,
-      "worst_vertex": -1
+      "worst_vertex": -1,
+      "affected_vertex_count": 0
+    }
+  },
+  "worst_region": {
+    "diagnostic_threshold_m": 0.003,
+    "affected_vertex_count": 236,
+    "top_affected_vertices": [
+      {
+        "vertex": 4728,
+        "new_penetration_m": 0.050055207252502454
+      },
+      {
+        "vertex": 4726,
+        "new_penetration_m": 0.048952044486999524
+      },
+      {
+        "vertex": 6722,
+        "new_penetration_m": 0.04821698570251465
+      },
+      {
+        "vertex": 6764,
+        "new_penetration_m": 0.047625409603118896
+      },
+      {
+        "vertex": 4678,
+        "new_penetration_m": 0.04636055374145509
+      },
+      {
+        "vertex": 6763,
+        "new_penetration_m": 0.046308623790740966
+      },
+      {
+        "vertex": 6723,
+        "new_penetration_m": 0.04626430773735046
+      },
+      {
+        "vertex": 6762,
+        "new_penetration_m": 0.04586683416366577
+      },
+      {
+        "vertex": 4660,
+        "new_penetration_m": 0.045535104513168334
+      },
+      {
+        "vertex": 6955,
+        "new_penetration_m": 0.0450754930973053
+      }
+    ],
+    "baseline_bounds_m": {
+      "x": [
+        -0.37942007184028625,
+        0.2424868494272232
+      ],
+      "y": [
+        -0.11438984423875809,
+        0.17431800067424774
+      ],
+      "z": [
+        -0.5003676414489746,
+        -0.30184152722358704
+      ]
+    },
+    "posed_bounds_m": {
+      "x": [
+        -0.1310735046863556,
+        0.24502193927764893
+      ],
+      "y": [
+        -0.11536803841590881,
+        0.1761540174484253
+      ],
+      "z": [
+        -0.5459555983543396,
+        -0.4890018403530121
+      ]
+    },
+    "dominant_bone_counts": {
+      "hind_l_paw": 80,
+      "hind_r_paw": 77,
+      "front_r_paw": 32,
+      "front_l_paw": 31,
+      "tail_4": 16
     }
   },
   "worst_vertex_influences": [
