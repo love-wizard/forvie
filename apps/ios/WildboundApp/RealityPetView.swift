@@ -246,6 +246,8 @@ final class RealityPetController: NSObject {
     private var mouthBlendShapeSetCount = 0
     private var mouthSampledPlayback: AnimationPlaybackController?
     private var mouthDrivenTimer: Timer?
+    private var backPatTrace: [String] = []
+    private var backPatTraceActive = false
     #endif
     private var lookBackAnimations: [PetLookBackMotion: AnimationResource] = [:]
     private var lookBackLoadRequests: [AnyCancellable] = []
@@ -1257,6 +1259,12 @@ final class RealityPetController: NSObject {
               reactionPlayback == nil else { return }
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
+        if !backPatTrace.isEmpty &&
+            (arguments.contains("-forestSpiritBackPatTrace") ||
+             arguments.contains("-forestSpiritTimedBackPatInterruptionProbe")) {
+            view?.accessibilityValue = backPatTrace.joined(separator: " | ")
+            return
+        }
         view?.accessibilityValue = arguments.contains("-forestSpiritGreetBowPreview") &&
             previewAnimations[.greetBow] != nil
             ? "Greet bow preview ready"
@@ -1419,7 +1427,23 @@ final class RealityPetController: NSObject {
         return 2 * acos(alignment) * 180 / Float.pi
     }
 
+    #if DEBUG
+    private func recordBackPatTrace(_ event: String) {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("-forestSpiritBackPatTrace") ||
+              arguments.contains("-forestSpiritTimedBackPatInterruptionProbe") else { return }
+        backPatTrace.append(event)
+        view?.accessibilityValue = backPatTrace.joined(separator: " | ")
+    }
+    #endif
+
     private func stopReaction(restoreFace: Bool = true) {
+        #if DEBUG
+        if backPatTraceActive {
+            backPatTraceActive = false
+            recordBackPatTrace("back:interrupted")
+        }
+        #endif
         reactionID = UUID()
         if restoreFace { restoreOpenFace() }
         #if DEBUG
@@ -1600,6 +1624,12 @@ final class RealityPetController: NSObject {
         }
         view?.accessibilityValue = tailTouched ? "Tail tip touched, tail wagging" :
             bodyAcknowledgement ? "Body touched, looking over" : "Tail wagging"
+        #if DEBUG
+        if bodyAcknowledgement {
+            recordBackPatTrace("body:started")
+            recordBackPatTrace("body:duration:\(clip.definition.duration)")
+        }
+        #endif
         let currentReaction = UUID()
         reactionID = currentReaction
         var tailResponded = false
@@ -1622,12 +1652,22 @@ final class RealityPetController: NSObject {
             }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + max(0.3, clip.definition.duration) + 0.05) { [weak self] in
+            #if DEBUG
+            if bodyAcknowledgement, let self, self.reactionID != currentReaction {
+                self.recordBackPatTrace("body:callback-cancelled")
+            }
+            #endif
             guard let self, self.reactionID == currentReaction else { return }
             self.stopReaction()
             self.playIdleIfAllowed()
             self.view?.accessibilityValue = tailResponded
                 ? (tailTouched ? "Animated, tail tip motion complete" : "Animated, tail motion complete")
                 : "Animated, tail motion finished"
+            #if DEBUG
+            if bodyAcknowledgement {
+                self.recordBackPatTrace(tailResponded ? "body:complete" : "body:unverified")
+            }
+            #endif
         }
     }
 
@@ -1722,6 +1762,10 @@ final class RealityPetController: NSObject {
         reactionPlayback = animationOwner.playAnimation(
             backPatAnimation, transitionDuration: 0.18, startsPaused: false
         )
+        #if DEBUG
+        backPatTraceActive = true
+        recordBackPatTrace("back:started")
+        #endif
         view?.accessibilityValue = "Back touched, settling"
         let currentReaction = UUID()
         reactionID = currentReaction
@@ -1730,6 +1774,9 @@ final class RealityPetController: NSObject {
             if let closed = self.closedFaceTexture {
                 self.setFaceTexture(closed, isOpen: false)
             }
+            #if DEBUG
+            if !self.isOpenFace { self.recordBackPatTrace("back:closed") }
+            #endif
             SensoryFeedback.shared.purr()
             self.view?.accessibilityValue = "Back touched, eyes closed and purring"
         }
@@ -1739,6 +1786,9 @@ final class RealityPetController: NSObject {
                   let initialHead, let head = self.jointRotation(endingIn: "head") else { return }
             headResponded = self.jointChangeDegrees(from: initialHead, to: head) > 10
             if headResponded {
+                #if DEBUG
+                self.recordBackPatTrace("back:bowed")
+                #endif
                 self.view?.accessibilityValue = self.isOpenFace
                     ? "Back touched, head bowed but eyes unverified"
                     : "Back touched, eyes closed and relaxed head bowed"
@@ -1747,21 +1797,41 @@ final class RealityPetController: NSObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.78) { [weak self] in
             guard let self, self.reactionID == currentReaction else { return }
             self.restoreOpenFace()
+            #if DEBUG
+            if self.isOpenFace { self.recordBackPatTrace("back:recovered") }
+            #endif
         }
         DispatchQueue.main.asyncAfter(
             deadline: .now() + max(0.3, backPatAnimation.definition.duration) + 0.05
         ) { [weak self] in
             guard let self, self.reactionID == currentReaction else { return }
+            #if DEBUG
+            self.backPatTraceActive = false
+            #endif
             self.stopReaction()
             self.playIdleIfAllowed()
             self.view?.accessibilityValue = headResponded
                 ? "Animated, back pat complete" : "Animated, back pat unverified"
+            #if DEBUG
+            self.recordBackPatTrace(headResponded ? "back:complete" : "back:unverified")
+            #endif
             let recoveryID = self.reactionID
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
                 guard let self, self.reactionID == recoveryID else { return }
                 self.updateReadyStatus()
             }
         }
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-forestSpiritTimedBackPatInterruptionProbe") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.20) { [weak self] in
+                guard let self, self.reactionID == currentReaction, let view = self.view else { return }
+                let point = CGPoint(x: view.bounds.width * 0.45, y: view.bounds.height * 0.55)
+                self.touchBegan(point)
+                self.recordBackPatTrace("probe:zone:\(self.touchZone)")
+                self.touchEnded()
+            }
+        }
+        #endif
     }
 
     private func playRaisePawTouch() {

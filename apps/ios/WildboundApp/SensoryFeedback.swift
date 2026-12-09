@@ -53,12 +53,15 @@ final class SensoryFeedback {
 
     private var lastPetFeedback: TimeInterval = 0
     private var player: AVAudioPlayer?
+    private let audioQueue = DispatchQueue(label: "com.wildbound.pet-audio", qos: .userInitiated)
     private let hapticQueue = DispatchQueue(label: "com.wildbound.haptics", qos: .userInitiated)
     private var hapticEngine: CHHapticEngine?
     private let supportsCoreHaptics = CHHapticEngine.capabilitiesForHardware().supportsHaptics
 
     private init() {
-        try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
+        audioQueue.async {
+            try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
+        }
         if supportsCoreHaptics {
             hapticQueue.async { [weak self] in self?.prepareEngine() }
         }
@@ -151,12 +154,17 @@ final class SensoryFeedback {
 
     private func play(_ name: String) {
         guard soundEnabled, let url = Bundle.main.url(forResource: name, withExtension: "wav") else { return }
-        do {
-            player = try AVAudioPlayer(contentsOf: url)
-            player?.volume = 0.22
-            player?.play()
-        } catch {
-            // Sound is an optional layer; interaction continues without it.
+        audioQueue.async { [weak self] in
+            guard let self else { return }
+            do {
+                let next = try AVAudioPlayer(contentsOf: url)
+                next.volume = 0.22
+                self.player?.stop()
+                self.player = next
+                next.play()
+            } catch {
+                // Sound is optional; audio startup must not delay a gesture.
+            }
         }
     }
 }

@@ -1641,7 +1641,9 @@ final class LifeLabUITests: XCTestCase {
 
     func testTurnedBackTapSettlesWithClosedEyesAndRecovers() {
         let app = XCUIApplication()
-        app.launchArguments += ["-forestSpiritCuriousPreviewProbe", "-soundEnabled", "YES"]
+        app.launchArguments += ["-forestSpiritCuriousPreviewProbe", "-disableAmbientPetMotion",
+                                "-forestSpiritBackPatTrace",
+                                "-soundEnabled", "YES"]
         app.launch()
         let pet = app.otherElements["realForestSpirit"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
@@ -1660,17 +1662,13 @@ final class LifeLabUITests: XCTestCase {
         add(before)
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.37, dy: 0.46))
             .press(forDuration: 0.1)
-        let bow = NSPredicate(format: "value == %@",
-                              "Back touched, eyes closed and relaxed head bowed")
-        expectation(for: bow, evaluatedWith: pet)
-        waitForExpectations(timeout: 3)
-        let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        held.name = "Forest Spirit back pat closed eyes"
-        held.lifetime = .keepAlways
-        add(held)
-        let complete = NSPredicate(format: "value == %@", "Animated, back pat complete")
-        expectation(for: complete, evaluatedWith: pet)
-        waitForExpectations(timeout: 4)
+        Thread.sleep(forTimeInterval: 4.0)
+        let trace = pet.value as? String ?? ""
+        XCTAssertTrue(trace.contains("back:complete"), trace)
+        for stage in ["back:started", "back:closed", "back:bowed", "back:recovered",
+                      "back:complete"] {
+            XCTAssertTrue(trace.contains(stage), trace)
+        }
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         recovered.name = "Forest Spirit back pat recovered"
         recovered.lifetime = .keepAlways
@@ -1679,7 +1677,8 @@ final class LifeLabUITests: XCTestCase {
 
     func testBackPatClosedEyeHoldIsInterruptedByBodyTap() {
         let app = XCUIApplication()
-        app.launchArguments += ["-disableAmbientPetMotion", "-soundEnabled", "YES"]
+        app.launchArguments += ["-disableAmbientPetMotion",
+                                "-forestSpiritTimedBackPatInterruptionProbe", "-soundEnabled", "YES"]
         app.launch()
         let pet = app.otherElements["realForestSpirit"]
         XCTAssertTrue(pet.waitForExistence(timeout: 15))
@@ -1695,31 +1694,21 @@ final class LifeLabUITests: XCTestCase {
         waitForExpectations(timeout: 5)
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.37, dy: 0.46))
             .press(forDuration: 0.1)
-        expectation(for: NSPredicate(format: "value == %@",
-                                    "Back touched, eyes closed and relaxed head bowed"),
-                    evaluatedWith: pet)
-        waitForExpectations(timeout: 3)
-
-        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
-            .press(forDuration: 0.1)
-        expectation(for: NSPredicate(format: "value BEGINSWITH %@ OR value == %@",
-                                    "Body touched", "Animated, tail motion complete"),
-                    evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        // XCTest can take longer than the two-second clip to return from press.
+        // The app schedules a real controller body touch during the hold and
+        // records each stage in a persistent Debug accessibility value.
+        Thread.sleep(forTimeInterval: 4.0)
+        let trace = pet.value as? String ?? ""
+        XCTAssertTrue(trace.contains("body:complete"), trace)
+        for stage in ["back:started", "back:closed", "back:bowed", "probe:zone:body",
+                      "back:interrupted", "body:started", "body:complete"] {
+            XCTAssertTrue(trace.contains(stage), trace)
+        }
+        XCTAssertFalse(trace.contains("back:complete"), trace)
         let interrupted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         interrupted.name = "Forest Spirit back pat interrupted by body touch"
         interrupted.lifetime = .keepAlways
         add(interrupted)
-        expectation(for: NSPredicate(format: "value == %@", "Animated, tail motion complete"),
-                    evaluatedWith: pet)
-        waitForExpectations(timeout: 8)
-        Thread.sleep(forTimeInterval: 1.2)
-        XCTAssertNotEqual(pet.value as? String, "Animated, back pat complete",
-                          "The interrupted back pat must not report stale completion")
-        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        recovered.name = "Forest Spirit after back pat interruption"
-        recovered.lifetime = .keepAlways
-        add(recovered)
     }
 
     func testOppositeTurnTailTipKeepsHeldGaze() {
