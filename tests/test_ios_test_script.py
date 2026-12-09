@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
@@ -38,3 +39,18 @@ def test_ios_test_script_passes_optional_test_selector(tmp_path):
     env.pop("WILDBOUND_ONLY_TESTING")
     subprocess.run(["bash", "script/test.sh"], cwd=REPO, env=env, check=True)
     assert not any(arg.startswith("-only-testing:") for arg in json.loads(args_file.read_text()))
+
+
+def test_ios_test_scheme_runs_without_lldb_attachment():
+    project = (REPO / "apps/ios/project.yml").read_text()
+    scheme = project.split("\nschemes:\n", 1)[1]
+    assert "    test:\n      debugEnabled: false\n" in scheme
+    generated = ET.parse(
+        REPO / "apps/ios/Wildbound.xcodeproj/xcshareddata/xcschemes/Wildbound.xcscheme"
+    ).getroot()
+    test_action = generated.find("TestAction")
+    assert test_action is not None
+    assert test_action.attrib["selectedDebuggerIdentifier"] == ""
+    assert test_action.attrib["selectedLauncherIdentifier"] == (
+        "Xcode.IDEFoundation.Launcher.PosixSpawn"
+    )

@@ -101,6 +101,7 @@ schemes:
         WildboundTests: [test]
         WildboundUITests: [test]
     test:
+      debugEnabled: false
       targets:
         - WildboundTests
         - WildboundUITests
