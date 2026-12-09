@@ -60,8 +60,17 @@ def inspect(args):
         }
         if hit and hit_obj.original == mesh and 0 <= face < len(mesh.data.polygons):
             polygon = mesh.data.polygons[face]
+            vertex_ids = list(polygon.vertices)
+            rest_center = sum(
+                (mesh.matrix_world @ mesh.data.vertices[index].co for index in vertex_ids),
+                Vector((0, 0, 0)),
+            ) / len(vertex_ids)
+            row["visible_face_vertex_ids"] = vertex_ids
+            row["visible_face_rest_center_world_m"] = [
+                round(float(value), 6) for value in rest_center
+            ]
             influences = {}
-            for vertex_id in polygon.vertices:
+            for vertex_id in vertex_ids:
                 for group in mesh.data.vertices[vertex_id].groups:
                     name = mesh.vertex_groups[group.group].name
                     influences[name] = influences.get(name, 0) + group.weight / len(polygon.vertices)

@@ -20,6 +20,16 @@
       "first_mesh": "WB_FS_v1.0_continuous_mobile_probe",
       "first_face": 13544,
       "joint_to_visible_skin_m": 0.207382,
+      "visible_face_vertex_ids": [
+        5895,
+        5890,
+        5898
+      ],
+      "visible_face_rest_center_world_m": [
+        -0.15103,
+        -0.089432,
+        -0.185297
+      ],
       "visible_face_weights": {
         "hind_r_upper": 0.535436,
         "hind_r_lower": 0.197116,
@@ -47,6 +57,16 @@
       "first_mesh": "WB_FS_v1.0_continuous_mobile_probe",
       "first_face": 14515,
       "joint_to_visible_skin_m": -0.099131,
+      "visible_face_vertex_ids": [
+        6866,
+        6859,
+        6896
+      ],
+      "visible_face_rest_center_world_m": [
+        -0.153969,
+        -0.019031,
+        -0.272143
+      ],
       "visible_face_weights": {
         "hind_r_lower": 0.258798,
         "hind_l_lower": 0.173688,

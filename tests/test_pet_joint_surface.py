@@ -43,5 +43,8 @@ def test_versioned_jump_candidate_exposes_hind_knee_surface_gap(tmp_path):
     near_knee = next(row for row in report["joints"] if row["bone"] == "hind_r_upper")
     assert near_knee["joint_to_visible_skin_m"] < -0.05
     assert near_knee["visible_face_weights"]["hind_r_lower"] > 0.2
+    assert near_knee["first_face"] == 14515
+    assert len(near_knee["visible_face_vertex_ids"]) == 3
+    assert abs(near_knee["visible_face_rest_center_world_m"][1]) < 0.03
     far_knee = next(row for row in report["joints"] if row["bone"] == "hind_l_upper")
     assert far_knee["visible_face_weights"]["hind_r_upper"] > 0.5
