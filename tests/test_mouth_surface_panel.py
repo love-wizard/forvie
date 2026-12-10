@@ -3,6 +3,7 @@
 import json
 import shutil
 import subprocess
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +54,54 @@ def test_extracted_mouth_panel_preserves_neutral_face_and_budget(tmp_path):
         before = rgb(source_frames / f"mouth-{view}-neutral.png")
         after = rgb(candidate_frames / f"mouth-{view}-neutral.png")
         assert np.abs(before - after).mean() < .01
+
+
+def test_connected_face_preserves_neutral_and_idle_deformation(tmp_path):
+    if not shutil.which("blender"):
+        pytest.skip("Blender CLI is unavailable")
+    source = CASE / "mouth-panel-neutral-v2-extract.blend"
+    connected = tmp_path / "connected.blend"
+    blender("build_connected_face_base.py", source, connected)
+    audit = json.loads(connected.with_suffix(".json").read_text())
+    assert audit["welded_vertices"] == 7323
+    assert audit["triangles"] == 14958
+    assert audit["boundary_edges"] == audit["nonmanifold_edges"] == 0
+    deformation_report = tmp_path / "deformation.json"
+    blender("compare_connected_face_deformation.py", source, connected,
+            deformation_report)
+    deformation = json.loads(deformation_report.read_text())
+    assert deformation["max_world_error_m"] < 1e-5
+
+    source_frames, connected_frames = tmp_path / "source", tmp_path / "connected"
+    blender("render_mouth_open.py", source, source_frames, "--phone-frame",
+            "--neutral-only")
+    blender("render_mouth_open.py", connected, connected_frames,
+            "--phone-frame", "--neutral-only")
+    for view in ("front", "side"):
+        difference = np.abs(rgb(source_frames / f"mouth-{view}-neutral.png") -
+                            rgb(connected_frames / f"mouth-{view}-neutral.png"))
+        assert difference.max() <= 2
+        assert difference.mean() < .001
+
+    if all(shutil.which(tool) for tool in ("usdzip", "usdchecker", "usdcat")):
+        usdz = tmp_path / "connected.usdz"
+        blender("export_mouth_panel_usdz.py", connected, usdz,
+                "--connected-face")
+        with zipfile.ZipFile(usdz) as package:
+            textures = sorted(name for name in package.namelist()
+                              if name.startswith("textures/") and name.endswith(".png"))
+        assert textures == [
+            "textures/WB-forest-spirit-face-atlas.png",
+            "textures/WB-forest-spirit-mouth-panel.png",
+            "textures/WB-mobile-nearest-color.png",
+        ]
+        usd = subprocess.run(["usdcat", str(usdz)], capture_output=True, text=True)
+        assert usd.returncode == 0, usd.stderr
+        for texture in textures:
+            assert f"@./{texture}@" in usd.stdout
+        checked = subprocess.run(["usdchecker", "--arkit", str(usdz)],
+                                 capture_output=True, text=True)
+        assert checked.returncode == 0, checked.stdout + checked.stderr
 
 
 def test_painted_oval_probe_exposes_side_stain(tmp_path):

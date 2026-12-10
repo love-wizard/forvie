@@ -1,0 +1,21 @@
+{
+  "source": "art/forest01/candidates/expression-mouth-v1/mouth-panel-neutral-v2-extract.blend",
+  "candidate": "art/forest01/candidates/expression-mouth-v1/review-connected-face-base-v1/connected-face-base-v1.blend",
+  "frames": [
+    1,
+    61,
+    121,
+    181,
+    241
+  ],
+  "matched_unique_vertices": 7323,
+  "max_source_seam_error_m": 0.0,
+  "per_frame_max_world_error_m": {
+    "1": 2.9802322387695312e-08,
+    "61": 2.9802322387695312e-08,
+    "121": 2.9802322387695312e-08,
+    "181": 2.9802322387695312e-08,
+    "241": 2.9802322387695312e-08
+  },
+  "max_world_error_m": 2.9802322387695312e-08
+}

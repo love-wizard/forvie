@@ -10,16 +10,19 @@ import bpy
 
 
 source, target = map(Path, sys.argv[sys.argv.index("--") + 1:][:2])
+connected_face = "--connected-face" in sys.argv
 assert target.suffix == ".usdz"
 target.parent.mkdir(parents=True, exist_ok=True)
 payload = target.with_suffix(".usdc")
 bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
 arm = next(obj for obj in bpy.data.objects if obj.type == "ARMATURE")
-meshes = [bpy.data.objects[name] for name in (
+mesh_names = (
     "WB_FS_v1.0_continuous_mobile_probe",
     "WB_FS_continuous_face_panel",
     "WB_FS_mouth_surface_panel_candidate",
-)]
+)
+meshes = [bpy.data.objects[mesh_names[0]]] if connected_face else [
+    bpy.data.objects[name] for name in mesh_names]
 triangles = sum(len(polygon.vertices) - 2 for obj in meshes
                 for polygon in obj.data.polygons)
 assert triangles == 14_958 and len(arm.data.bones) == 31
@@ -28,13 +31,22 @@ texture_dir.mkdir(exist_ok=True)
 texture_names = ("WB-mobile-nearest-color.png", "WB-forest-spirit-face-atlas.png",
                  "WB-forest-spirit-mouth-panel.png")
 textures = []
-for obj, filename in zip(meshes, texture_names):
-    material = obj.data.materials[0]
+materials = list(meshes[0].data.materials) if connected_face else [
+    obj.data.materials[0] for obj in meshes]
+assert len(materials) == len(texture_names)
+for material, filename in zip(materials, texture_names):
     assert material.use_nodes
     images = [node.image for node in material.node_tree.nodes
               if node.type == "TEX_IMAGE" and node.image]
-    assert len(images) == 1, (obj.name, len(images))
-    image = images[0]
+    assert len(images) == 1, (material.name, len(images))
+    # Body and the extracted mouth can share one Blender Image datablock.
+    # Give each material its own export copy so setting the second filepath
+    # cannot silently rewrite the first material's USD texture reference.
+    image = images[0].copy()
+    image.name = filename
+    for node in material.node_tree.nodes:
+        if node.type == "TEX_IMAGE" and node.image is images[0]:
+            node.image = image
     destination = texture_dir / filename
     existing = Path(bpy.path.abspath(image.filepath)) if image.filepath else None
     if existing and existing.is_file():
@@ -65,6 +77,7 @@ subprocess.run([shutil.which("usdzip") or "usdzip", "-a", payload.name, target.n
 assert target.is_file() and target.stat().st_size > 0
 report = {
     "source": str(source), "meshes": [obj.name for obj in meshes],
+    "connected_face": connected_face,
     "triangles": triangles, "bones": len(arm.data.bones), "textures": textures,
     "usd_export": sorted(result), "bytes": target.stat().st_size,
     "status": "simulator_review_pending",

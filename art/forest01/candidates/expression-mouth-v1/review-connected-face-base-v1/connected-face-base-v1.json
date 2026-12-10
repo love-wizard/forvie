@@ -1,0 +1,23 @@
+{
+  "source": "art/forest01/candidates/expression-mouth-v1/mouth-panel-neutral-v2-extract.blend",
+  "target": "art/forest01/candidates/expression-mouth-v1/review-connected-face-base-v1/connected-face-base-v1.blend",
+  "joined_vertices": 7395,
+  "welded_vertices": 7323,
+  "merged_vertices": 72,
+  "triangles": 14958,
+  "bones": 31,
+  "materials": [
+    "WB mobile nearest-surface material",
+    "WB Forest Spirit face material",
+    "WB mouth panel neutral candidate"
+  ],
+  "shape_keys": [
+    "Basis",
+    "Breathe"
+  ],
+  "max_duplicate_breathe_delta_m": 0.0,
+  "max_duplicate_weight_delta": 0.0,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "status": "connected_neutral_candidate"
+}
