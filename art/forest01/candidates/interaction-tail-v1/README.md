@@ -1,0 +1,7 @@
+# Forest Spirit tail-tip touch review
+
+Status: integrated gesture and animation resource, **visual candidate**. The iPhone simulator test `testTurnedTailTipTapWagsTailAndReturnsToIdle` passed 1/1 on 2026-12-10. It turns the pet to expose the tail, taps the visible tip, observes the tail-tip response, and waits for idle recovery. This proves that this tested gesture path is wired; it does not establish physical-device touch or production animation quality.
+
+I inspected the same test's [before](phone-review/tail-before.png) and [response](phone-review/tail-response.png) phone screenshots, plus the [normal-speed action excerpt](phone-review/integrated-tail-tip-action.mp4) and [frame sheet](phone-review/integrated-tail-tip-sheet.jpg). The outer leaf cluster moves and returns while the feet remain planted. At normal phone size the shift is modest, and the on-screen dialogue draws more attention than the tail. Keep the action visually unaccepted until the tip motion reads clearly in continuous playback without exposing an unattractive pale underside or disrupting the held head pose. Repeat the actual tap, interruption and haptic checks on a physical iPhone.
+
+The existing `tail-touch-v1` and paired `tail-touch-held` editable sources remain the authoring baseline. Do not increase tail rotation solely to improve a joint-angle metric; compare the whole silhouette and underside at front, side and three-quarter angles before changing the bundled resource.
