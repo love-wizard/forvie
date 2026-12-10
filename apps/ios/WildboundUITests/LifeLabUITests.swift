@@ -1599,6 +1599,46 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
     }
 
+    func testSideBodyTapTurnsHeadAndReturnsToIdle() {
+        reviewIntegratedBodyTapAtAngle("-forestSpiritBodyTapAckSidePreview", label: "side")
+    }
+
+    func testQuarterBodyTapTurnsHeadAndReturnsToIdle() {
+        reviewIntegratedBodyTapAtAngle("-forestSpiritBodyTapAckQuarterPreview", label: "quarter")
+    }
+
+    private func reviewIntegratedBodyTapAtAngle(_ angle: String, label: String) {
+        let app = XCUIApplication()
+        app.launchArguments += ["-disableAmbientPetMotion", angle]
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Integrated body tap \(label) before"
+        before.lifetime = .keepAlways
+        add(before)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
+            .press(forDuration: 0.1)
+        expectation(for: NSPredicate(format: "value == %@", "Body touched, head responded"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let responding = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        responding.name = "Integrated body tap \(label) head response"
+        responding.lifetime = .keepAlways
+        add(responding)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, tail motion complete"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 5)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Integrated body tap \(label) recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     func testTurnedTailTipTapWagsTailAndReturnsToIdle() {
         let app = XCUIApplication()
         app.launch()
