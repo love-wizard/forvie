@@ -174,6 +174,22 @@ def test_motion_build_rejects_a_compiler_that_exits_without_outputs(tmp_path):
     assert "did not produce a Blend" in result.stderr
 
 
+def test_motion_build_does_not_overwrite_recipe_with_compiler_report(tmp_path):
+    recipe = tmp_path / "tail-reaction.json"
+    original = '{"clips": [], "sentinel": "keep this recipe"}\n'
+    recipe.write_text(original)
+    result = subprocess.run(
+        [str(ROOT / "script/build-pet-motions.sh"), str(SOURCE), str(PROFILE),
+         str(recipe), str(tmp_path / "tail-reaction.blend"), str(tmp_path / "review")],
+        env={"BLENDER_BIN": "/usr/bin/true", "PATH": "/usr/bin:/bin"},
+        capture_output=True, text=True, timeout=10,
+    )
+    assert result.returncode != 0
+    assert "compiler report would overwrite the motion recipe" in result.stderr
+    assert recipe.read_text() == original
+    assert not (tmp_path / "tail-reaction.blend").exists()
+
+
 def test_held_tail_recipe_preserves_each_look_back_pose():
     recipe = json.loads((ROOT / "art/forest01/candidates/interaction-tail-v1/"
                          "tail-touch-held-recipe-v1.json").read_text())
