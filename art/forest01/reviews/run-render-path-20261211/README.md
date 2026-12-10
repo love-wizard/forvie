@@ -1,0 +1,16 @@
+# Forest Spirit run presentation isolation, 2026-12-11
+
+**Decision: no production run.** The [editable 25-frame action](run-fold-v21-baked.blend) still reads as repeated bouncing with straight-looking hind legs. This check isolates why a changing animation can appear frozen on the iPhone simulator; it does not approve the gait, mesh or runtime fallback.
+
+The self-contained skinned USDZ from that action produced visibly different [OpenUSD frames 1, 9, 18 and 25](usd-skinned-frames.jpg). A separate package added two bright spheres weighted to the front upper-leg bones. In an isolated Debug iOS build, the package hash matched the installed resource, the selected animation owner was a `ModelEntity` with 31 joints, and the front-leg `jointTransforms` rotated in 0.1-second samples during playback. In the [phone recording](skinned-marker-phone.mp4), the leg and bright marker stayed visually fixed. Thus neither an unchanged exported USD animation nor selection of a jointless animation owner explains this particular frozen image. The exact RealityKit import or skin update failure remains unidentified.
+
+An [earlier two-frame render-path probe](../../candidates/locomotion-v1/simulator-review-v21-render-path/README.md) had also shown brief motion followed by a held image. This check extends that diagnosis to the full 25-frame cycle and compares component replacement with visibility switching. `script/export-pet-mesh-sequence.py` baked all evaluated poses into one 19.0 MB USDZ. Each static frame has 7,323 vertices and 14,958 triangles; the [export report](mesh-sequence-report.json) records displacement from frame 1. An isolated Debug view loaded all frames and tried two 30 Hz display methods:
+
+| Method | Phone evidence | Result |
+| --- | --- | --- |
+| Enable one `PetFrame` entity at a time | [normal-speed clip](entity-toggle-phone.mp4), [one-cycle source frames](entity-toggle-cycle.jpg) | The poses become visible, but updates are irregular and look stepped. |
+| Keep one entity visible and replace its `ModelComponent` | [normal-speed clip](model-swap-phone.mp4), [onset frames](model-swap-onset.jpg) | The first seconds change more often, then the visible pose freezes while the app remains open. |
+
+For a fixed pet crop sampled from the recordings at 30 fps, the entity-toggle trial had eight large image changes in a two-second steady interval (video PTS 24–26 s). The model-swap trial had 22 in its first two seconds after load (14–16 s) and zero in a later two-second interval (18–20 s). These are rendered-image observations, not a device frame-time benchmark. Simulator process RSS was about 393 MB in the entity-toggle preview versus 359 MB in the normal view; those states are not controlled enough to claim a production memory delta. No physical iPhone test was run.
+
+The experiments used a disposable worktree and did not modify the formal `ForestSpirit.usdz`, `ForestSpiritRunMainPreview.usdz`, gameplay or Release resources. The reusable test order is: render the actual USD frames; identify the RealityKit animation owner and sampled joints; record normal-speed phone output; use a static pose sequence only to separate animation data from renderer presentation. Do not promote frame swapping without smooth playback, interruption, memory, device and gait-quality gates.
