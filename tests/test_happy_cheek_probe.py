@@ -67,3 +67,17 @@ def test_happy_cheek_matches_split_face_seams_and_preserves_neutral(tmp_path):
     closed_face = image(closed / "happycheek-front-neutral.png")
     assert np.abs(open_face[290:470, 180:555] - closed_face[290:470, 180:555]).mean() > 1
     assert np.abs(open_face[485:585, 300:500] - closed_face[485:585, 300:500]).mean() > .1
+
+
+def test_profile_puff_probe_keeps_neutral_and_matching_seams(tmp_path):
+    if not shutil.which("blender"):
+        pytest.skip("Blender CLI is unavailable")
+    candidate = tmp_path / "profile-puff.blend"
+    blender("build_happy_cheek_eye_probe.py", SOURCE, candidate,
+            "--profile-puff")
+    report = json.loads(candidate.with_suffix(".json").read_text())
+    assert report["profile_puff"] is True
+    assert report["rest_positions_unchanged"]
+    assert report["matching_seam_max_error_m"] < 1e-5
+    assert report["triangles"] == 14_958 and report["bones"] == 31
+    assert .025 < report["max_displacement_m"] < .04

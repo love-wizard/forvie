@@ -123,7 +123,9 @@ def test_review_smile_profiles_preserve_neutral_texture(tmp_path):
     for name, flags in (("original", ()), ("bold", ("--bold-smile",)),
                         ("balanced", ("--balanced-smile",)),
                         ("surface_facing", ("--surface-facing-smile",)),
-                        ("surface_facing_bold", ("--bold-smile", "--surface-facing-smile"))):
+                        ("surface_facing_bold", ("--bold-smile", "--surface-facing-smile")),
+                        ("side_corner", ("--bold-smile", "--surface-facing-smile",
+                                         "--side-corner"))):
         target = tmp_path / name / "smile.blend"
         target.parent.mkdir()
         blender("bake_mouth_smile_probe.py", source, target, *flags)
@@ -135,9 +137,12 @@ def test_review_smile_profiles_preserve_neutral_texture(tmp_path):
     smile_name = "mouth-panel-smile-atlas-v2.png"
     baseline_neutral = rgb(outputs["original"] / neutral_name)
     baseline_smile = rgb(outputs["original"] / smile_name)
-    for name in ("bold", "balanced", "surface_facing", "surface_facing_bold"):
+    for name in ("bold", "balanced", "surface_facing", "surface_facing_bold",
+                 "side_corner"):
         assert np.array_equal(rgb(outputs[name] / neutral_name), baseline_neutral)
         assert not np.array_equal(rgb(outputs[name] / smile_name), baseline_smile)
+    assert not np.array_equal(rgb(outputs["side_corner"] / smile_name),
+                              rgb(outputs["surface_facing_bold"] / smile_name))
     bold_darkening = np.maximum(0, baseline_neutral - rgb(outputs["bold"] / smile_name)).sum()
     facing_darkening = np.maximum(
         0, baseline_neutral - rgb(outputs["surface_facing_bold"] / smile_name)

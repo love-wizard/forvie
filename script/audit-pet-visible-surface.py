@@ -2,9 +2,10 @@
 
 Usage: blender --python-exit-code 1 -b --python script/audit-pet-visible-surface.py -- SOURCE.blend REGION.json REPORT.json
 
-REGION.json specifies mesh_names, origin_x, y_range, z_range and step_m in
-Blender world coordinates. Rays travel along -X. This is a diagnostic for
-choosing a visible layer before remodeling a generated mouth or eye.
+REGION.json specifies mesh_names and step_m in Blender world coordinates.
+For the default front view, give origin_x, y_range and z_range; rays travel
+along -X. For a side view, set ray_axis to "y" and give origin_y, x_range and
+z_range; rays travel along +Y. This chooses the visible layer before remodeling.
 """
 
 import json
@@ -52,26 +53,33 @@ def inspect(source, region):
     step = float(region["step_m"])
     if step <= 0:
         raise ValueError("step_m must be positive")
-    y_range, z_range = region["y_range"], region["z_range"]
-    ny, nz = sample_count(y_range, step), sample_count(z_range, step)
+    axis = region.get("ray_axis", "x")
+    if axis not in ("x", "y"):
+        raise ValueError("ray_axis must be x or y")
+    horizontal = "y" if axis == "x" else "x"
+    horizontal_range, z_range = region[f"{horizontal}_range"], region["z_range"]
+    nh, nz = sample_count(horizontal_range, step), sample_count(z_range, step)
+    direction = Vector((-1, 0, 0)) if axis == "x" else Vector((0, 1, 0))
+    depth_key = f"depth_{axis}_m"
     samples = []
     for zi in range(nz):
         row = []
         z = z_range[0] + zi * step
-        for yi in range(ny):
-            y = y_range[0] + yi * step
-            origin = Vector((region["origin_x"], y, z))
+        for hi in range(nh):
+            h = horizontal_range[0] + hi * step
+            origin = (Vector((region["origin_x"], h, z)) if axis == "x" else
+                      Vector((h, region["origin_y"], z)))
             nearest = None
             for obj in meshes:
                 local_origin = obj.matrix_world.inverted() @ origin
                 local_direction = (obj.matrix_world.inverted().to_3x3()
-                                   @ Vector((-1, 0, 0))).normalized()
+                                   @ direction).normalized()
                 hit, local_point, _, face_index = obj.ray_cast(
                     local_origin, local_direction)
                 if not hit:
                     continue
                 world_point = obj.matrix_world @ local_point
-                distance = origin.x - world_point.x
+                distance = (world_point - origin).dot(direction)
                 if distance < 0 or (nearest and distance >= nearest[0]):
                     continue
                 polygon = obj.data.polygons[face_index]
@@ -80,34 +88,35 @@ def inspect(source, region):
                     "mesh": obj.name,
                     "material": material.name if material else None,
                     "face_index": face_index,
-                    "depth_x_m": round(float(world_point.x), 6),
+                    depth_key: round(float(world_point.x if axis == "x" else
+                                           world_point.y), 6),
                     "uv": uv_at(obj, face_index, local_point),
                 })
             row.append(nearest[1] if nearest else None)
         samples.append(row)
     edges = []
     for zi in range(nz):
-        for yi in range(ny):
-            a = samples[zi][yi]
+        for hi in range(nh):
+            a = samples[zi][hi]
             if a is None:
                 continue
-            for other_z, other_y in ((zi + 1, yi), (zi, yi + 1)):
-                if other_z >= nz or other_y >= ny:
+            for other_z, other_h in ((zi + 1, hi), (zi, hi + 1)):
+                if other_z >= nz or other_h >= nh:
                     continue
-                b = samples[other_z][other_y]
+                b = samples[other_z][other_h]
                 if b is None:
                     continue
                 uv_gap = (math.dist(a["uv"], b["uv"])
                           if a["uv"] is not None and b["uv"] is not None else None)
-                depth_gap = abs(a["depth_x_m"] - b["depth_x_m"])
+                depth_gap = abs(a[depth_key] - b[depth_key])
                 if a["mesh"] != b["mesh"] or depth_gap > 0.015 or (
                         uv_gap is not None and uv_gap > 0.08):
-                    edges.append({"a": [yi, zi], "b": [other_y, other_z],
+                    edges.append({"a": [hi, zi], "b": [other_h, other_z],
                                   "mesh_change": a["mesh"] != b["mesh"],
                                   "depth_gap_m": round(depth_gap, 6),
                                   "uv_gap": round(uv_gap, 6) if uv_gap is not None else None})
     return {"source": str(source), "region": region,
-            "grid": {"y_count": ny, "z_count": nz, "hit_count": sum(
+            "grid": {f"{horizontal}_count": nh, "z_count": nz, "hit_count": sum(
                 item is not None for row in samples for item in row)},
             "samples": samples, "discontinuities": edges}
 

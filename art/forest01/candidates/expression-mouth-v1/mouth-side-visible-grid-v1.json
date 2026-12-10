@@ -1,0 +1,12 @@
+{
+  "mesh_names": [
+    "WB_FS_v1.0_continuous_mobile_probe",
+    "WB_FS_continuous_face_panel",
+    "WB_FS_mouth_surface_panel_candidate"
+  ],
+  "ray_axis": "y",
+  "origin_y": -0.5,
+  "x_range": [0.28, 0.42],
+  "z_range": [0.06, 0.14],
+  "step_m": 0.005
+}

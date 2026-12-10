@@ -1,0 +1,4436 @@
+{
+  "source": "art/forest01/candidates/expression-mouth-v1/mouth-panel-neutral-v2-extract.blend",
+  "region": {
+    "mesh_names": [
+      "WB_FS_v1.0_continuous_mobile_probe",
+      "WB_FS_continuous_face_panel",
+      "WB_FS_mouth_surface_panel_candidate"
+    ],
+    "ray_axis": "y",
+    "origin_y": -0.5,
+    "x_range": [
+      0.28,
+      0.42
+    ],
+    "z_range": [
+      0.06,
+      0.14
+    ],
+    "step_m": 0.005
+  },
+  "grid": {
+    "x_count": 29,
+    "z_count": 17,
+    "hit_count": 327
+  },
+  "samples": [
+    [
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8378,
+        "depth_y_m": -0.098427,
+        "uv": [
+          0.111182,
+          0.465588
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8378,
+        "depth_y_m": -0.09674,
+        "uv": [
+          0.110057,
+          0.467011
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8378,
+        "depth_y_m": -0.095054,
+        "uv": [
+          0.108932,
+          0.468433
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8378,
+        "depth_y_m": -0.093367,
+        "uv": [
+          0.107808,
+          0.469855
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8378,
+        "depth_y_m": -0.09168,
+        "uv": [
+          0.106683,
+          0.471277
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1237,
+        "depth_y_m": -0.08904,
+        "uv": [
+          0.105702,
+          0.472935
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1237,
+        "depth_y_m": -0.082556,
+        "uv": [
+          0.105301,
+          0.475543
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1239,
+        "depth_y_m": -0.075976,
+        "uv": [
+          0.104913,
+          0.478175
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1239,
+        "depth_y_m": -0.069232,
+        "uv": [
+          0.104551,
+          0.480847
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1239,
+        "depth_y_m": -0.062487,
+        "uv": [
+          0.104188,
+          0.48352
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.118829,
+        "uv": [
+          0.107407,
+          0.459896
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.116593,
+        "uv": [
+          0.106365,
+          0.461454
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.114357,
+        "uv": [
+          0.105323,
+          0.463012
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.112122,
+        "uv": [
+          0.104282,
+          0.46457
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.109886,
+        "uv": [
+          0.10324,
+          0.466127
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.10765,
+        "uv": [
+          0.102198,
+          0.467685
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.105415,
+        "uv": [
+          0.101156,
+          0.469243
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.103179,
+        "uv": [
+          0.100114,
+          0.470801
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.100906,
+        "uv": [
+          0.099078,
+          0.472368
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.098588,
+        "uv": [
+          0.098049,
+          0.473946
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.09627,
+        "uv": [
+          0.097019,
+          0.475525
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 26,
+        "depth_y_m": -0.091327,
+        "uv": [
+          0.096385,
+          0.477752
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 26,
+        "depth_y_m": -0.085881,
+        "uv": [
+          0.095827,
+          0.480103
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 26,
+        "depth_y_m": -0.080435,
+        "uv": [
+          0.095269,
+          0.482455
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 28,
+        "depth_y_m": -0.073467,
+        "uv": [
+          0.09494,
+          0.485183
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1254,
+        "depth_y_m": -0.126121,
+        "uv": [
+          0.105608,
+          0.457444
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1254,
+        "depth_y_m": -0.125219,
+        "uv": [
+          0.104365,
+          0.458672
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.123147,
+        "uv": [
+          0.103299,
+          0.46019
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.120911,
+        "uv": [
+          0.102257,
+          0.461748
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.118676,
+        "uv": [
+          0.101215,
+          0.463306
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.11644,
+        "uv": [
+          0.100173,
+          0.464864
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.114204,
+        "uv": [
+          0.099131,
+          0.466421
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.11189,
+        "uv": [
+          0.098101,
+          0.467999
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.109572,
+        "uv": [
+          0.097072,
+          0.469577
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.107254,
+        "uv": [
+          0.096042,
+          0.471155
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.104936,
+        "uv": [
+          0.095013,
+          0.472733
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.102618,
+        "uv": [
+          0.093984,
+          0.474312
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.1003,
+        "uv": [
+          0.092954,
+          0.47589
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 17,
+        "depth_y_m": -0.097972,
+        "uv": [
+          0.091926,
+          0.47747
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 27,
+        "depth_y_m": -0.094671,
+        "uv": [
+          0.091045,
+          0.479292
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 13,
+        "depth_y_m": -0.085041,
+        "uv": [
+          0.091117,
+          0.482678
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 28,
+        "depth_y_m": -0.074155,
+        "uv": [
+          0.091378,
+          0.486374
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1254,
+        "depth_y_m": -0.132591,
+        "uv": [
+          0.103932,
+          0.455196
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1254,
+        "depth_y_m": -0.131689,
+        "uv": [
+          0.102689,
+          0.456424
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1254,
+        "depth_y_m": -0.130787,
+        "uv": [
+          0.101447,
+          0.457652
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.129701,
+        "uv": [
+          0.100232,
+          0.458926
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1256,
+        "depth_y_m": -0.127465,
+        "uv": [
+          0.09919,
+          0.460484
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.125192,
+        "uv": [
+          0.098154,
+          0.462051
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 15,
+        "depth_y_m": -0.122874,
+        "uv": [
+          0.097124,
+          0.463629
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 17,
+        "depth_y_m": -0.120496,
+        "uv": [
+          0.096104,
+          0.465222
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 17,
+        "depth_y_m": -0.117523,
+        "uv": [
+          0.095173,
+          0.466962
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 17,
+        "depth_y_m": -0.11455,
+        "uv": [
+          0.094242,
+          0.468703
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 17,
+        "depth_y_m": -0.111577,
+        "uv": [
+          0.093312,
+          0.470443
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 17,
+        "depth_y_m": -0.108604,
+        "uv": [
+          0.092381,
+          0.472183
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 5,
+        "depth_y_m": -0.104656,
+        "uv": [
+          0.091597,
+          0.474164
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 5,
+        "depth_y_m": -0.100703,
+        "uv": [
+          0.090814,
+          0.476147
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 22,
+        "depth_y_m": -0.098111,
+        "uv": [
+          0.089826,
+          0.477793
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 27,
+        "depth_y_m": -0.094587,
+        "uv": [
+          0.088978,
+          0.479669
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 27,
+        "depth_y_m": -0.089628,
+        "uv": [
+          0.088346,
+          0.4819
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 27,
+        "depth_y_m": -0.084669,
+        "uv": [
+          0.087715,
+          0.484131
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8374,
+        "depth_y_m": -0.136451,
+        "uv": [
+          0.10265,
+          0.453593
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8374,
+        "depth_y_m": -0.135758,
+        "uv": [
+          0.101376,
+          0.45477
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8374,
+        "depth_y_m": -0.135065,
+        "uv": [
+          0.100101,
+          0.455946
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 226,
+        "depth_y_m": -0.134369,
+        "uv": [
+          0.399574,
+          0.150324
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.132904,
+        "uv": [
+          0.40474,
+          0.161039
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 96,
+        "depth_y_m": -0.130886,
+        "uv": [
+          0.410584,
+          0.172239
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 17,
+        "depth_y_m": -0.128155,
+        "uv": [
+          0.095628,
+          0.461675
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 17,
+        "depth_y_m": -0.125181,
+        "uv": [
+          0.094697,
+          0.463415
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 17,
+        "depth_y_m": -0.122208,
+        "uv": [
+          0.093766,
+          0.465155
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 5,
+        "depth_y_m": -0.118775,
+        "uv": [
+          0.092905,
+          0.467009
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 5,
+        "depth_y_m": -0.114822,
+        "uv": [
+          0.092122,
+          0.468992
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 5,
+        "depth_y_m": -0.110869,
+        "uv": [
+          0.091339,
+          0.470974
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 5,
+        "depth_y_m": -0.106915,
+        "uv": [
+          0.090556,
+          0.472957
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 22,
+        "depth_y_m": -0.103943,
+        "uv": [
+          0.089625,
+          0.474697
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 22,
+        "depth_y_m": -0.101353,
+        "uv": [
+          0.088637,
+          0.476342
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 22,
+        "depth_y_m": -0.098762,
+        "uv": [
+          0.087648,
+          0.477988
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 27,
+        "depth_y_m": -0.094503,
+        "uv": [
+          0.086911,
+          0.480046
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 12,
+        "depth_y_m": -0.089816,
+        "uv": [
+          0.086239,
+          0.48221
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 8,
+        "depth_y_m": -0.08123,
+        "uv": [
+          0.263832,
+          0.962492
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8374,
+        "depth_y_m": -0.13914,
+        "uv": [
+          0.101544,
+          0.45228
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 8374,
+        "depth_y_m": -0.138447,
+        "uv": [
+          0.10027,
+          0.453456
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 226,
+        "depth_y_m": -0.137699,
+        "uv": [
+          0.38291,
+          0.143909
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.136428,
+        "uv": [
+          0.387944,
+          0.154578
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.134561,
+        "uv": [
+          0.393383,
+          0.165389
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 96,
+        "depth_y_m": -0.132627,
+        "uv": [
+          0.399007,
+          0.176377
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 96,
+        "depth_y_m": -0.130606,
+        "uv": [
+          0.40486,
+          0.187585
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_y_m": -0.128517,
+        "uv": [
+          0.410776,
+          0.198859
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_y_m": -0.124923,
+        "uv": [
+          0.418074,
+          0.21157
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 5,
+        "depth_y_m": -0.121035,
+        "uv": [
+          0.091864,
+          0.465802
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 5,
+        "depth_y_m": -0.117081,
+        "uv": [
+          0.091081,
+          0.467785
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 5,
+        "depth_y_m": -0.113128,
+        "uv": [
+          0.090298,
+          0.469767
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 22,
+        "depth_y_m": -0.109776,
+        "uv": [
+          0.089424,
+          0.471601
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 22,
+        "depth_y_m": -0.107185,
+        "uv": [
+          0.088436,
+          0.473247
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 25,
+        "depth_y_m": -0.104987,
+        "uv": [
+          0.087388,
+          0.474795
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 25,
+        "depth_y_m": -0.103695,
+        "uv": [
+          0.086204,
+          0.47612
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 10,
+        "depth_y_m": -0.099961,
+        "uv": [
+          0.085388,
+          0.478048
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 10,
+        "depth_y_m": -0.095239,
+        "uv": [
+          0.084721,
+          0.480221
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 8,
+        "depth_y_m": -0.089649,
+        "uv": [
+          0.264999,
+          0.964943
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 8,
+        "depth_y_m": -0.07192,
+        "uv": [
+          0.265186,
+          0.958757
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 226,
+        "depth_y_m": -0.141798,
+        "uv": [
+          0.361555,
+          0.126946
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 226,
+        "depth_y_m": -0.141029,
+        "uv": [
+          0.366247,
+          0.137494
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.139951,
+        "uv": [
+          0.371149,
+          0.148117
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.138085,
+        "uv": [
+          0.376588,
+          0.158928
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.136219,
+        "uv": [
+          0.382027,
+          0.169739
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.134353,
+        "uv": [
+          0.387466,
+          0.18055
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 96,
+        "depth_y_m": -0.132346,
+        "uv": [
+          0.393283,
+          0.191723
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_y_m": -0.129808,
+        "uv": [
+          0.39961,
+          0.203425
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_y_m": -0.126214,
+        "uv": [
+          0.406908,
+          0.216137
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_y_m": -0.12262,
+        "uv": [
+          0.414205,
+          0.228848
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_y_m": -0.119026,
+        "uv": [
+          0.421503,
+          0.24156
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 25,
+        "depth_y_m": -0.11585,
+        "uv": [
+          0.089187,
+          0.468445
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 25,
+        "depth_y_m": -0.114558,
+        "uv": [
+          0.088003,
+          0.46977
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 25,
+        "depth_y_m": -0.113266,
+        "uv": [
+          0.086819,
+          0.471095
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 25,
+        "depth_y_m": -0.111973,
+        "uv": [
+          0.085635,
+          0.472419
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 10,
+        "depth_y_m": -0.110301,
+        "uv": [
+          0.084508,
+          0.473838
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 11,
+        "depth_y_m": -0.105641,
+        "uv": [
+          0.083832,
+          0.475995
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 11,
+        "depth_y_m": -0.101297,
+        "uv": [
+          0.083108,
+          0.478074
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 6,
+        "depth_y_m": -0.096722,
+        "uv": [
+          0.082418,
+          0.48021
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 24,
+        "depth_y_m": -0.083747,
+        "uv": [
+          0.082994,
+          0.484424
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 23,
+        "depth_y_m": -0.071359,
+        "uv": [
+          0.083482,
+          0.488491
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 226,
+        "depth_y_m": -0.144359,
+        "uv": [
+          0.349583,
+          0.13108
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.143475,
+        "uv": [
+          0.354354,
+          0.141656
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.141609,
+        "uv": [
+          0.359793,
+          0.152467
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.139743,
+        "uv": [
+          0.365232,
+          0.163278
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.137876,
+        "uv": [
+          0.370671,
+          0.174089
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.13601,
+        "uv": [
+          0.37611,
+          0.1849
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 96,
+        "depth_y_m": -0.134086,
+        "uv": [
+          0.381705,
+          0.195861
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_y_m": -0.1311,
+        "uv": [
+          0.388444,
+          0.207991
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 213,
+        "depth_y_m": -0.127506,
+        "uv": [
+          0.395742,
+          0.220703
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_y_m": -0.12382,
+        "uv": [
+          0.402923,
+          0.233633
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_y_m": -0.120076,
+        "uv": [
+          0.410031,
+          0.2467
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 216,
+        "depth_y_m": -0.118021,
+        "uv": [
+          0.416136,
+          0.258297
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 216,
+        "depth_y_m": -0.117243,
+        "uv": [
+          0.421482,
+          0.268782
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 216,
+        "depth_y_m": -0.116465,
+        "uv": [
+          0.426829,
+          0.279267
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.115376,
+        "uv": [
+          0.432594,
+          0.289914
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 30,
+        "depth_y_m": -0.113688,
+        "uv": [
+          0.747517,
+          0.40573
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 30,
+        "depth_y_m": -0.111047,
+        "uv": [
+          0.746967,
+          0.407328
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 11,
+        "depth_y_m": -0.107952,
+        "uv": [
+          0.081404,
+          0.47578
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 6,
+        "depth_y_m": -0.103218,
+        "uv": [
+          0.080739,
+          0.477956
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 6,
+        "depth_y_m": -0.093498,
+        "uv": [
+          0.080824,
+          0.481364
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 23,
+        "depth_y_m": -0.07897,
+        "uv": [
+          0.081634,
+          0.485961
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 23,
+        "depth_y_m": -0.071513,
+        "uv": [
+          0.081379,
+          0.48881
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 226,
+        "depth_y_m": -0.146919,
+        "uv": [
+          0.337612,
+          0.135213
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.145133,
+        "uv": [
+          0.342997,
+          0.146005
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.143266,
+        "uv": [
+          0.348436,
+          0.156817
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.1414,
+        "uv": [
+          0.353875,
+          0.167628
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.139534,
+        "uv": [
+          0.359315,
+          0.178439
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.137668,
+        "uv": [
+          0.364754,
+          0.18925
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.135698,
+        "uv": [
+          0.370268,
+          0.200119
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_y_m": -0.132235,
+        "uv": [
+          0.37708,
+          0.21293
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_y_m": -0.128491,
+        "uv": [
+          0.384188,
+          0.225996
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_y_m": -0.124747,
+        "uv": [
+          0.391296,
+          0.239063
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_y_m": -0.121003,
+        "uv": [
+          0.398404,
+          0.25213
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 216,
+        "depth_y_m": -0.120164,
+        "uv": [
+          0.403786,
+          0.262668
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.119237,
+        "uv": [
+          0.409333,
+          0.273231
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.11759,
+        "uv": [
+          0.415856,
+          0.284168
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.115942,
+        "uv": [
+          0.422378,
+          0.295105
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.114294,
+        "uv": [
+          0.4289,
+          0.306042
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 30,
+        "depth_y_m": -0.111995,
+        "uv": [
+          0.745867,
+          0.406256
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 30,
+        "depth_y_m": -0.109354,
+        "uv": [
+          0.745317,
+          0.407854
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 14,
+        "depth_y_m": -0.10606,
+        "uv": [
+          0.744621,
+          0.40959
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 6,
+        "depth_y_m": -0.099994,
+        "uv": [
+          0.079145,
+          0.479109
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 6,
+        "depth_y_m": -0.090273,
+        "uv": [
+          0.079231,
+          0.482518
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 23,
+        "depth_y_m": -0.079125,
+        "uv": [
+          0.079532,
+          0.486279
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 95,
+        "depth_y_m": -0.148656,
+        "uv": [
+          0.326202,
+          0.139544
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.146532,
+        "uv": [
+          0.331828,
+          0.150499
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.144253,
+        "uv": [
+          0.337565,
+          0.16154
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.141974,
+        "uv": [
+          0.343302,
+          0.17258
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.139696,
+        "uv": [
+          0.349039,
+          0.183621
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.137147,
+        "uv": [
+          0.354968,
+          0.195273
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.134331,
+        "uv": [
+          0.361088,
+          0.207533
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.131514,
+        "uv": [
+          0.367208,
+          0.219793
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.128698,
+        "uv": [
+          0.373328,
+          0.232053
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 214,
+        "depth_y_m": -0.125674,
+        "uv": [
+          0.379669,
+          0.244493
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 216,
+        "depth_y_m": -0.123086,
+        "uv": [
+          0.38609,
+          0.256554
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.121451,
+        "uv": [
+          0.392595,
+          0.267485
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.119803,
+        "uv": [
+          0.399117,
+          0.278422
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.118155,
+        "uv": [
+          0.405639,
+          0.289359
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.116507,
+        "uv": [
+          0.412162,
+          0.300296
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 89,
+        "depth_y_m": -0.11486,
+        "uv": [
+          0.418684,
+          0.311233
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 30,
+        "depth_y_m": -0.112942,
+        "uv": [
+          0.744768,
+          0.405184
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 14,
+        "depth_y_m": -0.109885,
+        "uv": [
+          0.744125,
+          0.40687
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 14,
+        "depth_y_m": -0.106138,
+        "uv": [
+          0.743328,
+          0.408702
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 29,
+        "depth_y_m": -0.102033,
+        "uv": [
+          0.742452,
+          0.410611
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 29,
+        "depth_y_m": -0.09517,
+        "uv": [
+          0.740961,
+          0.413103
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 23,
+        "depth_y_m": -0.086736,
+        "uv": [
+          0.077684,
+          0.483749
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.148251,
+        "uv": [
+          0.316336,
+          0.145042
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.145972,
+        "uv": [
+          0.322073,
+          0.156082
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.143693,
+        "uv": [
+          0.327811,
+          0.167123
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.141404,
+        "uv": [
+          0.333555,
+          0.178186
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.138588,
+        "uv": [
+          0.339675,
+          0.190446
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.135771,
+        "uv": [
+          0.345795,
+          0.202706
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.132955,
+        "uv": [
+          0.351914,
+          0.214966
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 90,
+        "depth_y_m": -0.130076,
+        "uv": [
+          0.357969,
+          0.227289
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 90,
+        "depth_y_m": -0.126753,
+        "uv": [
+          0.363555,
+          0.240059
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 90,
+        "depth_y_m": -0.12343,
+        "uv": [
+          0.369141,
+          0.252829
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 215,
+        "depth_y_m": -0.121528,
+        "uv": [
+          0.375457,
+          0.264047
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 215,
+        "depth_y_m": -0.120111,
+        "uv": [
+          0.382022,
+          0.274735
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 215,
+        "depth_y_m": -0.118694,
+        "uv": [
+          0.388588,
+          0.285423
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 215,
+        "depth_y_m": -0.117277,
+        "uv": [
+          0.395153,
+          0.29611
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 215,
+        "depth_y_m": -0.11586,
+        "uv": [
+          0.401719,
+          0.306798
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 215,
+        "depth_y_m": -0.114443,
+        "uv": [
+          0.408284,
+          0.317485
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 218,
+        "depth_y_m": -0.112753,
+        "uv": [
+          0.415104,
+          0.328832
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 222,
+        "depth_y_m": -0.109656,
+        "uv": [
+          0.42247,
+          0.340723
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 222,
+        "depth_y_m": -0.106212,
+        "uv": [
+          0.429968,
+          0.352741
+        ]
+      },
+      {
+        "mesh": "WB_FS_mouth_surface_panel_candidate",
+        "material": "WB mouth panel neutral candidate",
+        "face_index": 14,
+        "depth_y_m": -0.102471,
+        "uv": [
+          0.741239,
+          0.409647
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1209,
+        "depth_y_m": -0.097305,
+        "uv": [
+          0.949334,
+          0.761452
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1209,
+        "depth_y_m": -0.092168,
+        "uv": [
+          0.947118,
+          0.760659
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.147691,
+        "uv": [
+          0.306582,
+          0.150625
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 224,
+        "depth_y_m": -0.145412,
+        "uv": [
+          0.312319,
+          0.161666
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.142845,
+        "uv": [
+          0.318261,
+          0.173359
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 220,
+        "depth_y_m": -0.140029,
+        "uv": [
+          0.324381,
+          0.18562
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 90,
+        "depth_y_m": -0.136809,
+        "uv": [
+          0.330076,
+          0.198286
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 90,
+        "depth_y_m": -0.133485,
+        "uv": [
+          0.335662,
+          0.211056
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 90,
+        "depth_y_m": -0.130162,
+        "uv": [
+          0.341248,
+          0.223827
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 90,
+        "depth_y_m": -0.126839,
+        "uv": [
+          0.346834,
+          0.236597
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 90,
+        "depth_y_m": -0.123516,
+        "uv": [
+          0.35242,
+          0.249367
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 215,
+        "depth_y_m": -0.120344,
+        "uv": [
+          0.358084,
+          0.261972
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 215,
+        "depth_y_m": -0.118927,
+        "uv": [
+          0.364649,
+          0.27266
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 218,
+        "depth_y_m": -0.117483,
+        "uv": [
+          0.371239,
+          0.283412
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 218,
+        "depth_y_m": -0.11578,
+        "uv": [
+          0.378072,
+          0.294791
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 218,
+        "depth_y_m": -0.114076,
+        "uv": [
+          0.384905,
+          0.30617
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 218,
+        "depth_y_m": -0.112372,
+        "uv": [
+          0.391738,
+          0.317549
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 218,
+        "depth_y_m": -0.110668,
+        "uv": [
+          0.398571,
+          0.328929
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 218,
+        "depth_y_m": -0.108964,
+        "uv": [
+          0.405404,
+          0.340308
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 222,
+        "depth_y_m": -0.107171,
+        "uv": [
+          0.412271,
+          0.35172
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 222,
+        "depth_y_m": -0.103727,
+        "uv": [
+          0.419769,
+          0.363738
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 91,
+        "depth_y_m": -0.100814,
+        "uv": [
+          0.427636,
+          0.374971
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 91,
+        "depth_y_m": -0.099993,
+        "uv": [
+          0.436957,
+          0.38311
+        ]
+      },
+      {
+        "mesh": "WB_FS_v1.0_continuous_mobile_probe",
+        "material": "WB mobile nearest-surface material",
+        "face_index": 1209,
+        "depth_y_m": -0.096775,
+        "uv": [
+          0.949016,
+          0.759419
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 223,
+        "depth_y_m": -0.14612,
+        "uv": [
+          0.296558,
+          0.157603
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 94,
+        "depth_y_m": -0.143034,
+        "uv": [
+          0.30197,
+          0.17001
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 94,
+        "depth_y_m": -0.139633,
+        "uv": [
+          0.307523,
+          0.182892
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 94,
+        "depth_y_m": -0.136233,
+        "uv": [
+          0.313077,
+          0.195773
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 94,
+        "depth_y_m": -0.132832,
+        "uv": [
+          0.31863,
+          0.208655
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 94,
+        "depth_y_m": -0.129432,
+        "uv": [
+          0.324184,
+          0.221536
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 94,
+        "depth_y_m": -0.126031,
+        "uv": [
+          0.329737,
+          0.234417
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 225,
+        "depth_y_m": -0.121921,
+        "uv": [
+          0.334641,
+          0.248272
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 225,
+        "depth_y_m": -0.116361,
+        "uv": [
+          0.338214,
+          0.264117
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 217,
+        "depth_y_m": -0.112533,
+        "uv": [
+          0.343014,
+          0.278132
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 217,
+        "depth_y_m": -0.112332,
+        "uv": [
+          0.350381,
+          0.288316
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 219,
+        "depth_y_m": -0.111722,
+        "uv": [
+          0.357802,
+          0.298679
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 219,
+        "depth_y_m": -0.11038,
+        "uv": [
+          0.36532,
+          0.309363
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 219,
+        "depth_y_m": -0.109038,
+        "uv": [
+          0.372838,
+          0.320047
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 219,
+        "depth_y_m": -0.107696,
+        "uv": [
+          0.380356,
+          0.330731
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 219,
+        "depth_y_m": -0.106353,
+        "uv": [
+          0.387875,
+          0.341415
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 219,
+        "depth_y_m": -0.105011,
+        "uv": [
+          0.395393,
+          0.352099
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 218,
+        "depth_y_m": -0.103471,
+        "uv": [
+          0.402536,
+          0.363163
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 91,
+        "depth_y_m": -0.10167,
+        "uv": [
+          0.409867,
+          0.374102
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 91,
+        "depth_y_m": -0.100849,
+        "uv": [
+          0.419188,
+          0.382241
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 91,
+        "depth_y_m": -0.100027,
+        "uv": [
+          0.428508,
+          0.39038
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 91,
+        "depth_y_m": -0.099205,
+        "uv": [
+          0.437828,
+          0.39852
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 223,
+        "depth_y_m": -0.140085,
+        "uv": [
+          0.284666,
+          0.17096
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 94,
+        "depth_y_m": -0.137482,
+        "uv": [
+          0.289861,
+          0.182639
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 94,
+        "depth_y_m": -0.134081,
+        "uv": [
+          0.295415,
+          0.195521
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 225,
+        "depth_y_m": -0.12924,
+        "uv": [
+          0.299648,
+          0.210379
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 225,
+        "depth_y_m": -0.123679,
+        "uv": [
+          0.303221,
+          0.226225
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 225,
+        "depth_y_m": -0.118118,
+        "uv": [
+          0.306794,
+          0.24207
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 225,
+        "depth_y_m": -0.112558,
+        "uv": [
+          0.310368,
+          0.257916
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 64,
+        "depth_y_m": -0.107174,
+        "uv": [
+          0.314138,
+          0.273573
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 64,
+        "depth_y_m": -0.10211,
+        "uv": [
+          0.318265,
+          0.288891
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 44,
+        "depth_y_m": -0.099657,
+        "uv": [
+          0.32344,
+          0.300901
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 44,
+        "depth_y_m": -0.09895,
+        "uv": [
+          0.330579,
+          0.311841
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 44,
+        "depth_y_m": -0.098244,
+        "uv": [
+          0.337718,
+          0.322782
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 217,
+        "depth_y_m": -0.09779,
+        "uv": [
+          0.344971,
+          0.333344
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 217,
+        "depth_y_m": -0.097589,
+        "uv": [
+          0.352337,
+          0.343528
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 217,
+        "depth_y_m": -0.097388,
+        "uv": [
+          0.359704,
+          0.353712
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 219,
+        "depth_y_m": -0.096736,
+        "uv": [
+          0.367131,
+          0.364093
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 221,
+        "depth_y_m": -0.09617,
+        "uv": [
+          0.37614,
+          0.372783
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 88,
+        "depth_y_m": -0.096113,
+        "uv": [
+          0.38617,
+          0.380128
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 88,
+        "depth_y_m": -0.095043,
+        "uv": [
+          0.395333,
+          0.389199
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 88,
+        "depth_y_m": -0.093972,
+        "uv": [
+          0.404496,
+          0.39827
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 88,
+        "depth_y_m": -0.092902,
+        "uv": [
+          0.413658,
+          0.407341
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 88,
+        "depth_y_m": -0.091831,
+        "uv": [
+          0.422821,
+          0.416412
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 88,
+        "depth_y_m": -0.090761,
+        "uv": [
+          0.431984,
+          0.425483
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 198,
+        "depth_y_m": -0.136857,
+        "uv": [
+          0.273318,
+          0.179628
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.134448,
+        "uv": [
+          0.278956,
+          0.191406
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.129023,
+        "uv": [
+          0.283088,
+          0.207558
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.123598,
+        "uv": [
+          0.28722,
+          0.22371
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.118173,
+        "uv": [
+          0.291353,
+          0.239862
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 151,
+        "depth_y_m": -0.113616,
+        "uv": [
+          0.295599,
+          0.254424
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 151,
+        "depth_y_m": -0.109306,
+        "uv": [
+          0.300057,
+          0.267658
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 181,
+        "depth_y_m": -0.105069,
+        "uv": [
+          0.304481,
+          0.280805
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 181,
+        "depth_y_m": -0.101021,
+        "uv": [
+          0.308815,
+          0.29372
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 153,
+        "depth_y_m": -0.098079,
+        "uv": [
+          0.313651,
+          0.305903
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 153,
+        "depth_y_m": -0.097941,
+        "uv": [
+          0.319762,
+          0.316224
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 45,
+        "depth_y_m": -0.098175,
+        "uv": [
+          0.32551,
+          0.326275
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 54,
+        "depth_y_m": -0.097209,
+        "uv": [
+          0.3315,
+          0.338463
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 54,
+        "depth_y_m": -0.096147,
+        "uv": [
+          0.338715,
+          0.350265
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 54,
+        "depth_y_m": -0.095085,
+        "uv": [
+          0.34593,
+          0.362067
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 175,
+        "depth_y_m": -0.091568,
+        "uv": [
+          0.352463,
+          0.378929
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 176,
+        "depth_y_m": -0.085974,
+        "uv": [
+          0.35818,
+          0.399816
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 56,
+        "depth_y_m": -0.065014,
+        "uv": [
+          0.354571,
+          0.46682
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 77,
+        "depth_y_m": -0.135837,
+        "uv": [
+          0.262982,
+          0.185726
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.13243,
+        "uv": [
+          0.26852,
+          0.198623
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.127005,
+        "uv": [
+          0.272652,
+          0.214775
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.12158,
+        "uv": [
+          0.276784,
+          0.230927
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 65,
+        "depth_y_m": -0.11642,
+        "uv": [
+          0.281161,
+          0.246546
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 189,
+        "depth_y_m": -0.113636,
+        "uv": [
+          0.285687,
+          0.257852
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 151,
+        "depth_y_m": -0.109801,
+        "uv": [
+          0.289909,
+          0.270471
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 151,
+        "depth_y_m": -0.105491,
+        "uv": [
+          0.294368,
+          0.283705
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 151,
+        "depth_y_m": -0.101181,
+        "uv": [
+          0.298826,
+          0.29694
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 45,
+        "depth_y_m": -0.097957,
+        "uv": [
+          0.302471,
+          0.309863
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 45,
+        "depth_y_m": -0.098331,
+        "uv": [
+          0.308081,
+          0.319812
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 45,
+        "depth_y_m": -0.098706,
+        "uv": [
+          0.313691,
+          0.329761
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 154,
+        "depth_y_m": -0.096584,
+        "uv": [
+          0.319312,
+          0.344197
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 54,
+        "depth_y_m": -0.094444,
+        "uv": [
+          0.325655,
+          0.358336
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 54,
+        "depth_y_m": -0.093381,
+        "uv": [
+          0.33287,
+          0.370138
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 175,
+        "depth_y_m": -0.086384,
+        "uv": [
+          0.338435,
+          0.394173
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 176,
+        "depth_y_m": -0.080749,
+        "uv": [
+          0.344147,
+          0.415153
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 77,
+        "depth_y_m": -0.13418,
+        "uv": [
+          0.252798,
+          0.192359
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.130411,
+        "uv": [
+          0.258083,
+          0.20584
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.124986,
+        "uv": [
+          0.262215,
+          0.221992
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 190,
+        "depth_y_m": -0.119561,
+        "uv": [
+          0.266347,
+          0.238144
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 65,
+        "depth_y_m": -0.115953,
+        "uv": [
+          0.272154,
+          0.250646
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 189,
+        "depth_y_m": -0.113652,
+        "uv": [
+          0.275777,
+          0.261285
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 151,
+        "depth_y_m": -0.110296,
+        "uv": [
+          0.279762,
+          0.273283
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 151,
+        "depth_y_m": -0.105986,
+        "uv": [
+          0.28422,
+          0.286518
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 151,
+        "depth_y_m": -0.101676,
+        "uv": [
+          0.288678,
+          0.299753
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 152,
+        "depth_y_m": -0.099266,
+        "uv": [
+          0.291665,
+          0.31246
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 45,
+        "depth_y_m": -0.098862,
+        "uv": [
+          0.296261,
+          0.323297
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 45,
+        "depth_y_m": -0.099237,
+        "uv": [
+          0.301871,
+          0.333246
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 154,
+        "depth_y_m": -0.096417,
+        "uv": [
+          0.307496,
+          0.348936
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 154,
+        "depth_y_m": -0.093391,
+        "uv": [
+          0.313122,
+          0.364995
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 175,
+        "depth_y_m": -0.088325,
+        "uv": [
+          0.318878,
+          0.385119
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 175,
+        "depth_y_m": -0.081201,
+        "uv": [
+          0.324407,
+          0.409417
+        ]
+      },
+      {
+        "mesh": "WB_FS_continuous_face_panel",
+        "material": "WB Forest Spirit face material",
+        "face_index": 162,
+        "depth_y_m": -0.065111,
+        "uv": [
+          0.322605,
+          0.459512
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "discontinuities": [
+    {
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.020402,
+      "uv_gap": 0.00683
+    },
+    {
+      "a": [
+        1,
+        0
+      ],
+      "b": [
+        1,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019853,
+      "uv_gap": 0.006672
+    },
+    {
+      "a": [
+        2,
+        0
+      ],
+      "b": [
+        2,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.019303,
+      "uv_gap": 0.006512
+    },
+    {
+      "a": [
+        3,
+        0
+      ],
+      "b": [
+        3,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.018755,
+      "uv_gap": 0.006353
+    },
+    {
+      "a": [
+        4,
+        0
+      ],
+      "b": [
+        4,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.018206,
+      "uv_gap": 0.006195
+    },
+    {
+      "a": [
+        5,
+        0
+      ],
+      "b": [
+        5,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.01861,
+      "uv_gap": 0.006312
+    },
+    {
+      "a": [
+        6,
+        0
+      ],
+      "b": [
+        6,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.022859,
+      "uv_gap": 0.007541
+    },
+    {
+      "a": [
+        7,
+        0
+      ],
+      "b": [
+        7,
+        1
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.027203,
+      "uv_gap": 0.008798
+    },
+    {
+      "a": [
+        8,
+        0
+      ],
+      "b": [
+        8,
+        1
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.031674,
+      "uv_gap": 0.010092
+    },
+    {
+      "a": [
+        9,
+        0
+      ],
+      "b": [
+        9,
+        1
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.036101,
+      "uv_gap": 0.011373
+    },
+    {
+      "a": [
+        7,
+        1
+      ],
+      "b": [
+        7,
+        2
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.008711,
+      "uv_gap": 0.00345
+    },
+    {
+      "a": [
+        7,
+        1
+      ],
+      "b": [
+        8,
+        1
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002273,
+      "uv_gap": 0.001879
+    },
+    {
+      "a": [
+        13,
+        1
+      ],
+      "b": [
+        13,
+        2
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.017537,
+      "uv_gap": 0.006002
+    },
+    {
+      "a": [
+        14,
+        1
+      ],
+      "b": [
+        14,
+        2
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.021204,
+      "uv_gap": 0.007062
+    },
+    {
+      "a": [
+        5,
+        2
+      ],
+      "b": [
+        5,
+        3
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.008752,
+      "uv_gap": 0.003463
+    },
+    {
+      "a": [
+        6,
+        2
+      ],
+      "b": [
+        6,
+        3
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.00867,
+      "uv_gap": 0.003439
+    },
+    {
+      "a": [
+        6,
+        2
+      ],
+      "b": [
+        7,
+        2
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002314,
+      "uv_gap": 0.001884
+    },
+    {
+      "a": [
+        16,
+        2
+      ],
+      "b": [
+        16,
+        3
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015473,
+      "uv_gap": 0.005405
+    },
+    {
+      "a": [
+        3,
+        3
+      ],
+      "b": [
+        3,
+        4
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.004668,
+      "uv_gap": 0.429931
+    },
+    {
+      "a": [
+        4,
+        3
+      ],
+      "b": [
+        4,
+        4
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.005439,
+      "uv_gap": 0.427818
+    },
+    {
+      "a": [
+        4,
+        3
+      ],
+      "b": [
+        5,
+        3
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002273,
+      "uv_gap": 0.001879
+    },
+    {
+      "a": [
+        5,
+        3
+      ],
+      "b": [
+        5,
+        4
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.005694,
+      "uv_gap": 0.42615
+    },
+    {
+      "a": [
+        2,
+        4
+      ],
+      "b": [
+        2,
+        5
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002634,
+      "uv_gap": 0.421127
+    },
+    {
+      "a": [
+        2,
+        4
+      ],
+      "b": [
+        3,
+        4
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.000696,
+      "uv_gap": 0.427889
+    },
+    {
+      "a": [
+        5,
+        4
+      ],
+      "b": [
+        6,
+        4
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002731,
+      "uv_gap": 0.42775
+    },
+    {
+      "a": [
+        6,
+        4
+      ],
+      "b": [
+        6,
+        5
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002451,
+      "uv_gap": 0.413219
+    },
+    {
+      "a": [
+        7,
+        4
+      ],
+      "b": [
+        7,
+        5
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.003336,
+      "uv_gap": 0.412184
+    },
+    {
+      "a": [
+        8,
+        4
+      ],
+      "b": [
+        8,
+        5
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002715,
+      "uv_gap": 0.411681
+    },
+    {
+      "a": [
+        17,
+        4
+      ],
+      "b": [
+        18,
+        4
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.008586,
+      "uv_gap": 0.512065
+    },
+    {
+      "a": [
+        0,
+        5
+      ],
+      "b": [
+        0,
+        6
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002658,
+      "uv_gap": 0.416471
+    },
+    {
+      "a": [
+        1,
+        5
+      ],
+      "b": [
+        1,
+        6
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002582,
+      "uv_gap": 0.413008
+    },
+    {
+      "a": [
+        1,
+        5
+      ],
+      "b": [
+        2,
+        5
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.000748,
+      "uv_gap": 0.419171
+    },
+    {
+      "a": [
+        8,
+        5
+      ],
+      "b": [
+        9,
+        5
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.003888,
+      "uv_gap": 0.413578
+    },
+    {
+      "a": [
+        9,
+        5
+      ],
+      "b": [
+        9,
+        6
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.001585,
+      "uv_gap": 0.400064
+    },
+    {
+      "a": [
+        10,
+        5
+      ],
+      "b": [
+        10,
+        6
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.001945,
+      "uv_gap": 0.400445
+    },
+    {
+      "a": [
+        17,
+        5
+      ],
+      "b": [
+        18,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.00559,
+      "uv_gap": 0.517161
+    },
+    {
+      "a": [
+        18,
+        5
+      ],
+      "b": [
+        18,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.007073,
+      "uv_gap": 0.517979
+    },
+    {
+      "a": [
+        18,
+        5
+      ],
+      "b": [
+        19,
+        5
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.017729,
+      "uv_gap": 0.006189
+    },
+    {
+      "a": [
+        19,
+        5
+      ],
+      "b": [
+        19,
+        6
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.011827,
+      "uv_gap": 0.50812
+    },
+    {
+      "a": [
+        10,
+        6
+      ],
+      "b": [
+        11,
+        6
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.003176,
+      "uv_gap": 0.402381
+    },
+    {
+      "a": [
+        11,
+        6
+      ],
+      "b": [
+        11,
+        7
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002171,
+      "uv_gap": 0.388662
+    },
+    {
+      "a": [
+        12,
+        6
+      ],
+      "b": [
+        12,
+        7
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002685,
+      "uv_gap": 0.389364
+    },
+    {
+      "a": [
+        13,
+        6
+      ],
+      "b": [
+        13,
+        7
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.003199,
+      "uv_gap": 0.390391
+    },
+    {
+      "a": [
+        14,
+        6
+      ],
+      "b": [
+        14,
+        7
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.003403,
+      "uv_gap": 0.392031
+    },
+    {
+      "a": [
+        15,
+        6
+      ],
+      "b": [
+        15,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003387,
+      "uv_gap": 0.666498
+    },
+    {
+      "a": [
+        16,
+        6
+      ],
+      "b": [
+        16,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.005406,
+      "uv_gap": 0.666681
+    },
+    {
+      "a": [
+        14,
+        7
+      ],
+      "b": [
+        15,
+        7
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.001688,
+      "uv_gap": 0.335544
+    },
+    {
+      "a": [
+        15,
+        7
+      ],
+      "b": [
+        15,
+        8
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.000606,
+      "uv_gap": 0.333848
+    },
+    {
+      "a": [
+        16,
+        7
+      ],
+      "b": [
+        17,
+        7
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.003095,
+      "uv_gap": 0.669074
+    },
+    {
+      "a": [
+        17,
+        7
+      ],
+      "b": [
+        17,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.001402,
+      "uv_gap": 0.667379
+    },
+    {
+      "a": [
+        18,
+        7
+      ],
+      "b": [
+        18,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.002842,
+      "uv_gap": 0.667393
+    },
+    {
+      "a": [
+        15,
+        8
+      ],
+      "b": [
+        16,
+        8
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002299,
+      "uv_gap": 0.332432
+    },
+    {
+      "a": [
+        18,
+        8
+      ],
+      "b": [
+        19,
+        8
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.006066,
+      "uv_gap": 0.669097
+    },
+    {
+      "a": [
+        19,
+        8
+      ],
+      "b": [
+        19,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.002039,
+      "uv_gap": 0.666834
+    },
+    {
+      "a": [
+        20,
+        8
+      ],
+      "b": [
+        20,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.004897,
+      "uv_gap": 0.665361
+    },
+    {
+      "a": [
+        15,
+        9
+      ],
+      "b": [
+        16,
+        9
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.001918,
+      "uv_gap": 0.339349
+    },
+    {
+      "a": [
+        16,
+        9
+      ],
+      "b": [
+        16,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.000189,
+      "uv_gap": 0.33839
+    },
+    {
+      "a": [
+        17,
+        9
+      ],
+      "b": [
+        17,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.000229,
+      "uv_gap": 0.328386
+    },
+    {
+      "a": [
+        18,
+        9
+      ],
+      "b": [
+        18,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 7.4e-05,
+      "uv_gap": 0.318318
+    },
+    {
+      "a": [
+        20,
+        9
+      ],
+      "b": [
+        20,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002135,
+      "uv_gap": 0.405914
+    },
+    {
+      "a": [
+        20,
+        9
+      ],
+      "b": [
+        21,
+        9
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.008434,
+      "uv_gap": 0.667029
+    },
+    {
+      "a": [
+        21,
+        9
+      ],
+      "b": [
+        21,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.005432,
+      "uv_gap": 0.912466
+    },
+    {
+      "a": [
+        18,
+        10
+      ],
+      "b": [
+        19,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.003741,
+      "uv_gap": 0.31643
+    },
+    {
+      "a": [
+        19,
+        10
+      ],
+      "b": [
+        19,
+        11
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.001657,
+      "uv_gap": 0.315514
+    },
+    {
+      "a": [
+        19,
+        10
+      ],
+      "b": [
+        20,
+        10
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.005166,
+      "uv_gap": 0.408742
+    },
+    {
+      "a": [
+        20,
+        10
+      ],
+      "b": [
+        20,
+        11
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.002688,
+      "uv_gap": 0.636925
+    },
+    {
+      "a": [
+        20,
+        11
+      ],
+      "b": [
+        21,
+        11
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.003218,
+      "uv_gap": 0.635463
+    },
+    {
+      "a": [
+        21,
+        11
+      ],
+      "b": [
+        21,
+        12
+      ],
+      "mesh_change": true,
+      "depth_gap_m": 0.00243,
+      "uv_gap": 0.625749
+    },
+    {
+      "a": [
+        17,
+        13
+      ],
+      "b": [
+        17,
+        14
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.031099,
+      "uv_gap": 0.092271
+    },
+    {
+      "a": [
+        16,
+        14
+      ],
+      "b": [
+        17,
+        14
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.02096,
+      "uv_gap": 0.067101
+    },
+    {
+      "a": [
+        16,
+        15
+      ],
+      "b": [
+        16,
+        16
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.015638,
+      "uv_gap": 0.049313
+    },
+    {
+      "a": [
+        15,
+        16
+      ],
+      "b": [
+        16,
+        16
+      ],
+      "mesh_change": false,
+      "depth_gap_m": 0.01609,
+      "uv_gap": 0.050127
+    }
+  ]
+}

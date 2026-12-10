@@ -13,7 +13,9 @@ source, target = map(Path, arguments[:2])
 bold_smile = "--bold-smile" in arguments[2:]
 balanced_smile = "--balanced-smile" in arguments[2:]
 surface_facing_smile = "--surface-facing-smile" in arguments[2:]
+side_corner = "--side-corner" in arguments[2:]
 assert not (bold_smile and balanced_smile)
+assert not side_corner or surface_facing_smile
 bpy.ops.wm.open_mainfile(filepath=str(source.resolve()))
 panel = bpy.data.objects["WB_FS_mouth_surface_panel_candidate"]
 mesh = panel.data
@@ -95,6 +97,16 @@ for face in mesh.polygons:
             np.linalg.norm(interpolated_normals, axis=1)[:, None], 1e-8
         )
         mask *= clamp(interpolated_normals[:, 0], .62, .88)
+    if side_corner:
+        # Continue the raised mouth corner on the muzzle's actual side surface.
+        # The front-facing smile above fades here, avoiding a projected patch.
+        side = np.abs(u)
+        corner_height = .086 + .014 * np.minimum(side, 1.65) ** 2
+        corner = 1 - clamp(np.abs(position[:, 2] - corner_height), .0015, .0045)
+        corner *= clamp(side, .85, 1.2) * (1 - clamp(side, 1.65, 2.2))
+        corner *= clamp(position[:, 0], .330, .355)
+        corner *= 1 - clamp(interpolated_normals[:, 0], .78, .98)
+        mask = np.maximum(mask, corner * .82)
     smile[y, x] = skin * (1 - mask[:, None]) + np.array([.115, .062, .047, 1]) * mask[:, None]
 
 # Expand edge pixels into the 15 px island margin for filtered texture sampling.
@@ -145,7 +157,8 @@ target.with_suffix(".json").write_text(json.dumps({
     "neutral_texture": neutral_image.filepath_raw,
     "smile_texture": smile_image.filepath_raw,
     "panel_faces": len(mesh.polygons),
-    "smile_profile": "surface_facing_bold_review" if surface_facing_smile and bold_smile else
+    "smile_profile": "side_corner_review" if side_corner else
+                     "surface_facing_bold_review" if surface_facing_smile and bold_smile else
                      "surface_facing_review" if surface_facing_smile else
                      "bold_review" if bold_smile else
                      "balanced_review" if balanced_smile else "original",

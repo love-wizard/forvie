@@ -1,0 +1,17 @@
+{
+  "source": "/tmp/wildbound-happy-side-corner-v1.blend",
+  "target": "/tmp/wildbound-happy-profile-v1.blend",
+  "shape_key": "HappyCheek",
+  "vertices_changed": {
+    "WB_FS_v1.0_continuous_mobile_probe": 41,
+    "WB_FS_continuous_face_panel": 62,
+    "WB_FS_mouth_surface_panel_candidate": 24
+  },
+  "max_displacement_m": 0.032406,
+  "matching_seam_max_error_m": 0.0,
+  "rest_positions_unchanged": true,
+  "triangles": 14958,
+  "bones": 31,
+  "status": "visual_candidate_only",
+  "profile_puff": true
+}
