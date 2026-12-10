@@ -1,0 +1,171 @@
+{
+  "source": "/tmp/forest-look-around-v1.blend",
+  "profile": "art/forest01/motion-profile-v1.json",
+  "recipe": "art/forest01/candidates/idle-look-around-v1/look-around-recipe-v1.json",
+  "images": [
+    {
+      "clip": "LookAroundV1",
+      "view": "side",
+      "frame": 1,
+      "path": "/tmp/forest-look-around-v1-review/side/LookAroundV1/frame-001.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "side",
+      "frame": 15,
+      "path": "/tmp/forest-look-around-v1-review/side/LookAroundV1/frame-015.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "side",
+      "frame": 29,
+      "path": "/tmp/forest-look-around-v1-review/side/LookAroundV1/frame-029.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "side",
+      "frame": 43,
+      "path": "/tmp/forest-look-around-v1-review/side/LookAroundV1/frame-043.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "side",
+      "frame": 61,
+      "path": "/tmp/forest-look-around-v1-review/side/LookAroundV1/frame-061.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "side",
+      "frame": 77,
+      "path": "/tmp/forest-look-around-v1-review/side/LookAroundV1/frame-077.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "side",
+      "frame": 93,
+      "path": "/tmp/forest-look-around-v1-review/side/LookAroundV1/frame-093.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "side",
+      "frame": 109,
+      "path": "/tmp/forest-look-around-v1-review/side/LookAroundV1/frame-109.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "side",
+      "frame": 121,
+      "path": "/tmp/forest-look-around-v1-review/side/LookAroundV1/frame-121.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "front",
+      "frame": 1,
+      "path": "/tmp/forest-look-around-v1-review/front/LookAroundV1/frame-001.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "front",
+      "frame": 15,
+      "path": "/tmp/forest-look-around-v1-review/front/LookAroundV1/frame-015.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "front",
+      "frame": 29,
+      "path": "/tmp/forest-look-around-v1-review/front/LookAroundV1/frame-029.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "front",
+      "frame": 43,
+      "path": "/tmp/forest-look-around-v1-review/front/LookAroundV1/frame-043.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "front",
+      "frame": 61,
+      "path": "/tmp/forest-look-around-v1-review/front/LookAroundV1/frame-061.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "front",
+      "frame": 77,
+      "path": "/tmp/forest-look-around-v1-review/front/LookAroundV1/frame-077.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "front",
+      "frame": 93,
+      "path": "/tmp/forest-look-around-v1-review/front/LookAroundV1/frame-093.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "front",
+      "frame": 109,
+      "path": "/tmp/forest-look-around-v1-review/front/LookAroundV1/frame-109.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "front",
+      "frame": 121,
+      "path": "/tmp/forest-look-around-v1-review/front/LookAroundV1/frame-121.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "threequarter",
+      "frame": 1,
+      "path": "/tmp/forest-look-around-v1-review/threequarter/LookAroundV1/frame-001.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "threequarter",
+      "frame": 15,
+      "path": "/tmp/forest-look-around-v1-review/threequarter/LookAroundV1/frame-015.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "threequarter",
+      "frame": 29,
+      "path": "/tmp/forest-look-around-v1-review/threequarter/LookAroundV1/frame-029.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "threequarter",
+      "frame": 43,
+      "path": "/tmp/forest-look-around-v1-review/threequarter/LookAroundV1/frame-043.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "threequarter",
+      "frame": 61,
+      "path": "/tmp/forest-look-around-v1-review/threequarter/LookAroundV1/frame-061.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "threequarter",
+      "frame": 77,
+      "path": "/tmp/forest-look-around-v1-review/threequarter/LookAroundV1/frame-077.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "threequarter",
+      "frame": 93,
+      "path": "/tmp/forest-look-around-v1-review/threequarter/LookAroundV1/frame-093.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "threequarter",
+      "frame": 109,
+      "path": "/tmp/forest-look-around-v1-review/threequarter/LookAroundV1/frame-109.png"
+    },
+    {
+      "clip": "LookAroundV1",
+      "view": "threequarter",
+      "frame": 121,
+      "path": "/tmp/forest-look-around-v1-review/threequarter/LookAroundV1/frame-121.png"
+    }
+  ],
+  "lighting": "standard",
+  "status": "visual_review_required"
+}

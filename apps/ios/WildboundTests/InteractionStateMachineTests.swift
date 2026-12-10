@@ -196,8 +196,8 @@ final class InteractionStateMachineTests: XCTestCase {
 
     func testAmbientMotionVariesWithoutRepeatingTheShakeEveryTime() {
         XCTAssertEqual(AmbientPetMotion.clipName(forCompletedMotions: 0), "Nod")
-        XCTAssertEqual(AmbientPetMotion.clipName(forCompletedMotions: 1), "HeadShake")
-        XCTAssertEqual(AmbientPetMotion.clipName(forCompletedMotions: 2), "HeadShake")
+        XCTAssertEqual(AmbientPetMotion.clipName(forCompletedMotions: 1), "LookAroundV1")
+        XCTAssertEqual(AmbientPetMotion.clipName(forCompletedMotions: 2), "LookAroundV1")
         XCTAssertEqual(AmbientPetMotion.clipName(forCompletedMotions: 3), "Nod")
         XCTAssertGreaterThan(AmbientPetMotion.firstDelay, 10)
         XCTAssertGreaterThan(AmbientPetMotion.betweenMotions, AmbientPetMotion.firstDelay)
@@ -224,7 +224,7 @@ final class InteractionStateMachineTests: XCTestCase {
         XCTAssertEqual(Set(PetPreviewMotion.allCases.map(\.rawValue)),
                        Set(["CuriousLook", "EarFlick", "Listen", "WalkLoop_v6_baked",
                             "RaisePawV3", "BackPatV3", "HeadShake", "Sleepy", "GreetBow",
-                            "BodyTapAck"]))
+                            "BodyTapAck", "LookAroundV1"]))
         for motion in PetPreviewMotion.allCases {
             XCTAssertNotNil(Bundle.main.url(forResource: motion.resourceName,
                                             withExtension: "usdz"), motion.resourceName)

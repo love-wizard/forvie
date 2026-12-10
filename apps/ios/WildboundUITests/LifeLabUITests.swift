@@ -1049,6 +1049,86 @@ final class LifeLabUITests: XCTestCase {
         reviewBodyTapAckAtAngle(nil, label: "front")
     }
 
+    func testLookAroundPreviewFrontPhoneReview() {
+        reviewLookAroundAtAngle(nil, label: "front")
+    }
+
+    func testAmbientLookAroundUsesProductionClipAndRecovers() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritAmbientLookAroundProbe")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Looking around, head moved"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 12)
+        let turning = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        turning.name = "Production ambient look around turning"
+        turning.lifetime = .keepAlways
+        add(turning)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 8)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Production ambient look around recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
+    func testLookAroundPreviewQuarterPhoneReview() {
+        reviewLookAroundAtAngle("-forestSpiritLookAroundQuarterPreview", label: "quarter")
+    }
+
+    func testLookAroundPreviewSidePhoneReview() {
+        reviewLookAroundAtAngle("-forestSpiritLookAroundSidePreview", label: "side")
+    }
+
+    private func reviewLookAroundAtAngle(_ angle: String?, label: String) {
+        let app = XCUIApplication()
+        app.launchArguments += ["-forestSpiritLookAroundPreview", "-disableAmbientPetMotion"]
+        if let angle { app.launchArguments.append(angle) }
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+        let preview = app.buttons["previewForestSpiritLookAroundV1"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Look around \(label) before"
+        before.lifetime = .keepAlways
+        add(before)
+        for _ in 0..<5 {
+            preview.tap()
+            if (pet.value as? String ?? "").hasPrefix("Previewing LookAroundV1") { break }
+            Thread.sleep(forTimeInterval: 0.4)
+        }
+        expectation(for: NSPredicate(format: "value == %@",
+                                    "Previewing LookAroundV1, left gaze held"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let left = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        left.name = "Look around \(label) left gaze"
+        left.lifetime = .keepAlways
+        add(left)
+        expectation(for: NSPredicate(format: "value == %@",
+                                    "Previewing LookAroundV1, right gaze held"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 3)
+        let right = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        right.name = "Look around \(label) right gaze"
+        right.lifetime = .keepAlways
+        add(right)
+        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 6)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Look around \(label) recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     func testBodyTapAckPreviewSidePhoneReview() {
         reviewBodyTapAckAtAngle("-forestSpiritBodyTapAckSidePreview", label: "side")
     }

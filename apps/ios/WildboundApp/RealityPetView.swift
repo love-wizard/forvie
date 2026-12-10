@@ -117,7 +117,7 @@ enum AmbientPetMotion {
     static let retryDelay: TimeInterval = 5
 
     static func clipName(forCompletedMotions count: Int) -> String {
-        count.isMultiple(of: 3) ? "Nod" : "HeadShake"
+        count.isMultiple(of: 3) ? "Nod" : "LookAroundV1"
     }
 }
 
@@ -149,6 +149,7 @@ enum PetPreviewMotion: String, CaseIterable {
     case sleepy = "Sleepy"
     case greetBow = "GreetBow"
     case bodyTapAck = "BodyTapAck"
+    case lookAroundV1 = "LookAroundV1"
 
     var title: String {
         switch self {
@@ -162,6 +163,7 @@ enum PetPreviewMotion: String, CaseIterable {
         case .sleepy: return "困倦试稿"
         case .greetBow: return "示好鞠躬试稿"
         case .bodyTapAck: return "身体回应试稿"
+        case .lookAroundV1: return "环顾新稿"
         }
     }
 
@@ -241,7 +243,7 @@ final class RealityPetController: NSObject {
     private var curiousLookAnimation: AnimationResource?
     private var backPatAnimation: AnimationResource?
     private var nodAnimation: AnimationResource?
-    private var headShakeAnimation: AnimationResource?
+    private var lookAroundAnimation: AnimationResource?
     #if DEBUG
     private var mouthBlendShapeSetCount = 0
     private var mouthSampledPlayback: AnimationPlaybackController?
@@ -439,12 +441,14 @@ final class RealityPetController: NSObject {
         if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepySidePreview") ||
             ProcessInfo.processInfo.arguments.contains("-forestSpiritListenSidePreview") ||
             ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowSidePreview") ||
-            ProcessInfo.processInfo.arguments.contains("-forestSpiritBodyTapAckSidePreview") {
+            ProcessInfo.processInfo.arguments.contains("-forestSpiritBodyTapAckSidePreview") ||
+            ProcessInfo.processInfo.arguments.contains("-forestSpiritLookAroundSidePreview") {
             yaw += 1.05
         } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritSleepyQuarterPreview") ||
                     ProcessInfo.processInfo.arguments.contains("-forestSpiritListenQuarterPreview") ||
                     ProcessInfo.processInfo.arguments.contains("-forestSpiritGreetBowQuarterPreview") ||
-                    ProcessInfo.processInfo.arguments.contains("-forestSpiritBodyTapAckQuarterPreview") {
+                    ProcessInfo.processInfo.arguments.contains("-forestSpiritBodyTapAckQuarterPreview") ||
+                    ProcessInfo.processInfo.arguments.contains("-forestSpiritLookAroundQuarterPreview") {
             yaw += 0.40
         } else if ProcessInfo.processInfo.arguments.contains("-forestSpiritPawTouchQuarterPreview") {
             yaw += 0.40
@@ -737,7 +741,7 @@ final class RealityPetController: NSObject {
 
     private func loadAmbientMotions() {
         for (name, file) in [("Nod", "ForestSpiritNod"),
-                             ("HeadShake", "ForestSpiritHeadShake")] {
+                             ("LookAroundV1", "ForestSpiritLookAroundV1")] {
             guard let url = Bundle.main.url(forResource: file, withExtension: "usdz") else {
                 print("Forest Spirit \(name) motion file is missing")
                 continue
@@ -754,7 +758,7 @@ final class RealityPetController: NSObject {
                         return
                     }
                     if name == "Nod" { self.nodAnimation = clip }
-                    else { self.headShakeAnimation = clip }
+                    else { self.lookAroundAnimation = clip }
                     self.scheduleAmbientMotion()
                 })
             ambientLoadRequests.append(request)
@@ -979,6 +983,8 @@ final class RealityPetController: NSObject {
                 "-forestSpiritGreetBowPreview") { continue }
             if motion == .bodyTapAck && !ProcessInfo.processInfo.arguments.contains(
                 "-forestSpiritBodyTapAckPreview") { continue }
+            if motion == .lookAroundV1 && !ProcessInfo.processInfo.arguments.contains(
+                "-forestSpiritLookAroundPreview") { continue }
             guard let url = Bundle.main.url(forResource: motion.resourceName,
                                             withExtension: "usdz") else {
                 print("Forest Spirit preview \(motion.rawValue) file is missing")
@@ -1030,6 +1036,8 @@ final class RealityPetController: NSObject {
         let initialListenHead = motion == .listen
             ? jointRotation(endingIn: "head") : nil
         let initialLookAroundHead = motion == .headShake
+            ? jointRotation(endingIn: "head") : nil
+        let initialLookAroundV1Head = motion == .lookAroundV1
             ? jointRotation(endingIn: "head") : nil
         let initialGreetHead = motion == .greetBow
             ? jointRotation(endingIn: "head") : nil
@@ -1170,6 +1178,18 @@ final class RealityPetController: NSObject {
                 }
             }
         }
+        if motion == .lookAroundV1 {
+            for (sampleTime, direction) in [(0.90, "left"), (2.55, "right")] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + sampleTime) { [weak self] in
+                    guard let self, self.reactionID == currentReaction,
+                          let initialLookAroundV1Head,
+                          let current = self.jointRotation(endingIn: "head") else { return }
+                    if self.jointChangeDegrees(from: initialLookAroundV1Head, to: current) > 10 {
+                        self.view?.accessibilityValue = "Previewing LookAroundV1, \(direction) gaze held"
+                    }
+                }
+            }
+        }
         if motion == .raisePawV3 {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.70) { [weak self] in
                 guard let self, self.reactionID == currentReaction,
@@ -1201,10 +1221,20 @@ final class RealityPetController: NSObject {
         // Keep interaction probes independent of ambient motion timing on CI.
         if ProcessInfo.processInfo.arguments.contains("-disableAmbientPetMotion") { return }
         #endif
-        guard !reduceMotion, nodAnimation != nil, headShakeAnimation != nil else { return }
+        guard !reduceMotion, nodAnimation != nil, lookAroundAnimation != nil else { return }
+        #if DEBUG
+        let immediateReview = ProcessInfo.processInfo.arguments.contains(
+            "-forestSpiritAmbientLookAroundProbe") && ambientMotionCount == 0
+        if immediateReview { ambientMotionCount = 1 }
+        #endif
         let work = DispatchWorkItem { [weak self] in self?.playAmbientMotionIfIdle() }
         ambientWork = work
+        #if DEBUG
+        DispatchQueue.main.asyncAfter(deadline: .now() + (immediateReview ? 3 : delay),
+                                      execute: work)
+        #else
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+        #endif
     }
 
     private func playAmbientMotionIfIdle() {
@@ -1214,7 +1244,7 @@ final class RealityPetController: NSObject {
             return
         }
         let name = AmbientPetMotion.clipName(forCompletedMotions: ambientMotionCount)
-        guard let clip = name == "Nod" ? nodAnimation : headShakeAnimation else { return }
+        guard let clip = name == "Nod" ? nodAnimation : lookAroundAnimation else { return }
         ambientMotionCount += 1
         let initialHeadRotation = jointRotation(endingIn: "head")
         idlePlayback?.stop()

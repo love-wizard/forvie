@@ -84,3 +84,46 @@ def test_look_around_v13_port_covers_shipped_frames():
     assert report["clips"]["HeadShake"]["max_evaluated_vertex_delta_m"] < 1e-5
     assert row["max_frame_mesh_delta_m"] == report["clips"]["HeadShake"][
         "max_evaluated_vertex_delta_m"]
+
+
+def test_new_look_around_rebuild_matches_bundled_clip(tmp_path):
+    if not all(shutil.which(tool) for tool in ("blender", "usdcat", "usdzip", "usdchecker")):
+        pytest.skip("Blender and OpenUSD command line tools are required")
+    case = ROOT / "art/forest01/candidates/idle-look-around-v1"
+    source = ROOT / "art/forest01/candidates/locomotion-v1/forest-spirit-v10-chestfix.blend"
+    profile = ROOT / "art/forest01/motion-profile-v1.json"
+    recipe = case / "look-around-recipe-v1.json"
+    blend = tmp_path / "look-around.blend"
+    compiled = run_blender("script/compile-pet-motions.py", source, profile, recipe, blend)
+    assert compiled.returncode == 0, compiled.stdout + compiled.stderr
+    report = json.loads(blend.with_suffix(".json").read_text())
+    clip = report["clips"]["LookAroundV1"]
+    assert report["bones"] == 31 and report["triangles"] == 14958
+    assert clip["frames"] == [1, 121]
+    assert clip["max_paw_drift_m"] <= 0.002
+    assert clip["loop_error_degrees"] <= 0.05
+    assert clip["max_rotation_degrees"]["head"] >= 15
+
+    raw, packaged = tmp_path / "look-around.usdc", tmp_path / "look-around.usdz"
+    exported = run_blender("script/export-pet-action-only.py", blend,
+                           "WB_FS_v1.0_LookAroundV1", raw)
+    assert exported.returncode == 0, exported.stdout + exported.stderr
+    subprocess.run([
+        sys.executable, str(ROOT / "script/repackage-pet-action-usdz.py"),
+        str(raw), str(ASSETS / "ForestSpiritBodyTapAck.usdz"), str(packaged),
+    ], check=True)
+    checked = subprocess.run(["usdchecker", "--arkit", str(packaged)],
+                             capture_output=True, text=True)
+    assert checked.returncode == 0, checked.stdout + checked.stderr
+    parity = tmp_path / "look-around-parity.json"
+    subprocess.run([
+        sys.executable, str(ROOT / "script/audit-usdz-animation-parity.py"),
+        str(ASSETS / "ForestSpiritLookAroundV1.usdz"), str(packaged), str(parity),
+    ], check=True)
+    assert json.loads(parity.read_text())["animation_identical"]
+    bind = tmp_path / "look-around-bind.json"
+    subprocess.run([
+        sys.executable, str(ROOT / "script/audit-usdz-skeleton-compat.py"),
+        str(ASSETS / "ForestSpirit.usdz"), str(packaged), str(bind),
+    ], check=True)
+    assert json.loads(bind.read_text())["binding_compatible"]
