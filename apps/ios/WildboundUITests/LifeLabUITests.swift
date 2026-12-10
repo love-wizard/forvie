@@ -1876,9 +1876,17 @@ final class LifeLabUITests: XCTestCase {
     }
 
     func testEarTipTapAtQuarterViewMovesEarsAndReturnsToIdle() {
+        reviewEarTipTouch(at: "quarter", launchArgument: "-forestSpiritLookAroundQuarterPreview")
+    }
+
+    func testEarTipTapAtSideViewMovesEarsAndReturnsToIdle() {
+        reviewEarTipTouch(at: "side", launchArgument: "-forestSpiritLookAroundSidePreview")
+    }
+
+    private func reviewEarTipTouch(at view: String, launchArgument: String) {
         let app = XCUIApplication()
         app.launchArguments = ["-soundEnabled", "YES", "-disableAmbientPetMotion",
-                               "-forestSpiritLookAroundQuarterPreview"]
+                               launchArgument]
         app.launch()
 
         let pet = app.otherElements["realForestSpirit"]
@@ -1888,7 +1896,7 @@ final class LifeLabUITests: XCTestCase {
         waitForExpectations(timeout: 20)
 
         let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        before.name = "Forest Spirit quarter ear touch before"
+        before.name = "Forest Spirit \(view) ear touch before"
         before.lifetime = .keepAlways
         add(before)
 
@@ -1896,7 +1904,7 @@ final class LifeLabUITests: XCTestCase {
             .press(forDuration: 0.1)
         Thread.sleep(forTimeInterval: 0.35)
         let reacting = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        reacting.name = "Forest Spirit quarter ear touch reacting"
+        reacting.name = "Forest Spirit \(view) ear touch reacting"
         reacting.lifetime = .keepAlways
         add(reacting)
 
@@ -1904,7 +1912,7 @@ final class LifeLabUITests: XCTestCase {
         expectation(for: completed, evaluatedWith: pet)
         waitForExpectations(timeout: 6)
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        recovered.name = "Forest Spirit quarter ear touch recovered"
+        recovered.name = "Forest Spirit \(view) ear touch recovered"
         recovered.lifetime = .keepAlways
         add(recovered)
         expectation(for: ready, evaluatedWith: pet)
