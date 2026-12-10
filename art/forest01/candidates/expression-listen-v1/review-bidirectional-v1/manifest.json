@@ -1,0 +1,225 @@
+{
+  "source": "art/forest01/candidates/expression-listen-v1/listen-bidirectional-v1.blend",
+  "profile": "art/forest01/motion-profile-v1.json",
+  "recipe": "art/forest01/candidates/expression-listen-v1/listen-bidirectional-v1-recipe.json",
+  "images": [
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "side",
+      "frame": 1,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionLeftV1/frame-001.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "side",
+      "frame": 4,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionLeftV1/frame-004.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "side",
+      "frame": 7,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionLeftV1/frame-007.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "side",
+      "frame": 19,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionLeftV1/frame-019.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "side",
+      "frame": 55,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionLeftV1/frame-055.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "side",
+      "frame": 79,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionLeftV1/frame-079.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "front",
+      "frame": 1,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionLeftV1/frame-001.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "front",
+      "frame": 4,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionLeftV1/frame-004.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "front",
+      "frame": 7,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionLeftV1/frame-007.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "front",
+      "frame": 19,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionLeftV1/frame-019.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "front",
+      "frame": 55,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionLeftV1/frame-055.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "front",
+      "frame": 79,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionLeftV1/frame-079.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "threequarter",
+      "frame": 1,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionLeftV1/frame-001.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "threequarter",
+      "frame": 4,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionLeftV1/frame-004.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "threequarter",
+      "frame": 7,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionLeftV1/frame-007.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "threequarter",
+      "frame": 19,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionLeftV1/frame-019.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "threequarter",
+      "frame": 55,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionLeftV1/frame-055.png"
+    },
+    {
+      "clip": "ListenDirectionLeftV1",
+      "view": "threequarter",
+      "frame": 79,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionLeftV1/frame-079.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "side",
+      "frame": 1,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionRightV1/frame-001.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "side",
+      "frame": 4,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionRightV1/frame-004.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "side",
+      "frame": 7,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionRightV1/frame-007.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "side",
+      "frame": 19,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionRightV1/frame-019.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "side",
+      "frame": 55,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionRightV1/frame-055.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "side",
+      "frame": 79,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/side/ListenDirectionRightV1/frame-079.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "front",
+      "frame": 1,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionRightV1/frame-001.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "front",
+      "frame": 4,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionRightV1/frame-004.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "front",
+      "frame": 7,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionRightV1/frame-007.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "front",
+      "frame": 19,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionRightV1/frame-019.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "front",
+      "frame": 55,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionRightV1/frame-055.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "front",
+      "frame": 79,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/front/ListenDirectionRightV1/frame-079.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "threequarter",
+      "frame": 1,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionRightV1/frame-001.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "threequarter",
+      "frame": 4,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionRightV1/frame-004.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "threequarter",
+      "frame": 7,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionRightV1/frame-007.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "threequarter",
+      "frame": 19,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionRightV1/frame-019.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "threequarter",
+      "frame": 55,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionRightV1/frame-055.png"
+    },
+    {
+      "clip": "ListenDirectionRightV1",
+      "view": "threequarter",
+      "frame": 79,
+      "path": "art/forest01/candidates/expression-listen-v1/review-bidirectional-v1/threequarter/ListenDirectionRightV1/frame-079.png"
+    }
+  ],
+  "lighting": "standard",
+  "status": "visual_review_required"
+}

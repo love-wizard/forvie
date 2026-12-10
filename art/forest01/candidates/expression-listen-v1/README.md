@@ -1,5 +1,7 @@
 # Forest Spirit listening expression studies
 
+The later bilateral review and its visual hold are in [BIDIRECTIONAL.md](BIDIRECTIONAL.md).
+
 `ListenExpressiveV3` tests a sound-directed ear beat on the shared 31-bone rig. It reduces the previous curious-looking head roll, keeps the paws planted, pitches both ears forward, and turns both ear roots toward one side. The recipe is reproducible with:
 
 ```bash
