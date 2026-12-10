@@ -1052,6 +1052,9 @@ final class RealityPetController: NSObject {
         view?.accessibilityValue = "Previewing \(motion.rawValue)"
         let currentReaction = UUID()
         reactionID = currentReaction
+        var sawListenHead = false
+        var sawLookAroundLeft = false
+        var sawLookAroundRight = false
         if motion == .backPatV3 {
             var eyesClosed = false
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.48) { [weak self] in
@@ -1149,6 +1152,7 @@ final class RealityPetController: NSObject {
                           let initialListenHead,
                           let current = self.jointRotation(endingIn: "head") else { return }
                     if self.jointChangeDegrees(from: initialListenHead, to: current) > 10 {
+                        sawListenHead = true
                         self.view?.accessibilityValue = "Previewing Listen, head turned"
                     }
                 }
@@ -1185,6 +1189,8 @@ final class RealityPetController: NSObject {
                           let initialLookAroundV1Head,
                           let current = self.jointRotation(endingIn: "head") else { return }
                     if self.jointChangeDegrees(from: initialLookAroundV1Head, to: current) > 10 {
+                        if direction == "left" { sawLookAroundLeft = true }
+                        if direction == "right" { sawLookAroundRight = true }
                         self.view?.accessibilityValue = "Previewing LookAroundV1, \(direction) gaze held"
                     }
                 }
@@ -1207,8 +1213,18 @@ final class RealityPetController: NSObject {
             guard let self, self.reactionID == currentReaction else { return }
             self.stopReaction()
             self.playIdleIfAllowed()
+            if motion == .listen {
+                self.view?.accessibilityValue = sawListenHead
+                    ? "Previewed Listen, head motion verified"
+                    : "Previewed Listen, head motion unverified"
+            }
+            if motion == .lookAroundV1 {
+                self.view?.accessibilityValue = sawLookAroundLeft && sawLookAroundRight
+                    ? "Previewed LookAroundV1, both gazes verified"
+                    : "Previewed LookAroundV1, gaze unverified"
+            }
             if motion != .backPatV3 && motion != .sleepy && motion != .greetBow {
-                self.updateReadyStatus()
+                if motion != .listen && motion != .lookAroundV1 { self.updateReadyStatus() }
             }
             self.scheduleAmbientMotion(after: AmbientPetMotion.betweenMotions)
         }

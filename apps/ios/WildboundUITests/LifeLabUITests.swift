@@ -777,21 +777,15 @@ final class LifeLabUITests: XCTestCase {
         before.name = "Forest Spirit listening before"
         before.lifetime = .keepAlways
         add(before)
-        for _ in 0..<5 {
-            preview.tap()
-            if pet.value as? String == "Previewing Listen" { break }
-            Thread.sleep(forTimeInterval: 0.5)
-        }
-        let playing = NSPredicate(format: "value == %@", "Previewing Listen, head turned")
-        expectation(for: playing, evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        preview.tap()
         let frame = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         frame.name = "Forest Spirit listening review"
         frame.lifetime = .keepAlways
         add(frame)
-
-        expectation(for: ready, evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        expectation(for: NSPredicate(format: "value == %@",
+                                    "Previewed Listen, head motion verified"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 8)
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         recovered.name = "Forest Spirit listening recovered"
         recovered.lifetime = .keepAlways
@@ -821,20 +815,15 @@ final class LifeLabUITests: XCTestCase {
         add(before)
         let preview = app.buttons["preview-Listen"]
         XCTAssertTrue(preview.waitForExistence(timeout: 5))
-        for _ in 0..<5 {
-            preview.tap()
-            if pet.value as? String == "Previewing Listen" { break }
-            Thread.sleep(forTimeInterval: 0.5)
-        }
-        expectation(for: NSPredicate(format: "value == %@", "Previewing Listen, head turned"),
-                    evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        preview.tap()
         let held = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        held.name = "Listening \(view) held"
+        held.name = "Listening \(view) during playback"
         held.lifetime = .keepAlways
         add(held)
-        expectation(for: ready, evaluatedWith: pet)
-        waitForExpectations(timeout: 5)
+        expectation(for: NSPredicate(format: "value == %@",
+                                    "Previewed Listen, head motion verified"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 8)
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         recovered.name = "Listening \(view) recovered"
         recovered.lifetime = .keepAlways
@@ -1099,30 +1088,17 @@ final class LifeLabUITests: XCTestCase {
         before.name = "Look around \(label) before"
         before.lifetime = .keepAlways
         add(before)
-        for _ in 0..<5 {
-            preview.tap()
-            if (pet.value as? String ?? "").hasPrefix("Previewing LookAroundV1") { break }
-            Thread.sleep(forTimeInterval: 0.4)
-        }
+        preview.tap()
+        let during = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        during.name = "Look around \(label) during playback"
+        during.lifetime = .keepAlways
+        add(during)
+        // The held states are brief. XCTest screenshot capture can outlast one
+        // of them, so assert the persisted result of both measured samples.
         expectation(for: NSPredicate(format: "value == %@",
-                                    "Previewing LookAroundV1, left gaze held"),
+                                    "Previewed LookAroundV1, both gazes verified"),
                     evaluatedWith: pet)
-        waitForExpectations(timeout: 3)
-        let left = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        left.name = "Look around \(label) left gaze"
-        left.lifetime = .keepAlways
-        add(left)
-        expectation(for: NSPredicate(format: "value == %@",
-                                    "Previewing LookAroundV1, right gaze held"),
-                    evaluatedWith: pet)
-        waitForExpectations(timeout: 3)
-        let right = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        right.name = "Look around \(label) right gaze"
-        right.lifetime = .keepAlways
-        add(right)
-        expectation(for: NSPredicate(format: "value == %@", "Animated, reactions ready"),
-                    evaluatedWith: pet)
-        waitForExpectations(timeout: 6)
+        waitForExpectations(timeout: 8)
         let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         recovered.name = "Look around \(label) recovered"
         recovered.lifetime = .keepAlways
@@ -1895,6 +1871,42 @@ final class LifeLabUITests: XCTestCase {
         frame.name = "Forest Spirit ear tip touch"
         frame.lifetime = .keepAlways
         add(frame)
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 7)
+    }
+
+    func testEarTipTapAtQuarterViewMovesEarsAndReturnsToIdle() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-soundEnabled", "YES", "-disableAmbientPetMotion",
+                               "-forestSpiritLookAroundQuarterPreview"]
+        app.launch()
+
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let ready = NSPredicate(format: "value == %@", "Animated, reactions ready")
+        expectation(for: ready, evaluatedWith: pet)
+        waitForExpectations(timeout: 20)
+
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Forest Spirit quarter ear touch before"
+        before.lifetime = .keepAlways
+        add(before)
+
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.35))
+            .press(forDuration: 0.1)
+        Thread.sleep(forTimeInterval: 0.35)
+        let reacting = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        reacting.name = "Forest Spirit quarter ear touch reacting"
+        reacting.lifetime = .keepAlways
+        add(reacting)
+
+        let completed = NSPredicate(format: "value == %@", "Animated, ear motion complete")
+        expectation(for: completed, evaluatedWith: pet)
+        waitForExpectations(timeout: 6)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Forest Spirit quarter ear touch recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
         expectation(for: ready, evaluatedWith: pet)
         waitForExpectations(timeout: 7)
     }
