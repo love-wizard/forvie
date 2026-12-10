@@ -1,0 +1,11 @@
+{
+  "cut_faces": 135,
+  "cut_boundary_edges": 39,
+  "ridge_vertices": 6,
+  "replacement_triangles": 43,
+  "source_triangles": 14722,
+  "target_triangles": 14636,
+  "boundary_edges": 60,
+  "nonmanifold_edges": 60,
+  "status": "offline_visual_probe"
+}
