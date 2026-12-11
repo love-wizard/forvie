@@ -1,0 +1,22 @@
+{
+  "source_sha256": "2c8406447c07977ea84dd868085b8f43b501434508d7d13a334a9ee08901b66a",
+  "action": "JumpInPlaceSignedHindBendProbe",
+  "bend_degrees": {
+    "1": 0,
+    "5": -10,
+    "8": -25,
+    "11": -40,
+    "16": -55,
+    "20": -45,
+    "24": -15,
+    "27": 0,
+    "30": 0,
+    "36": 0
+  },
+  "apex_hind_toe_delta_m": {
+    "r": 0.274089,
+    "l": 0.274088
+  },
+  "seam_max_delta_m": 5.158148387274437e-07,
+  "status": "offline_visual_probe"
+}

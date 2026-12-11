@@ -1,0 +1,12 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/bind-migration-v2/forest-spirit-v13-split-face.blend",
+  "selected_faces": 296,
+  "hip_boundary_edges": 24,
+  "cross_sections": 8,
+  "original_boundary_edges": 60,
+  "candidate_boundary_edges": 60,
+  "candidate_nonmanifold_edges": 60,
+  "source_triangles": 14722,
+  "candidate_triangles": 14834,
+  "status": "offline_visual_probe"
+}

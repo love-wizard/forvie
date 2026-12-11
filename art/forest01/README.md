@@ -4,6 +4,8 @@
 
 后腿的[双轨截面补片](candidates/locomotion-v1/hind-surface-rebuild-brief-v1/cross-section-review-v1/README.md)已与原母版同机位对比：即使 67 边界和非流形计数不变，中性站姿与空中姿势仍露出撕裂小腿。已否决该候选；下一步重新选取完整内外腿层及髋、足连接，再进行可变形表面重建。
 
+2026-12-11 补充了[完整后腿切口与折腿对照](candidates/locomotion-v1/hind-surface-rebuild-brief-v1/circumferential-cut-v1/README.md)：选到 296 面、单一 24 边髋部切口；封闭试管腿虽没有旧补片的开放撕裂，但髋部尖刺和圆筒脚掌不合格。原母版单独朝负方向弯后膝能收腿，说明动作控制方向也有问题；把这一角度叠加到 v11 跳跃后，空中轮廓仍不合格。两项试验均未替换正式资产。下一步先联动上、下后腿与躯干做完整跳跃姿势，再判断是否必须改母版表面，同时修复预备帧穿地。
+
 **当前角色标准是用户最新提供的 [Forest Spirit 角色设计圣经 v1.0](wildbound-forest-spirit-design-bible-v1.png)**：同一只森灵的四视、结构比例、模块化耳/尾/额饰、森林绿配色、表情、触摸姿势、骨骼预算和成长继承。先按[三阶段计划](../../specs/001-wildbound-life-lab/three-stage-production-2026-11-26.md)完成可编辑 3D 资产，再进入 iPhone 生命感和 100 个体实验。以下旧设定板、2D 样片、Pixal3D 与赤狐换色均为历史试验。
 
 当前优先外形母体是 [TRELLIS.2 贴图 GLB](candidates/trellis2-forest-spirit-v1.glb)和[完整打包的 Blender 源文件](candidates/trellis2-forest-spirit-source-v1.blend)；[四方向渲染](candidates/trellis2-forest-spirit-v1-negative-y.png)已供评审，用户反馈“看着不错”。[3D 候选记录](candidates/README.md)还保留 Hunyuan、Pixal3D 与旧绑定实验。TRELLIS.2 目前只有外形与材质，尚未完成可变形拓扑、骨架、表情和自然动画，阶段一仍在制作。
