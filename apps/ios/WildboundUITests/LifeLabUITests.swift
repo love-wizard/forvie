@@ -1099,6 +1099,34 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
     }
 
+    func testRepeatedProductionBodyTapsRestartAndRecover() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-disableAmbientPetMotion")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        let tap = pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
+        let responding = NSPredicate(format: "value BEGINSWITH %@", "Body touched")
+        let completed = NSPredicate(format: "value == %@", "Animated, tail motion complete")
+
+        tap.press(forDuration: 0.1)
+        expectation(for: responding, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        tap.press(forDuration: 0.1)
+        expectation(for: responding, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        let restarted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        restarted.name = "Production body touch restarted during response"
+        restarted.lifetime = .keepAlways
+        add(restarted)
+        expectation(for: completed, evaluatedWith: pet)
+        waitForExpectations(timeout: 8)
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Production body touch recovered after repeated tap"
+        recovered.lifetime = .keepAlways
+        add(recovered)
+    }
+
     func testLookAroundPreviewQuarterPhoneReview() {
         reviewLookAroundAtAngle("-forestSpiritLookAroundQuarterPreview", label: "quarter")
     }

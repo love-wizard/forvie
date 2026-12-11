@@ -30,6 +30,8 @@ RealityKit may merge the face and body USD meshes into one skinned `ModelEntity`
 
 For a brief eye reaction layered over a body motion, keep animation-joint accessibility status separate from face timing. A one-second face change can be visible in a normal-speed screen recording while XCTest's intermittent screenshot or accessibility polling misses it; do not extend the status string past the actual visible state or weaken a head-motion assertion to claim the eyes changed. Forest Spirit's [ambient body-touch review](../../../../art/forest01/reviews/ambient-interrupt-20261211/README.md) keeps the production head/tail measurements and checks open → closed → open in the recorded phone image. Preserve the recording and phone-size frames, then test cancellation and return on the same runtime path.
 
+For repeated touches, press the actual projected body region again while the first reaction is still playing. Assert that each touch starts a new region-specific response and that only the latest reaction reaches completion. Keep the source-frame phone recording through both eye closures and the final open face; XCTest screenshots can sample only the open moments. The first Forest Spirit's [repeat-touch review](../../../../art/forest01/reviews/body-touch-repeat-20261211/README.md) shows the two separate closed-eye beats and restored neutral face. Repeat at side and three-quarter angles and on the physical target device before calling the interaction complete.
+
 After **every** geometry export, inspect the imported material names and order
 again, even if the package still has two materials. Forest Spirit's v21 ear
 rebuild kept the face and body materials but RealityKit imported body first;
