@@ -1678,6 +1678,19 @@ final class RealityPetController: NSObject {
         #endif
         let currentReaction = UUID()
         reactionID = currentReaction
+        if bodyAcknowledgement, closedFaceTexture != nil {
+            // A glance can already point toward the tap during LookAround.
+            // The brief eye close gives the touch an independent visible beat.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.20) { [weak self] in
+                guard let self, self.reactionID == currentReaction,
+                      let closed = self.closedFaceTexture else { return }
+                self.setFaceTexture(closed, isOpen: false)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.20) { [weak self] in
+                guard let self, self.reactionID == currentReaction else { return }
+                self.restoreOpenFace()
+            }
+        }
         var tailResponded = false
         var headResponded = false
         // Sample the whole clip: RealityKit can start joint updates later on a

@@ -1073,13 +1073,19 @@ final class LifeLabUITests: XCTestCase {
         expectation(for: NSPredicate(format: "value BEGINSWITH %@", "Looking around"),
                     evaluatedWith: pet)
         waitForExpectations(timeout: 12)
+        let before = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        before.name = "Production ambient look around before body touch"
+        before.lifetime = .keepAlways
+        add(before)
         pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
             .press(forDuration: 0.1)
+        // The continuous phone recording supplies the short eye-close visual
+        // gate; accessibility here still measures the skeletal response.
         let bodyResponded = NSPredicate(format: "value BEGINSWITH %@", "Body touched")
         expectation(for: bodyResponded, evaluatedWith: pet)
         waitForExpectations(timeout: 4)
         let interrupted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        interrupted.name = "Production ambient look around interrupted by body touch"
+        interrupted.name = "Production ambient look around body touch response"
         interrupted.lifetime = .keepAlways
         add(interrupted)
 
@@ -1087,6 +1093,10 @@ final class LifeLabUITests: XCTestCase {
         expectation(for: bodyFinished, evaluatedWith: pet)
         waitForExpectations(timeout: 8)
         XCTAssertNotEqual(pet.value as? String, "Looking around, head moved")
+        let recovered = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        recovered.name = "Production ambient look around body touch eyes recovered"
+        recovered.lifetime = .keepAlways
+        add(recovered)
     }
 
     func testLookAroundPreviewQuarterPhoneReview() {
