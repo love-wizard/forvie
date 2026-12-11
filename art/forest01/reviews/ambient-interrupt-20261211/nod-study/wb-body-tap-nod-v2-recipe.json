@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "fps": 30,
+  "description": "One bounded body-tap nod study: preserve the accepted yaw/tail beat, add a distinct head-pitch cue for interruption from an already yawed ambient look.",
+  "channels": {
+    "neck_yaw": [
+      [
+        "neck",
+        "z",
+        1
+      ]
+    ],
+    "head_yaw": [
+      [
+        "head",
+        "z",
+        1
+      ]
+    ],
+    "head_pitch": [
+      [
+        "head",
+        "y",
+        1
+      ]
+    ],
+    "tail_sway": [
+      [
+        "tail_1",
+        "z",
+        1
+      ],
+      [
+        "tail_2",
+        "z",
+        0.82
+      ],
+      [
+        "tail_3",
+        "z",
+        0.62
+      ],
+      [
+        "tail_4",
+        "z",
+        0.43
+      ]
+    ],
+    "ear_fold": [
+      [
+        "ear_l_base",
+        "x",
+        1
+      ],
+      [
+        "ear_l_tip",
+        "x",
+        -0.5
+      ],
+      [
+        "ear_r_base",
+        "x",
+        -1
+      ],
+      [
+        "ear_r_tip",
+        "x",
+        0.5
+      ]
+    ]
+  },
+  "clips": [
+    {
+      "name": "BodyTapAck",
+      "role": "planted_loop",
+      "min_visible_displacement_m": 0.025,
+      "review_frames": [
+        1,
+        12,
+        22,
+        31,
+        43,
+        61
+      ],
+      "fields": [
+        "neck_yaw",
+        "head_yaw",
+        "head_pitch",
+        "tail_sway",
+        "ear_fold"
+      ],
+      "keys": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          -4,
+          -9,
+          -12,
+          6,
+          2
+        ],
+        [
+          18,
+          -8,
+          -17,
+          -18,
+          -8,
+          5
+        ],
+        [
+          27,
+          -8,
+          -17,
+          -16,
+          9,
+          5
+        ],
+        [
+          36,
+          -7,
+          -15,
+          -10,
+          -8,
+          4
+        ],
+        [
+          45,
+          -3,
+          -7,
+          -4,
+          6,
+          2
+        ],
+        [
+          61,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

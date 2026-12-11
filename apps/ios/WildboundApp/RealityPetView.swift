@@ -1679,6 +1679,7 @@ final class RealityPetController: NSObject {
         let currentReaction = UUID()
         reactionID = currentReaction
         var tailResponded = false
+        var headResponded = false
         // Sample the whole clip: RealityKit can start joint updates later on a
         // busy device even after the touch and animation request are delivered.
         for delay in PetJointMotionSampling.offsets(clipDuration: clip.definition.duration) {
@@ -1689,8 +1690,10 @@ final class RealityPetController: NSObject {
                     tailResponded = true
                     if let initialHead, let head = self.jointRotation(endingIn: "head") {
                         let headChange = self.jointChangeDegrees(from: initialHead, to: head)
-                        self.view?.accessibilityValue = bodyAcknowledgement && headChange > 10
-                            ? "Body touched, head responded"
+                        headResponded = headResponded || headChange > 10
+                        self.view?.accessibilityValue = bodyAcknowledgement
+                            ? (headResponded ? "Body touched, head responded"
+                               : "Body touched, tail responded")
                             : heldClip != nil && headChange < 8
                                 ? "Tail responded, gaze held" : "Tail responded"
                     } else { self.view?.accessibilityValue = "Tail responded" }

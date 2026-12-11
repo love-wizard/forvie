@@ -1064,6 +1064,31 @@ final class LifeLabUITests: XCTestCase {
         add(recovered)
     }
 
+    func testBodyTouchInterruptsProductionAmbientLookAround() {
+        let app = XCUIApplication()
+        app.launchArguments.append("-forestSpiritAmbientLookAroundProbe")
+        app.launch()
+        let pet = app.otherElements["realForestSpirit"]
+        XCTAssertTrue(pet.waitForExistence(timeout: 15))
+        expectation(for: NSPredicate(format: "value BEGINSWITH %@", "Looking around"),
+                    evaluatedWith: pet)
+        waitForExpectations(timeout: 12)
+        pet.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.55))
+            .press(forDuration: 0.1)
+        let bodyResponded = NSPredicate(format: "value BEGINSWITH %@", "Body touched")
+        expectation(for: bodyResponded, evaluatedWith: pet)
+        waitForExpectations(timeout: 4)
+        let interrupted = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        interrupted.name = "Production ambient look around interrupted by body touch"
+        interrupted.lifetime = .keepAlways
+        add(interrupted)
+
+        let bodyFinished = NSPredicate(format: "value == %@", "Animated, tail motion complete")
+        expectation(for: bodyFinished, evaluatedWith: pet)
+        waitForExpectations(timeout: 8)
+        XCTAssertNotEqual(pet.value as? String, "Looking around, head moved")
+    }
+
     func testLookAroundPreviewQuarterPhoneReview() {
         reviewLookAroundAtAngle("-forestSpiritLookAroundQuarterPreview", label: "quarter")
     }
