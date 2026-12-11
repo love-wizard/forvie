@@ -1,5 +1,9 @@
 # Forest Spirit locomotion experiment
 
+## Current blocking gate — full hind surface (2026-12-11)
+
+Run and jump still have no production visual approval. The [hind-leg rebuild brief](hind-surface-rebuild-brief-v1/README.md) now includes a two-rail, eleven-section replacement inside the prior 67-edge outer-leg cut. Its topology counts stayed closed, but matched neutral and flight side/three-quarter frames showed a shredded shin and twisted strip. That cut fails to isolate the complete limb and its inner layers, so another gait timing or same-contour weight pass cannot fix the silhouette. Re-select a full circumferential thigh-to-paw surface with body/paw joins, then pass neutral and deep-bend visual gates before touching the formal app motion packages.
+
 ## Brisk walk start, loop and stop — v7/v3 offline candidates (2026-12-08)
 
 The 49-frame v6 walk and v2 start/stop have clean contact numbers, but their seven-beat phone-sized side strips show little travel over 1.6 seconds; I did not accept them as a readable departure. A new [v4 gait profile](../../walk-gait-profile-v4.json) raises stride from 6 to 10 cm and shortens one four-step cycle from 49 to 37 frames, while retaining the restrained torso settings. On the shipped v10 rest rig this misses the front-right ankle target by **4.526 mm**, so the v10 build is rejected. On the v13 four-leg-flex rig the editable [v7 loop](walk-loop-v7-flex.blend) has 31 bones, 14,958 triangles, zero sampled ankle-target error, a closed seam and a floor low of −0.50247 m. Its [contact audit](walk-loop-v7-flex-contact.json) solves 0.111111 m/s review travel with about 0.001 mm/s RMS stance slip. The speed is a visual review value, not a user pace.

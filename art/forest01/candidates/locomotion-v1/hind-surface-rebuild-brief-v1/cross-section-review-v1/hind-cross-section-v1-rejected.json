@@ -1,0 +1,14 @@
+{
+  "source": "art/forest01/candidates/locomotion-v1/bind-migration-v2/forest-spirit-v13-split-face.blend",
+  "cut_faces": 269,
+  "cut_boundary": 67,
+  "old_boundary": 60,
+  "new_boundary": 60,
+  "new_nonmanifold": 60,
+  "old_triangles": 14722,
+  "new_triangles": 14564,
+  "cross_sections": 11,
+  "new_faces": 101,
+  "material": "diagnostic_flat_cream",
+  "status": "offline_visual_probe"
+}
